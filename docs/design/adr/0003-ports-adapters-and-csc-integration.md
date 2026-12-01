@@ -7,18 +7,18 @@
 | Deciders | CDR Board |
 | Consulted | Development team |
 | Kind | Ratify |
-| Traces | QA-11; MDG.2–5, 23; SCG.7; FDM.2, 4; ADM.2–4; SMM.2, 27–28, 33; DVE.2–3, 27; SDD §2.3 EXT-IF-01…07, INT-IF-01…05 |
+| Traces | QA-11; MDG.2, 22; SCG.7; FDM.2, 4; ADM.2–4; SMM.2, 12, 17–18; DVE.2–3, 52–54; SDD §2.3 EXT-IF-01…07, INT-IF-01…05 |
 | Resolves | DP-24…DP-28 (communication method/protocol of INT-IF-01…05) |
 | Decide by | Wave A1 (2026-12-04) |
 | Supersedes | — |
 
 ## Context and Problem Statement
 
-SaaG integrates with seven external systems (SDD §2.3). In development and test most of them are unavailable or replaced by mocks: `dev/compose.yaml` runs MySQL and Gitea, and LDAP plus four of MDG's five source-data parser ports (`SystemRepoParser`, `AnsibleRepoParser`, `TypeSupportParser`, `MessageFileParser`) are mocks. Inside the CSCI, DVE must interact with MDG, SCG, ADM and SMM (DVE.2, plus FDM for field-record upload and selection, DVE.10, 12), and SDD §2.3 defines five internal interfaces whose "communication method/protocol" is deferred to the critical design phase:
+DSM integrates with seven external systems (SDD §2.3). In development and test most of them are unavailable or replaced by mocks: `dev/compose.yaml` runs MySQL and Gitea, and LDAP plus four of MDG's five source-data parser ports (`SystemRepoParser`, `AnsibleRepoParser`, `TypeSupportParser`, `MessageFileParser`) are mocks. Inside the CSCI, DVE must interact with MDG, SCG, ADM and SMM (DVE.2, plus FDM for field-record upload and selection, DVE.14.1, 15), and SDD §2.3 defines five internal interfaces whose "communication method/protocol" is deferred to the critical design phase:
 
 | Interface | Handoff |
 |---|---|
-| INT-IF-01 | MDG → SMM, Model Data |
+| INT-IF-01 | MDG → SMM, Model Setup Data |
 | INT-IF-02 | SCG → ADM, synthetic data |
 | INT-IF-03 | FDM → ADM, field records |
 | INT-IF-04 | ADM → SMM, Analytical Evaluation Data |
@@ -30,7 +30,7 @@ SaaG integrates with seven external systems (SDD §2.3). In development and test
 
 * Domain logic (validation, model construction, verification rules, propagation) must be testable in memory without external systems (QA-11).
 * External systems are only partly specified (topology source, package repository, field data recording); replacing an adapter must never touch domain or service logic.
-* SRS requirements require handed-off data to be *recorded* and *traceable* (MDG.23, SCG.5, FDM.3, ADM.1, SMM.26, 35); every handoff must leave a persisted, hash-identifiable artifact.
+* SRS requirements require handed-off data to be *recorded* and *traceable* (MDG.22, SCG.5, FDM.3, ADM.1, SMM.10, 14); every handoff must leave a persisted, hash-identifiable artifact.
 * All CSCs run in one process tree on one host (ADR-0004), and handoffs carry large payloads (models, telemetry and synthetic datasets).
 
 ## Considered Options
@@ -65,10 +65,10 @@ Rules for every CSC package `<csc>/src/<csc>/`:
   | Mock adapter (`1157784`) | Replaced under |
   |---|---|
   | `dve/src/dve/adapters/ldap_directory_service.py` (`LdapDirectoryService`) | ADR-0019, before production mode |
-  | `mdg/src/mdg/adapters/source_data/system_repo_parser.py` (`SystemRepoParser`) | ADR-0008, before R3 resource/service rules (DVE.39–46) |
-  | `mdg/src/mdg/adapters/source_data/ansible_repo_parser.py` (`AnsibleRepoParser`) | ADR-0008, before R3 capacity/load rules (DVE.40–46) |
-  | `mdg/src/mdg/adapters/source_data/type_support_parser.py` (`TypeSupportParser`) | ADR-0008, before R3 QoS/conflict rules (DVE.32–35, 38) |
-  | `mdg/src/mdg/adapters/source_data/message_file_parser.py` (`MessageFileParser`) | ADR-0008, before R3/R4 message & schema rules (SMM.13, SCG.4) |
+  | `mdg/src/mdg/adapters/source_data/system_repo_parser.py` (`SystemRepoParser`) | ADR-0008, before R3 resource/service rules (DVE.25–30) |
+  | `mdg/src/mdg/adapters/source_data/ansible_repo_parser.py` (`AnsibleRepoParser`) | ADR-0008, before R3 capacity/load rules (DVE.26–30) |
+  | `mdg/src/mdg/adapters/source_data/type_support_parser.py` (`TypeSupportParser`) | ADR-0008, before R3 QoS/conflict rules (DVE.23, 24.3) |
+  | `mdg/src/mdg/adapters/source_data/message_file_parser.py` (`MessageFileParser`) | ADR-0008, before R3/R4 message & schema rules (SMM.6.8, SCG.4) |
 
 * **Adapter selection:** `mdg/src/mdg/__init__.py:92-141` currently wires MySQL and Git unconditionally without reading `DataSourceConfig.access_method`, and imports `MysqlConfigManagementRepository` (`pymysql`) eagerly at module import time (`mdg/__init__.py:18`). Façade factories must lazily import concrete adapters and select them via a registry keyed by `DataSourceConfig.access_method` (or a `[…] backend =` `.ini` setting for non-source ports), raising a start-up configuration error on unknown values while still accepting caller-injected port instances for tests.
 * **As-built structural cleanups (To build in R3):**
@@ -90,8 +90,8 @@ Rules for every CSC package `<csc>/src/<csc>/`:
   | INT-IF-04 ADM → SMM | `ArtifactRef` (`analytical_evaluation_data`) | Filesystem JSONL.gz + per-dataset `overlay.db` (ADR-0012) |
   | INT-IF-05 SMM → DVE | Read-only composite handle (`ModelReader` + optional bound `AedReader`) | Graph store (ADR-0011) + read-only `overlay.db` (ADR-0012) |
 
-* **INT-IF-05 (`SMM → DVE`, SMM.27–28):** DVE obtains a read-only `ModelHandle(model: ModelReader, aed: Optional[AedReader])` bound to a specific `(instance_id, revision)` (and optional `binding_id`). All structural mutations go through SMM's working-model command façade (`apply_edit`, `undo_edit`, ADR-0011), never through `ModelReader`.
-* **Model schema feed to SCG (`DVE → SCG`, SCG.4, DVE.17):** SDD §2.3 has no direct `SMM → SCG` interface, yet SCG needs nominal topic/message rates and field/value-range schemas from either a baseline or an edited Working Model (DVE.17), and `scg` does not import `mdg` or `smm` (ADR-0004 §1). DVE extracts a picklable, read-only `ModelSchemaSnapshot` DTO (defined in `common`) via `SMM`'s `ModelReader(instance_id, revision)` and passes it into `scg.produce_synthetic_data(...)`.
+* **INT-IF-05 (`SMM → DVE`, SMM.17–18):** DVE obtains a read-only `ModelHandle(model: ModelReader, aed: Optional[AedReader])` bound to a specific `(instance_id, revision)` (and optional `binding_id`). All structural mutations go through SMM's working-model command façade (`apply_edit`, `undo_edit`, ADR-0011), never through `ModelReader`.
+* **Model schema feed to SCG (`DVE → SCG`, SCG.4, DVE.13):** SDD §2.3 has no direct `SMM → SCG` interface, yet SCG needs nominal topic/message rates and field/value-range schemas from either a baseline or an edited Working Model (DVE.13), and `scg` does not import `mdg` or `smm` (ADR-0004 §1). DVE extracts a picklable, read-only `ModelSchemaSnapshot` DTO (defined in `common`) via `SMM`'s `ModelReader(instance_id, revision)` and passes it into `scg.produce_synthetic_data(...)`.
 * **Errors and child-process boundary:**
   * Façade functions raise domain exceptions carrying a structured `ErrorRecord` (`common/errors.py`, ADR-0009).
   * Spawn arguments must be picklable (`ArtifactRef`, identifiers, frozen dataclasses or `to_dict()` dicts), and return values are plain dicts (`ProductionResult.to_dict()`).

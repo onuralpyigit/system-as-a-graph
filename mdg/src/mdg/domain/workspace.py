@@ -1,6 +1,6 @@
 """The workspace layout: one directory per selection holding one directory per
 run, each with its cloned repositories and its Model Setup Data file
-(SRS DSM-MDG req 19; DSM-DVE req 5)."""
+(SRS MDG.22; DVE.6)."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ class Workspace:
         return self.selection_dir(project_id, platform_id, version_id) / self._name(run_id)
 
     def model_setup_data_file(self, project_id: str, platform_id: str, version_id: str, run_id: str) -> Path:
-        """<run dir>/<project>_<platform>_<version>.json (req 19)."""
+        """<run dir>/<project>_<platform>_<version>.json (MDG.22)."""
         name = "_".join(self._name(part) for part in (project_id, platform_id, version_id))
         return self.run_dir(project_id, platform_id, version_id, run_id) / f"{name}.json"
 

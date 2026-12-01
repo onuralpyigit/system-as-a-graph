@@ -1,5 +1,5 @@
 """Builds the Software Unit Version Inventory of a selection, with the
-candidate versions applied (SRS DSM-MDG req 10-11)."""
+candidate versions applied (SRS MDG.10, 12)."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from mdg.ports.config_management_repository import IConfigManagementRepository
 
 
 class BuildSoftwareUnitInventory:
-    """Records the unit name and version pairs of the selected system version (req 10),
-    replacing or adding each candidate unit at its candidate version (req 11)."""
+    """Records the unit name and version pairs of the selected system version (MDG.10),
+    replacing or adding each candidate unit at its candidate version (MDG.12)."""
 
     def __init__(self, config_repo: IConfigManagementRepository):
         self._config_repo = config_repo

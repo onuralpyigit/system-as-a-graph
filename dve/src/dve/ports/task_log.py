@@ -1,5 +1,5 @@
 """Port for the log lines a background task writes while it runs, shown to the
-user as the task's output (SRS DSM-DVE req 6, 8)."""
+user as the task's output (SRS DVE.8–9)."""
 
 from __future__ import annotations
 

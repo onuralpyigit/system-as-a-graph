@@ -1,10 +1,10 @@
 /* The two pictures of a Model Setup Data file on a vendored AntV G6 canvas:
  * the software view, a tree CSMS > CSS > CSCI > CSC > CSU with one relation
- * card per CSU (SRS DSM-SMM req 6, 7), and the hardware view, the networks
+ * card per CSU (SRS SMM.6–7), and the hardware view, the networks
  * as switches in a cabinet, each with a bus line, and the nodes in their
  * cabinets tapping the lines. app.js drives both through
  * window.DsmHierarchyGraph; the search panel finds, opens, centres and
- * lights a box, row, switch or bus (SRS DSM-DVE req 43). */
+ * lights a box, row, switch or bus (SRS DVE.11–12). */
 (function () {
   "use strict";
 
@@ -60,7 +60,7 @@
     return HUES[k % HUES.length];
   }
 
-  // The containment levels above a CSU, top down (SRS DSM-SMM req 6): the
+  // The containment levels above a CSU, top down (SRS SMM.6): the
   // hierarchy field naming each and the tag its box carries.
   var LEVELS = [
     { key: "csms", field: "csms_name", tag: "CSMS" },
@@ -69,7 +69,7 @@
     { key: "csc", field: "csc_name", tag: "CSC" }
   ];
 
-  // The relation cards under a CSU (SRS DSM-SMM req 7): the relationships
+  // The relation cards under a CSU (SRS SMM.7): the relationships
   // key, the card label, the kind listed and the graph list holding it.
   var GROUPS = [
     { key: "runs_on", label: "RUNS ON", kind: "node", list: "nodes" },
@@ -92,7 +92,7 @@
   // The hardware view's filter: the networks and node groups picked in
   // the panel, by id and by name; none picked in a set means every one.
   var filter = { networks: {}, groups: {} };
-  // The search's one lit target { nodeId, ref } (req 43), ref null for a box
+  // The search's one lit target { nodeId, ref } (DVE.11–12), ref null for a box
   // alone; rowsHtml reads it so a re-render keeps the row lit.
   var lit = null;
   // Expansions queue on this promise, since G6 drops an expandElement call
@@ -137,7 +137,7 @@
     return compareText(a.data.label, b.data.label);
   }
 
-  // The file's graph as G6 tree data (SRS DSM-SMM req 6, 7), open on the top
+  // The file's graph as G6 tree data (SRS SMM.6–7), open on the top
   // two levels; `open` starts every level above the units open instead.
   function buildTree(msd, open) {
     var g = msd.graph || {};
@@ -161,7 +161,7 @@
     var copies = {};
     var roots = [];
     var index = {};
-    // For the search (req 43): each box's parent and label for a result's
+    // For the search (DVE.11–12): each box's parent and label for a result's
     // path, the entries to match, and the first row seen per entity.
     var parents = {};
     var labels = {};
@@ -251,7 +251,7 @@
       entries.push({ type: "csu", tag: "CSU", glyph: GLYPHS.csu, id: app.id, label: String(app.name), text: String(app.name).toLowerCase() });
     });
 
-    // One search entry per entity with the cards listing it (req 43); an
+    // One search entry per entity with the cards listing it (DVE.11–12); an
     // entity used by no CSU is on no card, so it is off the tree.
     Object.keys(seen).forEach(function (ref) {
       var first = seen[ref];
@@ -1514,7 +1514,7 @@
     rows.appendChild(dd);
   }
 
-  // The attribute rows of a node, topic, message or library, shown on hover (req 43).
+  // The attribute rows of a node, topic, message or library, shown on hover (DVE.11–12).
   function entityRows(rows, kind, ref, attrs) {
     if (kind === "topic") {
       var qos = attrs.qos || {};
@@ -1555,7 +1555,7 @@
     return box;
   }
 
-  // The hover card of a box: its attributes, and for a level the counts beneath (req 43).
+  // The hover card of a box: its attributes, and for a level the counts beneath (DVE.11–12).
   function tooltipFor(event, items) {
     var datum = items && items[0];
     if (!datum || !datum.data) {
@@ -1709,7 +1709,7 @@
       container: el.graph,
       // No autoFit: fitTree sets the opening view after the render.
       padding: stagePadding(),
-      // Zoom range (req 43), relative to the root scale; the floor keeps a
+      // Zoom range (DVE.11–12), relative to the root scale; the floor keeps a
       // fit-to-view of a fully opened CSC, thousands of pixels wide, from
       // shrinking the boxes out of sight.
       zoomRange: [0.2 * uiScale(), 3 * uiScale()],
@@ -1752,7 +1752,7 @@
           highlight: { stroke: "#ffd166", lineWidth: 2.5, shadowColor: "rgba(255, 209, 102, 0.6)", shadowBlur: 10, halo: false, zIndex: 3 }
         }
       },
-      // Pan, zoom and click to expand or collapse (req 43). The hardware
+      // Pan, zoom and click to expand or collapse (DVE.11–12). The hardware
       // picture is tall and narrow, so its wheel scrolls it up and down, and
       // zooms with Ctrl or Cmd held (a trackpad pinch arrives as a Ctrl
       // wheel too: see wheelZoom); it has nothing to fold.
@@ -1783,7 +1783,7 @@
               }
         )
         .concat({ type: "hover-activate", degree: 1 }),
-      // Attribute display on hover (req 43); the hardware view's lines too.
+      // Attribute display on hover (DVE.11–12); the hardware view's lines too.
       plugins: [
         {
           type: "tooltip",
@@ -1958,7 +1958,7 @@
   }
 
   // The tree fitted to the stage but never enlarged past the root scale
-  // (req 43): a wide tree shrinks to fit, a small one opens centred at its
+  // (DVE.11–12): a wide tree shrinks to fit, a small one opens centred at its
   // natural size, which is the design size times the page's scale.
   function fitTree() {
     var cap = uiScale();
@@ -2022,7 +2022,7 @@
     });
   }
 
-  // Expand all (open) or Collapse all (req 43), queued behind any expansion
+  // Expand all (open) or Collapse all (DVE.11–12), queued behind any expansion
   // in flight.
   function queueRebuild(open) {
     if (!graph || !tree) {
@@ -2049,7 +2049,7 @@
   var cursor = -1;
   var opened = {};
 
-  // Matches the index by name, narrowed to the pressed types (req 43).
+  // Matches the index by name, narrowed to the pressed types (DVE.11–12).
   function search(query, kinds) {
     var q = query.trim().toLowerCase();
     if (!tree || (!q && !kinds.length)) {
@@ -2191,7 +2191,7 @@
     renderResults();
   }
 
-  // A result picked (req 43): a copy line or single-copy entity goes to its
+  // A result picked (DVE.11–12): a copy line or single-copy entity goes to its
   // row, an entity on several cards opens its lines, a box goes to itself.
   function pick(i) {
     var row = rows[i];
@@ -2239,7 +2239,7 @@
     return graph.setElementState(id, next, false);
   }
 
-  // Lights one box, and the row ref names on it, as the find (req 43).
+  // Lights one box, and the row ref names on it, as the find (DVE.11–12).
   function light(nodeId, ref) {
     return clearLit().then(function () {
       lit = { nodeId: nodeId, ref: ref === undefined ? null : ref };
@@ -2400,7 +2400,7 @@
   }
 
   // Opens every closed box above the target, lights it and centres the view
-  // on it (req 43); selections queue behind one another.
+  // on it (DVE.11–12); selections queue behind one another.
   function goTo(nodeId, ref) {
     if (!graph || !tree) {
       return Promise.resolve();
@@ -2689,7 +2689,7 @@
     });
   }
 
-  // Draws the model's graph (SRS DSM-SMM req 6, 7) in the given mode, "sw"
+  // Draws the model's graph (SRS SMM.6–7) in the given mode, "sw"
   // or "hw" (the current one when none); resolves once the first picture
   // is on screen. Switching modes on the same model keeps the picture
   // left behind as it was (see kept) and brings back the one returned to.

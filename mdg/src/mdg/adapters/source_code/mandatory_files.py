@@ -1,5 +1,5 @@
 """The files mandatory to obtain for a software unit and where they are found
-under its cloned directory (SRS DSM-MDG req 15). The acquisition scan, the
+under its cloned directory (SRS MDG.15). The acquisition scan, the
 source code parser and the build runner all locate files through this class."""
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ class MandatoryFiles:
         self._patterns = makefile_include_patterns
 
     def expected(self, unit_name: str) -> List[str]:
-        """The mandatory file names of a unit (req 15)."""
+        """The mandatory file names of a unit (MDG.15)."""
         return [MAKEFILE, self.manifest_name(unit_name)]
 
     @staticmethod

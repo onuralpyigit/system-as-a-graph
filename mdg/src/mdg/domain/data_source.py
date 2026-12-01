@@ -1,5 +1,5 @@
-"""The external data sources DSM-MDG reads and their user-definable connection
-information (SRS DSM-MDG req 2, 4)."""
+"""The external data sources MDG reads and their user-definable connection
+information (SRS MDG.2, 4)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any, Dict
 
 
 class SourceType(Enum):
-    """The data source categories DSM-MDG accesses (req 2)."""
+    """The data source categories MDG accesses (MDG.2)."""
     CONFIG_MGMT_DB = "config_mgmt_db"
     SOURCE_CODE_REPO = "source_code_repo"
 
@@ -17,7 +17,7 @@ class SourceType(Enum):
 @dataclass(frozen=True)
 class DataSourceConfig:
     """Source type, name, access method, connection address and user information
-    of one data source (req 4)."""
+    of one data source (MDG.4)."""
     source_type: SourceType
     source_name: str
     access_method: str

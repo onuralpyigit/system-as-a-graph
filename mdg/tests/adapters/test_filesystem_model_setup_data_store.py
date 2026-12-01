@@ -1,5 +1,5 @@
 """The filesystem store: saving a run's file, listing a selection's files and
-resolving one (SRS DSM-MDG req 19; DSM-DVE req 5)."""
+resolving one (SRS MDG.22; DVE.6)."""
 
 import json
 from pathlib import Path

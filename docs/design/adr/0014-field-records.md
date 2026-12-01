@@ -7,7 +7,7 @@
 | Deciders | CDR Board |
 | Consulted | Development team, field recording mechanism owners, platform team |
 | Kind | Decide |
-| Traces | FDM.1–5; FDM-INF.1; ADM.2, 5; DVE.10, 12, 59–69; QA-04, QA-05, QA-07 |
+| Traces | FDM.1–5; FDM.6; ADM.2, 5; DVE.14.1, 15, 40–43; QA-04, QA-05, QA-07 |
 | Resolves | DP-21 (EXT-IF-05 field data recording mechanism protocol); DP-29c, DP-30c (storage and entity schema of the Field Records Database) |
 | Decide by | Wave C (2027-03-12) |
 | Supersedes | — |
@@ -17,10 +17,10 @@
 FDM centrally stores and manages system data records and telemetry obtained via the target platforms' data recording mechanism as **System Field Records** (FDM.1):
 
 * Operators (or automation scripts) upload field records in a controlled, traceable manner bound to `(project, platform, system_version)` and `record_source` (FDM.2–3).
-* Operators list, search and select records by **project, platform, system version, record source, or upload time** (FDM.4, DVE.10, 12).
+* Operators list, search and select records by **project, platform, system version, record source, or upload time** (FDM.4, DVE.14.1, 15).
 * Format incompatibility, integrity errors, or missing fields detected during upload are reported and recorded (FDM.5).
-* ADM ingests selected System Field Records (`INT-IF-03`) to produce field-backed AED (ADM.2, 5) feeding DVE's health, resource, messaging, latency/loss, event, and architectural-drift analyses (DVE.59–69).
-* Storage hardware disk sizing is governed by `FDM-INF.1` (DP-15, resolved in ADR-0020 §2).
+* ADM ingests selected System Field Records (`INT-IF-03`) to produce field-backed AED (ADM.2, 5) feeding DVE's health, resource, messaging, latency/loss, event, and architectural-drift analyses (DVE.40–43).
+* Storage hardware disk sizing is governed by `FDM.6` (DP-15, resolved in ADR-0020 §2).
 
 Earlier SDP §5 drafts proposed VictoriaMetrics and discarding raw uploads after parsing. Nothing is implemented yet, and the target host is air-gapped without containers (ADR-0004).
 
@@ -28,7 +28,7 @@ Earlier SDP §5 drafts proposed VictoriaMetrics and discarding raw uploads after
 
 * Every AED dataset and drift/telemetry finding must remain traceable to the exact byte-for-byte uploaded field export (FDM.3, QA-04).
 * Platform recorder export formats may evolve across projects/platforms, requiring pluggable parser adapters behind a clean port without altering storage or ADM contracts.
-* Upload-time errors must give immediate operator feedback (FDM.5, `STD TC-TDM-01`) while large multi-hundred-MB archives parse without timing out HTTP requests.
+* Upload-time errors must give immediate operator feedback (FDM.5, `STD TC-FDM-01`) while large multi-hundred-MB archives parse without timing out HTTP requests.
 * No time-series database daemon may be added to the offline host (QA-10), and all five FDM.4 filter criteria must be indexed in `dsm.db`.
 
 ## Considered Options
@@ -48,13 +48,13 @@ Chosen options: **multipart HTTPS export-file upload with synchronous envelope c
 
 * **Transport:**
   * Export files or archives (`.tar.gz`, `.zip`, `.jsonl.gz`, `.csv.gz`) from the platform recording mechanism are uploaded over HTTPS via the Operations Panel (`POST /api/fdm/records`, session + CSRF) or via CLI/automation (`POST /api/v1/field-records`, `Authorization: Bearer <token>` with `field_records:upload` scope, ADR-0019).
-  * Maximum upload size is governed by `[fdm] max_upload_mb` in `dve.ini` (separate from smaller JSON Model Data uploads, default `2048 MB`, streamed to a temporary file on `/var/lib/dsm/field_records/.staging/` rather than buffered in RAM).
-* **Two-phase validation (`FDM.5`, `TC-TDM-01`):**
+  * Maximum upload size is governed by `[fdm] max_upload_mb` in `dve.ini` (separate from smaller JSON Model Setup Data uploads, default `2048 MB`, streamed to a temporary file on `/var/lib/dsm/field_records/.staging/` rather than buffered in RAM).
+* **Two-phase validation (`FDM.5`, `TC-FDM-01`):**
   1. **Phase A — Synchronous upload check (in-request):** validates mandatory multipart metadata (`project`, `platform`, `system_version`, `source`, optional client `expected_sha256` and `format`), non-empty byte stream, `SHA-256` match, and container/archive header readability. Missing metadata or corrupt headers immediately record an `ErrorRecord` (`missing_field`, `integrity`, or `format`, ADR-0009), insert a `rejected` `fdm_record` audit row if bytes arrived, and return HTTP `400`/`422` directly to the uploader.
   2. **Phase B — Asynchronous content normalization (`field_record_ingestion` on `interactive` queue, ADR-0006, ADR-0007):** moves the verified raw file into `raw/`, returns `202 Accepted` with `{record_id, operation_id}` (which the UI upload dialog polls inline to completion), and runs `IFieldRecordParser` to validate record-level schemas and mandatory fields. Any content error marks `fdm_record.status = 'rejected'`, attaches all `ErrorRecord`s to the operation and record, and keeps the raw file for inspection (until purged or deleted).
 * **Pluggable `IFieldRecordParser` port:**
-  * Ships with a **canonical SaaG JSONL/CSV archive adapter** (`saag-field-v1`, usable immediately by any platform export script and by qualification tests) plus a format registry keyed by `format` header/manifest so platform-specific binary/CSV recorder adapters plug in cleanly per project.
-  * Emits **unbucketed** normalized `.jsonl.gz` streams (`entity_observations.jsonl.gz`, `relation_observations.jsonl.gz`, `events.jsonl.gz` covering both nodes and relationships for `DVE.69`, and `observed_topology.jsonl.gz` capturing runtime entities, edges and static attributes for `DVE.66–68`), preserving original observation timestamps so `ADM` can aggregate to any requested `window_seconds` (ADR-0012 §1).
+  * Ships with a **canonical DSM JSONL/CSV archive adapter** (`dsm-field-v1`, usable immediately by any platform export script and by qualification tests) plus a format registry keyed by `format` header/manifest so platform-specific binary/CSV recorder adapters plug in cleanly per project.
+  * Emits **unbucketed** normalized `.jsonl.gz` streams (`entity_observations.jsonl.gz`, `relation_observations.jsonl.gz`, `events.jsonl.gz` covering both nodes and relationships for `DVE.43`, and `observed_topology.jsonl.gz` capturing runtime entities, edges and static attributes for `DVE.42`), preserving original observation timestamps so `ADM` can aggregate to any requested `window_seconds` (ADR-0012 §1).
 
 ### 2. Physical storage and catalog schema (`DP-29c`, `DP-30c`; FDM.1, 3–4)
 
@@ -77,8 +77,8 @@ Chosen options: **multipart HTTPS export-file upload with synchronous envelope c
   | `error_count` | `INTEGER NOT NULL DEFAULT 0` |
   | `operation_id` | `TEXT NOT NULL REFERENCES common_operation(operation_id)` (`type = 'field_record_ingestion'`) |
 
-  * **Indexes (`FDM.4`, `TC-TDM-02`):** `(project, platform, system_version, uploaded_at DESC)`, standalone `(uploaded_at DESC)`, `(source, uploaded_at DESC)`, and `(platform, system_version)` so single-criterion and multi-criterion searches execute via index scans.
-* **Selection guard for ADM (`FDM.4`, `DVE.12`, `ADM.2`):** all statuses (`received`, `parsed`, `rejected`) are visible in FDM's management list with their diagnostics, **but only `status = 'parsed'` records are selectable** for `INT-IF-03` handoff to `ADM` (`adm.produce_aed` also re-verifies `status = 'parsed'` and `normalized_artifact_id` SHA-256).
+  * **Indexes (`FDM.4`, `TC-FDM-02`):** `(project, platform, system_version, uploaded_at DESC)`, standalone `(uploaded_at DESC)`, `(source, uploaded_at DESC)`, and `(platform, system_version)` so single-criterion and multi-criterion searches execute via index scans.
+* **Selection guard for ADM (`FDM.4`, `DVE.15`, `ADM.2`):** all statuses (`received`, `parsed`, `rejected`) are visible in FDM's management list with their diagnostics, **but only `status = 'parsed'` records are selectable** for `INT-IF-03` handoff to `ADM` (`adm.produce_aed` also re-verifies `status = 'parsed'` and `normalized_artifact_id` SHA-256).
 
 ### Consequences
 
@@ -88,8 +88,8 @@ Chosen options: **multipart HTTPS export-file upload with synchronous envelope c
 
 ### Confirmation
 
-* Upload tests (`TC-TDM-01` / `TC-FDM-01`) verify: valid `saag-field-v1` archive reaches `status = 'parsed'` with distinct `field_record_raw` and `field_record_normalized` artifacts; corrupt gzip/SHA-256 mismatch fails synchronously in Phase A with `integrity` `ErrorRecord`; missing required telemetry column fails in Phase B with `status = 'rejected'` and `missing_field` `ErrorRecord`, and cannot be passed to `ADM`.
-* Catalog filter tests (`TC-TDM-02` / `TC-FDM-02`) query `fdm_record` independently by `project`, `platform`, `system_version`, `source`, and `uploaded_at` range.
+* Upload tests (`TC-FDM-01`) verify: valid `dsm-field-v1` archive reaches `status = 'parsed'` with distinct `field_record_raw` and `field_record_normalized` artifacts; corrupt gzip/SHA-256 mismatch fails synchronously in Phase A with `integrity` `ErrorRecord`; missing required telemetry column fails in Phase B with `status = 'rejected'` and `missing_field` `ErrorRecord`, and cannot be passed to `ADM`.
+* Catalog filter tests (`TC-FDM-02`) query `fdm_record` independently by `project`, `platform`, `system_version`, `source`, and `uploaded_at` range.
 * Reproducibility test re-runs `IFieldRecordParser` on `raw/` and verifies identical `normalized/` digests.
 
 ## Pros and Cons of the Options
@@ -107,7 +107,7 @@ Chosen options: **multipart HTTPS export-file upload with synchronous envelope c
 ### Live push API from target platforms
 
 * Good, because ingestion is real-time.
-* Bad, because deployed tactical/industrial platforms are typically network-isolated from the design-verification host and cannot be modified by SaaG.
+* Bad, because deployed tactical/industrial platforms are typically network-isolated from the design-verification host and cannot be modified by DSM.
 
 ### Retained `raw/` + unbucketed `normalized/` files + SQLite `fdm_record` (chosen)
 
@@ -126,6 +126,6 @@ Chosen options: **multipart HTTPS export-file upload with synchronous envelope c
 
 ## More Information
 
-* [SRS §3.1, §3.2, §4.1, §6.1.3](../../requirements/SRS.md), [STD TC-TDM-01..02](../../test/STD.md)
+* [SRS §6, §6, §7, §9.6–9.7](../../requirements/SRS.md), [STD TC-FDM-01..02](../../test/STD.md)
 * Related: ADR-0003, ADR-0004, ADR-0006, ADR-0007, ADR-0009, ADR-0012, ADR-0019, ADR-0020
 * Revisit if direct automated telemetry streaming from lab integration rigs is added in a future increment (adding an ingest endpoint feeding the same `fdm` service).

@@ -1,5 +1,5 @@
 """Mock: the system repo parser over the cloned system repo, answering with
-the dev seed's applications and processor units (SRS DSM-MDG req 2.4, 3)."""
+the dev seed's applications and processor units (SRS MDG.2.4, 3)."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """Port for parsing the message file of a run into messages and their send or
-receive relationships to units (SRS DSM-MDG req 19; DSM-SMM req 6-7)."""
+receive relationships to units (SRS MDG.22; SMM.6–7)."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Port for the parser of the cloned ansible repo: the nodes with their
 enrichment, the networks and the connects between them
-(SRS DSM-MDG req 2.4, 3)."""
+(SRS MDG.2.4, 3)."""
 
 from __future__ import annotations
 
@@ -18,16 +18,16 @@ class IAnsibleRepoParser(ABC):
 
     @abstractmethod
     def get_nodes(self) -> List[Node]:
-        """The nodes with their enrichment, by name (req 3)."""
+        """The nodes with their enrichment, by name (MDG.3)."""
 
     @abstractmethod
     def get_networks(self) -> List[Network]:
-        """The networks, by name (req 3)."""
+        """The networks, by name (MDG.3)."""
 
     @abstractmethod
     def get_connects_to(self) -> List[ConnectsTo]:
         """The connections between nodes and networks with their device names
-        and the bandwidth of each link in Gb/s (req 3)."""
+        and the bandwidth of each link in Gb/s (MDG.3)."""
 
 
 AnsibleRepoParserFactory = Callable[[Path, str, str], IAnsibleRepoParser]

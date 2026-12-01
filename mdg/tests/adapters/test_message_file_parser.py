@@ -1,4 +1,4 @@
-"""The mock message file parser over a run directory (SRS DSM-MDG req 19)."""
+"""The mock message file parser over a run directory (SRS MDG.22)."""
 
 from fakes import seed
 from mdg.adapters.source_data.message_file_parser import MessageFileParser

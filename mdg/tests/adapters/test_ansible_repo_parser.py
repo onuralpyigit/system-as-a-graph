@@ -1,4 +1,4 @@
-"""The mock ansible repo parser over a cloned ansible repo (SRS DSM-MDG req 2.4, 3)."""
+"""The mock ansible repo parser over a cloned ansible repo (SRS MDG.2.4, 3)."""
 
 from fakes import seed
 from mdg.adapters.source_data.ansible_repo_parser import AnsibleRepoParser

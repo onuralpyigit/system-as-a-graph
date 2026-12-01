@@ -1,5 +1,5 @@
 """Loads dve.ini: the data source addresses and the API settings, and configures
-the logging of the process that loaded it (SRS DSM-DVE req 4, 7, 8)."""
+the logging of the process that loaded it (SRS MDG.4; DVE.5, 9)."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def configure_logging(level: Optional[int] = None, task_id: Optional[str] = None
     """The one place DSM configures logging, called once per process: one console
     handler on the root logger, the root left at WARNING and `APP_LOGGERS` raised to
     `level` (the ini's when none is given), so a record of another library is never
-    created and can never reach a task's log (req 8). `task_id` only says which task
+    created and can never reach a task's log (DVE.9). `task_id` only says which task
     a child's lines belong to on the shared terminal; calling this again replaces the
     handler this installed and nothing else."""
     global _console

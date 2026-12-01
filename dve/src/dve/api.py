@@ -1,6 +1,6 @@
 """DVE's Flask API: sign-in, data source connections, the selection, the
 produced Model Setup Data files and the production runs
-(SRS DSM-DVE req 3-8, 50).
+(SRS DVE.3–6, 8–9, 52–54).
 
 Endpoints:
   GET    /
@@ -24,7 +24,7 @@ Endpoints:
   POST   /api/mdg/tasks/<task_id>/cancel                                                                 [login]
 
 A state-changing request is answered only when it carries the session's CSRF token in
-X-CSRFToken (req 3).
+X-CSRFToken (DVE.3).
 
 Run with: python -m dve.api, or dsm.
 """
@@ -86,7 +86,7 @@ def _json_body(*required: str):
 
 
 def _candidates(body: dict):
-    """The candidate unit versions in the body (SRS DSM-MDG req 11): an empty list
+    """The candidate unit versions in the body (SRS MDG.12): an empty list
     when absent, a 400 response when malformed or naming a unit twice."""
     candidates = body.get("candidates")
     if candidates is None:
@@ -109,7 +109,7 @@ def _candidates(body: dict):
 
 
 def login_required(view):
-    """Answers 401 unless the session is signed in (req 3)."""
+    """Answers 401 unless the session is signed in (DVE.3)."""
     @functools.wraps(view)
     def wrapped(*args, **kwargs):
         if "username" not in session:
@@ -122,7 +122,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     """The Flask application over a runtime; the dve.ini runtime when none is given."""
     runtime = runtime or load_runtime()
     app = Flask(__name__)
-    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"  # the cookie layer of the CSRF defense (req 3)
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"  # the cookie layer of the CSRF defense (DVE.3)
     app.secret_key = config().api.secret_key
     app.permanent_session_lifetime = timedelta(seconds=config().api.session_lifetime)
     app.config["MAX_CONTENT_LENGTH"] = config().api.max_upload_mb * 1024 * 1024
@@ -134,14 +134,14 @@ def create_app(runtime: Runtime | None = None) -> Flask:
 
     @app.errorhandler(CSRFError)
     def refused_csrf_token(error):
-        """A state-changing request whose token is missing, stale or forged (req 3)."""
+        """A state-changing request whose token is missing, stale or forged (DVE.3)."""
         return _csrf_rejected(error.description)
 
     def sources():
         return runtime.data_sources.connected(session.get("conn_token"))
 
     def connected(source_type: SourceType, message: str):
-        """Answers 401 until the session has connected the data source (req 7)."""
+        """Answers 401 until the session has connected the data source (DVE.5)."""
         def decorator(view):
             @functools.wraps(view)
             def wrapped(*args, **kwargs):
@@ -158,7 +158,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
         return {source_type.value: runtime.defaults[source_type].connection_address for source_type in SourceType}
 
     def catalog(key: str, read):
-        """A configuration management database listing as {key: [...]}, or 502 (req 4)."""
+        """A configuration management database listing as {key: [...]}, or 502 (DVE.4)."""
         try:
             records = read(runtime.config_repo_factory(sources()[SourceType.CONFIG_MGMT_DB]))
         except ConfigManagementAccessError as exc:
@@ -166,7 +166,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
         return jsonify({key: [record.to_dict() for record in records]})
 
     def produced_file(project_id, platform_id, version_id, run_id):
-        """The Model Setup Data file of one run, or a 404 response (req 5)."""
+        """The Model Setup Data file of one run, or a 404 response (DVE.6)."""
         path = runtime.model_setup_data_store.resolve(project_id, platform_id, version_id, run_id)
         if path is None:
             return None, _error("model setup data file not found", 404)
@@ -178,7 +178,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
 
     @app.route("/api/login", methods=["POST"])
     def api_login():
-        """Signs the session in through the directory service (req 3)."""
+        """Signs the session in through the directory service (DVE.3)."""
         body, error = _json_body(*_CREDENTIALS)
         if error:
             return error
@@ -199,7 +199,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
 
     @app.route("/api/session")
     def api_session():
-        """The session the UI resumes from: user, defaults and connected data sources (req 3, 7)."""
+        """The session the UI resumes from: user, defaults and connected data sources (DVE.3, 5)."""
         if "username" not in session:
             return jsonify({"authenticated": False})
         connected_sources = sources()
@@ -214,14 +214,14 @@ def create_app(runtime: Runtime | None = None) -> Flask:
 
     @app.route("/api/csrf-token")
     def api_csrf_token():
-        """The token this session's state-changing requests must carry in X-CSRFToken (req 3).
+        """The token this session's state-changing requests must carry in X-CSRFToken (DVE.3).
         Open before sign-in, because the sign-in itself is one of those requests."""
         return jsonify({"csrf_token": generate_csrf()})
 
     @app.route("/api/data-sources/connect/<source>", methods=["POST"])
     @login_required
     def api_connect(source):
-        """Connects one data source with the credentials in the body; a refused source answers 502 (req 4, 7)."""
+        """Connects one data source with the credentials in the body; a refused source answers 502 (MDG.4; DVE.5)."""
         source_type = _CONNECT_SOURCES.get(source)
         if source_type is None:
             return _error("unknown data source", 404)
@@ -240,35 +240,35 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @login_required
     @config_db_required
     def api_projects():
-        """The projects (req 4)."""
+        """The projects (DVE.4)."""
         return catalog("projects", lambda repo: repo.list_projects())
 
     @app.route("/api/projects/<project_id>/platforms")
     @login_required
     @config_db_required
     def api_platforms(project_id):
-        """The platforms of a project (req 4)."""
+        """The platforms of a project (DVE.4)."""
         return catalog("platforms", lambda repo: repo.list_platforms(project_id))
 
     @app.route("/api/projects/<project_id>/platforms/<platform_id>/versions")
     @login_required
     @config_db_required
     def api_versions(project_id, platform_id):
-        """The system versions of a platform, the effective one marked (req 4)."""
+        """The system versions of a platform, the effective one marked (DVE.4)."""
         return catalog("versions", lambda repo: repo.list_versions(project_id, platform_id))
 
     @app.route("/api/projects/<project_id>/platforms/<platform_id>/versions/<version_id>/units")
     @login_required
     @config_db_required
     def api_units(project_id, platform_id, version_id):
-        """The Software Unit Version Inventory of a selection (SRS DSM-MDG req 10)."""
+        """The Software Unit Version Inventory of a selection (SRS MDG.10)."""
         return catalog("units", lambda repo: repo.list_unit_versions(project_id, platform_id, version_id))
 
     @app.route("/api/units/<unit_name>/versions")
     @login_required
     @source_repo_required
     def api_unit_versions(unit_name):
-        """The versions the source code repository publishes for a unit (SRS DSM-MDG req 11)."""
+        """The versions the source code repository publishes for a unit (SRS MDG.11)."""
         source_repo = runtime.source_repo_factory(sources()[SourceType.SOURCE_CODE_REPO])
         try:
             versions = source_repo.list_versions(unit_name)
@@ -280,7 +280,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @login_required
     @config_db_required
     def api_mdg_files(project_id, platform_id, version_id):
-        """The Model Setup Data files produced for a selection, newest first (req 5)."""
+        """The Model Setup Data files produced for a selection, newest first (DVE.6)."""
         records = runtime.model_setup_data_store.list(project_id, platform_id, version_id)
         return jsonify({"files": [record.to_dict() for record in records]})
 
@@ -290,7 +290,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @login_required
     @config_db_required
     def api_mdg_file_upload(project_id, platform_id, version_id):
-        """Adds the Model Setup Data file in the body to the selection's files (req 5)."""
+        """Adds the Model Setup Data file in the body to the selection's files (DVE.6)."""
         content = request.get_data()
         if not content:
             return _error("file is empty", 400)
@@ -309,7 +309,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @login_required
     @config_db_required
     def api_mdg_file_model(project_id, platform_id, version_id, run_id):
-        """One produced file, served inline (req 5)."""
+        """One produced file, served inline (DVE.6)."""
         path, error = produced_file(project_id, platform_id, version_id, run_id)
         if error is not None:
             return error
@@ -319,7 +319,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @login_required
     @config_db_required
     def api_mdg_file_download(project_id, platform_id, version_id, run_id):
-        """One produced file, served as an attachment under its own name (req 5)."""
+        """One produced file, served as an attachment under its own name (DVE.6)."""
         path, error = produced_file(project_id, platform_id, version_id, run_id)
         if error is not None:
             return error
@@ -330,7 +330,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @config_db_required
     @source_repo_required
     def api_mdg_run():
-        """Starts a Model Setup Data production for the selection and returns its task id (req 6)."""
+        """Starts a Model Setup Data production for the selection and returns its task id (DVE.8)."""
         body, error = _json_body(*Selection.FIELDS)
         if error:
             return error
@@ -350,7 +350,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @app.route("/api/mdg/tasks/<task_id>/cancel", methods=["POST"])
     @login_required
     def api_mdg_task_cancel(task_id):
-        """Cancels a queued or running production (req 6)."""
+        """Cancels a queued or running production (DVE.8)."""
         try:
             status = runtime.tasks.cancel(task_id)
         except Exception as exc:
@@ -361,7 +361,7 @@ def create_app(runtime: Runtime | None = None) -> Flask:
     @app.route("/api/mdg/tasks/<task_id>")
     @login_required
     def api_mdg_task_state(task_id):
-        """One poll of a production: its status plus the log lines after `after` (req 6, 8, 50)."""
+        """One poll of a production: its status plus the log lines after `after` (DVE.8–9, 52–54)."""
         try:
             after = int(request.args.get("after"))
         except (TypeError, ValueError):

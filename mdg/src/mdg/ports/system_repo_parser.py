@@ -1,6 +1,6 @@
 """Port for the parser of the cloned system repo: which application runs on
 which processor unit, application roles and criticality
-(SRS DSM-MDG req 2.4, 3)."""
+(SRS MDG.2.4, 3)."""
 
 from __future__ import annotations
 
@@ -16,15 +16,15 @@ class ISystemRepoParser(ABC):
 
     @abstractmethod
     def get_app_node_relation(self) -> List[Tuple[str, str]]:
-        """(application, processor unit) pairs (req 3)."""
+        """(application, processor unit) pairs (MDG.3)."""
 
     @abstractmethod
     def get_app_role_relation(self) -> Dict[str, List[str]]:
-        """The roles of each application (req 3)."""
+        """The roles of each application (MDG.3)."""
 
     @abstractmethod
     def get_app_criticality_relation(self) -> Dict[str, bool]:
-        """The criticality of each application (req 3)."""
+        """The criticality of each application (MDG.3)."""
 
 
 SystemRepoParserFactory = Callable[[Path, str, str], ISystemRepoParser]

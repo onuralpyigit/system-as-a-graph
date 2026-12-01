@@ -1,4 +1,4 @@
-"""The in-memory task log (SRS DSM-DVE req 8)."""
+"""The in-memory task log (SRS DVE.9)."""
 
 from fakes import seed
 from dve.adapters.in_memory_task_log import InMemoryTaskLog

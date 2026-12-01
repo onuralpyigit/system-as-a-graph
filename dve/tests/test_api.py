@@ -1,6 +1,6 @@
-"""The Flask API over a runtime of fakes: sign-in and session (req 3), data
-source connections (req 4, 7), the catalog reads (req 4), the
-produced files (req 5) and the production runs (req 6, 8, 50) (SRS DSM-DVE)."""
+"""The Flask API over a runtime of fakes: sign-in and session (DVE.3), data
+source connections (MDG.4; DVE.5), the catalog reads (DVE.4), the
+produced files (DVE.6) and the production runs (DVE.8–9, 52–54) (SRS DVE)."""
 
 import json
 

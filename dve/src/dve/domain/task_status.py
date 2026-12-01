@@ -1,5 +1,5 @@
 """The status of one background task as the task runner reports it
-(SRS DSM-DVE req 6)."""
+(SRS DVE.8)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ PENDING, STARTED, SUCCESS, FAILURE, REVOKED = "PENDING", "STARTED", "SUCCESS", "
 class TaskStatus:
     """State (PENDING, STARTED, SUCCESS, FAILURE, REVOKED), the result or error
     of a finished task, the progress a running one reported, and when it started
-    and finished (epoch seconds; not part of equality) (req 6)."""
+    and finished (epoch seconds; not part of equality) (DVE.8)."""
     task_id: str
     state: str
     result: Optional[Any] = None

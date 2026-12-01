@@ -1,4 +1,4 @@
-"""The dsm command with the runtime and the server mocked (SRS DSM-DVE req 6)."""
+"""The dsm command with the runtime and the server mocked (SRS DVE.8)."""
 
 import signal
 

@@ -1,5 +1,5 @@
 """Project, platform and system version records from the configuration
-management database, and the selection a run operates on (SRS DSM-MDG req 5-9)."""
+management database, and the selection a run operates on (SRS MDG.5–9)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any, Dict
 
 @dataclass(frozen=True)
 class ProjectRecord:
-    """A project known to the configuration management database (req 6)."""
+    """A project known to the configuration management database (MDG.6)."""
     project_id: str
     name: str
 
@@ -19,7 +19,7 @@ class ProjectRecord:
 
 @dataclass(frozen=True)
 class PlatformRecord:
-    """A platform of a project (req 7)."""
+    """A platform of a project (MDG.7)."""
     platform_id: str
     project_id: str
     name: str
@@ -31,7 +31,7 @@ class PlatformRecord:
 @dataclass(frozen=True)
 class VersionRecord:
     """A system version of a project and platform, marked when it is the
-    currently effective one (req 8-9)."""
+    currently effective one (MDG.8–9)."""
     version_id: str
     project_id: str
     platform_id: str
@@ -51,14 +51,14 @@ class VersionRecord:
 @dataclass(frozen=True)
 class ProjectContext:
     """The selected project, platform and system version a data acquisition
-    run is associated with (req 5)."""
+    run is associated with (MDG.5)."""
     project: ProjectRecord
     platform: PlatformRecord
     version: VersionRecord
 
     @property
     def project_platform(self) -> str:
-        """The project/platform pair error records carry (req 18)."""
+        """The project/platform pair error records carry (MDG.21)."""
         return f"{self.project.name}/{self.platform.name}"
 
     def to_dict(self) -> Dict[str, Any]:

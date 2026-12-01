@@ -3,7 +3,7 @@ from setuptools import find_packages, setup
 setup(
     name="dve",
     version="0.1.0",
-    description="DSM-DVE: Design Verification Engine",
+    description="DVE: Design Verification Engine",
     python_requires=">=3.8",
     package_dir={"": "src"},
     packages=find_packages(where="src"),

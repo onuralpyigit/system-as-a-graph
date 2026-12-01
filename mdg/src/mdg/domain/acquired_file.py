@@ -1,5 +1,5 @@
 """The record kept for each file obtained from the source code repository
-(SRS DSM-MDG req 14)."""
+(SRS MDG.14)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Any, Dict
 @dataclass(frozen=True)
 class AcquiredFile:
     """File name, file path, package version and update timestamp of one
-    obtained file (req 14)."""
+    obtained file (MDG.14)."""
     unit_name: str
     file_name: str
     file_path: str

@@ -1,4 +1,4 @@
-"""The Software Unit Version Inventory and the candidate versions (SRS DSM-MDG req 10-11)."""
+"""The Software Unit Version Inventory and the candidate versions (SRS MDG.10, 12)."""
 
 from fakes import seed
 from mdg.domain.inventory import CandidateUnitVersion, SoftwareUnitVersionInventory

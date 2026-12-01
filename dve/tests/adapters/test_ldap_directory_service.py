@@ -1,4 +1,4 @@
-"""The mock LDAP directory service's fixed users (SRS DSM-DVE req 3)."""
+"""The mock LDAP directory service's fixed users (SRS DVE.3)."""
 
 from fakes import seed
 from dve.adapters.ldap_directory_service import LdapDirectoryService

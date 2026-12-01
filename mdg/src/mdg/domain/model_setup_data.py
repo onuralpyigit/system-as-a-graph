@@ -1,6 +1,6 @@
 """The Model Setup Data handed to model construction, the listing record of a
 saved Model Setup Data file, and the per-unit acquisition status
-(SRS DSM-MDG req 19; DSM-DVE req 5)."""
+(SRS MDG.22; DVE.6)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from mdg.domain.project_context import ProjectContext
 
 
 class UnitStatus(Enum):
-    """The acquisition outcome of one software unit in a run (req 12, 15, 16)."""
+    """The acquisition outcome of one software unit in a run (MDG.15, 18–19)."""
     OK = "ok"
     MISSING_DATA = "missing_data"
     ERROR = "error"
@@ -27,7 +27,7 @@ class UnitStatus(Enum):
 @dataclass(frozen=True)
 class ModelSetupData:
     """The verified source data of one run: context, inventory, acquired files,
-    errors and the node-relationship graph (req 19)."""
+    errors and the node-relationship graph (MDG.22)."""
     context: ProjectContext
     inventory: SoftwareUnitVersionInventory
     acquired_files: List[AcquiredFile]
@@ -62,7 +62,7 @@ _CONTEXT_IDS = (("project", "project_id"), ("platform", "platform_id"), ("versio
 
 def check_payload(payload: Any, project_id: str, platform_id: str, version_id: str) -> None:
     """Raises InvalidModelSetupData unless the payload has the shape of a Model
-    Setup Data file (req 19) and its context is the selection."""
+    Setup Data file (MDG.22) and its context is the selection."""
     if not isinstance(payload, dict):
         raise InvalidModelSetupData("not a Model Setup Data file: a JSON object is expected")
     if not isinstance(payload.get("generated_at"), str) or not payload["generated_at"]:
@@ -94,7 +94,7 @@ def check_payload(payload: Any, project_id: str, platform_id: str, version_id: s
 @dataclass(frozen=True)
 class ModelSetupDataRecord:
     """The listing entry of one saved Model Setup Data file, read from the
-    file's own header (DSM-DVE req 5)."""
+    file's own header (DVE.6)."""
     run_id: str
     project_id: str
     platform_id: str

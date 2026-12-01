@@ -1,8 +1,7 @@
-"""DSM-DVE, Design Verification Engine (SRS DSM-DVE req 1-8,
-50): the serving layer over mdg. `runtime()` wires the data source defaults
-and per-session connections (req 4, 7), the LDAP directory service (req 3),
-the task service over the task runner and log (req 6, 8) and the Model Setup
-Data store (req 5) from dve.ini; `dve.api.create_app` serves them, productions
+"""DVE, Design Verification Engine (SRS DVE.1–6, 8–9, 52–54): the serving layer over mdg. `runtime()` wires the data source defaults
+and per-session connections (MDG.4; DVE.5), the LDAP directory service (DVE.3),
+the task service over the task runner and log (DVE.8–9) and the Model Setup
+Data store (DVE.6) from dve.ini; `dve.api.create_app` serves them, productions
 run as child processes of the API, and `python -m dve` (the dsm command)
 starts it.
 """
@@ -40,7 +39,7 @@ class Runtime:
 
 def runtime() -> Runtime:
     """The runtime dve.ini describes; raises RuntimeError when a data source
-    section is missing (req 4)."""
+    section is missing (MDG.4)."""
     from dve.adapters.multiprocessing_task_runner import MultiprocessingTaskRunner
 
     settings = config()

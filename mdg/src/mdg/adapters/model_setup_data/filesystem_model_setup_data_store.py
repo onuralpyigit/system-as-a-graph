@@ -1,5 +1,5 @@
 """Filesystem adapter of the Model Setup Data store: one JSON file per run
-under the workspace layout (SRS DSM-MDG req 19; DSM-DVE req 5)."""
+under the workspace layout (SRS MDG.22; DVE.6)."""
 
 from __future__ import annotations
 

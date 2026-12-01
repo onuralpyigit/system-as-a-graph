@@ -1,4 +1,4 @@
-"""The task status and the payload the API serves for it (SRS DSM-DVE req 6)."""
+"""The task status and the payload the API serves for it (SRS DVE.8)."""
 
 import pytest
 

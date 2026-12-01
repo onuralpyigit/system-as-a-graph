@@ -1,6 +1,6 @@
 """Mock: the message file parser over the run directory, answering with the
 dev seed's messages and their send or receive relationships to units
-(SRS DSM-MDG req 19; DSM-SMM req 6-7)."""
+(SRS MDG.22; SMM.6–7)."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 """Source data parsed from the acquired software units and the ansible repo:
 the relationships a unit has with topics and libraries, topics with their QoS,
 the nodes and their enrichment, networks and connects of the ansible repo
-(SRS DSM-MDG req 2.4, 3, 19; DSM-SMM req 6-7)."""
+(SRS MDG.2.4, 3, 22; SMM.6–7)."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ from typing import ClassVar, Dict, List, Optional, Tuple
 
 class RelationKind(Enum):
     """The relationship kinds the graph's relations pipeline carries: those a
-    software unit source declares (DSM-SMM req 7) and the ansible repo's
-    connects (SRS DSM-MDG req 2.4, 3)."""
+    software unit source declares (SMM.7) and the ansible repo's
+    connects (SRS MDG.2.4, 3)."""
     PUBLISHES = "publishes"
     SUBSCRIBES = "subscribes"
     USES = "uses"
@@ -92,7 +92,7 @@ class Message:
 class Node:
     """A node the ansible repo declares by name, with its enrichment; the
     graph merges these with the nodes the system repo names, so an ansible
-    node the system repo omits is added (SRS DSM-MDG req 2.4, 3)."""
+    node the system repo omits is added (SRS MDG.2.4, 3)."""
     name: str
     group: Optional[str] = None
     hw: Optional[str] = None
@@ -104,7 +104,7 @@ class Node:
 
 @dataclass(frozen=True)
 class Network:
-    """A network the ansible repo declares (SRS DSM-MDG req 2.4, 3)."""
+    """A network the ansible repo declares (SRS MDG.2.4, 3)."""
     name: str
 
 
@@ -113,7 +113,7 @@ class ConnectsTo:
     """One connection between a node and a network with its device names and
     the bandwidth of that link in Gb/s, the relation record of kind
     CONNECTS_TO mirroring UnitRelation's role
-    (SRS DSM-MDG req 2.4, 3; DSM-SMM req 7)."""
+    (SRS MDG.2.4, 3; SMM.7)."""
     from_name: str
     to_name: str
     kind: RelationKind = RelationKind.CONNECTS_TO

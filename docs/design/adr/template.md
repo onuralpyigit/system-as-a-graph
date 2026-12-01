@@ -7,8 +7,8 @@
 | Deciders | CDR Board{, other people who took part in the decision} |
 | Consulted | {people or teams whose opinion was sought} |
 | Kind | {Ratify \| Reconcile \| Decide} (see [ADR Roadmap §2](../ADR-ROADMAP.md#2-conventions)) |
-| Traces | {SRS requirement IDs, e.g. SMM.29–31; quality attributes, e.g. QA-02} |
-| Resolves | {deferred design points this ADR settles, by SRS/SDD source, e.g. "SMM.30 concurrent user/operation count" (see [ADR Roadmap §6.1](../ADR-ROADMAP.md#61-deferred-design-points--adr)), or —} |
+| Traces | {SRS requirement IDs, e.g. SMM.19–20; quality attributes, e.g. QA-02} |
+| Resolves | {deferred design points this ADR settles, by SRS/SDD source, e.g. "DP-16 (SMM.20 concurrent user/operation count)" (see [ADR Roadmap §6.1](../ADR-ROADMAP.md#61-deferred-design-points--adr)), or —} |
 | Decide by | {Wave and date from [ADR Roadmap §5](../ADR-ROADMAP.md#5-decision-schedule)} |
 | Supersedes | {[ADR-NNNN](NNNN-title.md) or —} |
 
@@ -20,7 +20,7 @@
 
 ## Decision Drivers
 
-* {Driver 1, e.g. a requirement (DVE.27) or quality attribute (QA-06)}
+* {Driver 1, e.g. a requirement (DVE.52) or quality attribute (QA-06)}
 * {Driver 2, e.g. a constraint (on-premises deployment, existing code in `dve/`)}
 * {…}
 

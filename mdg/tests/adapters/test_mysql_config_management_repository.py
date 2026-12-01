@@ -1,5 +1,5 @@
 """The MySQL adapter: data source parsing and the error mapping of
-connection and query failures (SRS DSM-MDG req 4, 12)."""
+connection and query failures (SRS MDG.4, 18)."""
 
 import pymysql
 import pytest

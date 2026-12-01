@@ -1,5 +1,5 @@
 """The facade end to end with fake data sources: the run result, the saved
-file and the errors recorded (SRS DSM-MDG req 5-19)."""
+file and the errors recorded (SRS MDG.5–10, 12–15, 18–22)."""
 
 import json
 from pathlib import Path

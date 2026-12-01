@@ -1,4 +1,4 @@
-"""In-memory configuration management database with the dev seed's rows (SRS DSM-DVE req 4)."""
+"""In-memory configuration management database with the dev seed's rows (SRS DVE.4)."""
 
 from __future__ import annotations
 

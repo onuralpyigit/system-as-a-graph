@@ -7,7 +7,7 @@
 | Deciders | CDR Board |
 | Consulted | Development team, platform team |
 | Kind | Ratify |
-| Traces | QA-03, QA-10, QA-11; FDM.1–2; FDM-INF.1; SMM.30; DVE.27; BACKLOG T3; SDP §4–5 |
+| Traces | QA-03, QA-10, QA-11; FDM.1–2; FDM.6; SMM.20; DVE.52–54; BACKLOG T3; SDP §4–5 |
 | Resolves | — |
 | Decide by | Wave A1 (2026-12-04); §5 retention and backup by Wave C (2027-03-12) |
 | Supersedes | — |
@@ -92,7 +92,7 @@ docs/
 | `/opt/dsm/venv/` | Virtual environment with `common` and all CSC distributions | `root:root`, `0755` (read-only to service user) |
 | `/etc/dsm/mdg.ini`, `/etc/dsm/dve.ini` | Host configuration overrides (extended per CSC only when a CSC adds host-tunable settings; otherwise centralized in `dve.ini`) | `root:dsm`, `0640` |
 | `/etc/dsm/secret_key`, `/etc/dsm/data_key` | Session signing key and AES-256-GCM keyring file (ADR-0019) | `dsm:dsm`, `0600` |
-| `/var/lib/dsm/workspace/` | Model Data runs/clones (ADR-0009), SCG datasets (ADR-0013), AED datasets & `overlay.db` files (ADR-0012) | `dsm:dsm`, `0700` |
+| `/var/lib/dsm/workspace/` | Model Setup Data runs/clones (ADR-0009), SCG datasets (ADR-0013), AED datasets & `overlay.db` files (ADR-0012) | `dsm:dsm`, `0700` |
 | `/var/lib/dsm/field_records/` | Raw and normalized System Field Records (ADR-0014) | `dsm:dsm`, `0700` |
 | `/var/lib/dsm/data/` | Central SQLite database `dsm.db` and WAL files (ADR-0007) | `dsm:dsm`, `0700` |
 | `/var/log/dsm/` | Structured JSON application logs (ADR-0020) | `dsm:dsm`, `0750` |
@@ -117,10 +117,10 @@ docs/
 
 ### 5. Retention, backup and recovery (open, decide by Wave C)
 
-* **Question:** how long are baseline/working models, Model Data files, synthetic datasets, field records, AED overlays, findings and reports retained, and how are all stateful stores backed up and restored consistently (FDM.1–2; QA-03, QA-10)?
+* **Question:** how long are baseline/working models, Model Setup Data files, synthetic datasets, field records, AED overlays, findings and reports retained, and how are all stateful stores backed up and restored consistently (FDM.1–2; QA-03, QA-10)?
 * **Coordinated scope required:** a valid backup and restore procedure must cover **four** data locations atomically (or in a defined quiesced order) so cross-store references never dangle:
   1. `/var/lib/dsm/data/dsm.db` (via SQLite online backup API, ADR-0007);
-  2. `/var/lib/dsm/workspace/` (`Model Data`, `SCG`, `AED` + `overlay.db`);
+  2. `/var/lib/dsm/workspace/` (`Model Setup Data`, `SCG`, `AED` + `overlay.db`);
   3. `/var/lib/dsm/field_records/` (`raw/` and `normalized/`);
   4. the native graph server's data directory / dump (ADR-0011);
   plus separate custodial backup of `/etc/dsm/data_key` (ADR-0019), without which encrypted data-source credentials in `dsm.db` cannot be decrypted.
@@ -154,8 +154,8 @@ docs/
 
 ### Self-contained bundle with a custom Python interpreter
 
-* Good, because it decouples SaaG from the host's Python 3.9 build.
-* Bad, because shipping and security-patching a custom CPython + OpenSSL build offline shifts OS maintenance onto the SaaG team.
+* Good, because it decouples DSM from the host's Python 3.9 build.
+* Bad, because shipping and security-patching a custom CPython + OpenSSL build offline shifts OS maintenance onto the DSM team.
 
 ### Modular monolith, one distribution per CSC plus `common/` (chosen)
 

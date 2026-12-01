@@ -1,4 +1,4 @@
-"""The mock type support parser over a run directory (SRS DSM-MDG req 19)."""
+"""The mock type support parser over a run directory (SRS MDG.22)."""
 
 from fakes import seed
 from mdg.adapters.source_data.type_support_parser import TypeSupportParser

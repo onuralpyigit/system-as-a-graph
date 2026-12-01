@@ -1,5 +1,5 @@
 """Acquires the selected project, platform and system version from the
-configuration management database (SRS DSM-MDG req 5-9, 12)."""
+configuration management database (SRS MDG.5–9, 18)."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ T = TypeVar("T")
 
 class AcquireProjectContext:
     """Resolves the selected ids to their records, with the effective version
-    marked (req 6-9); an unknown id or a database failure raises
-    DataAcquisitionError carrying a MISSING_DATA or ERROR record (req 12)."""
+    marked (MDG.6–9); an unknown id or a database failure raises
+    DataAcquisitionError carrying a MISSING_DATA or ERROR record (MDG.18)."""
 
     def __init__(self, config_repo: IConfigManagementRepository):
         self._config_repo = config_repo

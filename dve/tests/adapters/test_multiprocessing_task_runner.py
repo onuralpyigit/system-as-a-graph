@@ -1,5 +1,5 @@
 """The multiprocessing task runner with real spawned children, and its child-side entry
-in-process (SRS DSM-DVE req 6, 8, 50)."""
+in-process (SRS DVE.8–9, 52–54)."""
 
 import logging
 import os

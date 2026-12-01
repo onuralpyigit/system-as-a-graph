@@ -1,4 +1,4 @@
-"""The gmake build runner with subprocess mocked (SRS DSM-MDG req 13, 19)."""
+"""The gmake build runner with subprocess mocked (SRS MDG.13, 22)."""
 
 import subprocess
 from pathlib import Path

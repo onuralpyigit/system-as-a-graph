@@ -1,6 +1,6 @@
 """Multiprocessing adapter of the task runner port: one spawned process per
 task, a pipe per task for its log, progress and outcome, and a bounded number
-running at once (SRS DSM-DVE req 6, 8, 50).
+running at once (SRS DVE.8–9, 52–54).
 
 The child side (`run_task` and its helpers) runs in the spawned process; the
 parent side (`MultiprocessingTaskRunner`) lives in the API process and keeps
@@ -49,7 +49,7 @@ class TaskEvents(Protocol):
 
 class PipeWriter:
     """The task's log lines as a write-only file over its event channel: each line
-    becomes a ("log", line) event; a send failure is logged, never raised (req 8),
+    becomes a ("log", line) event; a send failure is logged, never raised (DVE.9),
     and the guard keeps that very warning from re-entering the writer."""
 
     def __init__(self, events: TaskEvents):
@@ -86,7 +86,7 @@ def task_log_handler(events: TaskEvents) -> logging.StreamHandler:
 
 class TaskProgress:
     """Forwards each (percent, phase) step as a ("progress", {...}) event; a
-    send failure is logged, never raised (req 6)."""
+    send failure is logged, never raised (DVE.8)."""
 
     def __init__(self, events: TaskEvents):
         self._events = events
