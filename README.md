@@ -16,7 +16,7 @@ The other components (SCG, FDM, ADM, SMM) are designed but not built yet.
 | Document | Contents |
 |---|---|
 | [SRS](docs/requirements/SRS.md) | Requirements (119, with explicit IDs such as `MDG.4`) |
-| [SRS-TRACE](docs/requirements/SRS-TRACE.md) | ID maps, implementation status, Model Setup Data content contract |
+| [SRS-TRACE](docs/requirements/SRS-TRACE.md) | Implementation status, Model Setup Data content contract, deferred details |
 | [SDD](docs/design/SDD.md) | Design, as built and planned |
 | [UXD](docs/design/UXD.md) | Operations Panel UI |
 | [ADR Roadmap](docs/design/ADR-ROADMAP.md), [ADRs](docs/design/adr/) | Architecture decisions and deferred design points |

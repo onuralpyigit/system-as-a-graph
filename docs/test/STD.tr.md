@@ -81,7 +81,7 @@ Bir kabul eşiği hâlâ açık bir tasarım noktasına bağlıysa, test durumu 
 3. Tohum veriden bir maddeyi kaldırın: madde eksik olarak işaretlenir ve yerine üretilmiş bir değer konmaz.
 
 *Beklenen:* içerik eksiksizdir ve eksik maddeler işaretlenir.
-*Otomasyon:* `mdg/domain/test_model_setup_data_graph.py` ve `mdg/adapters/test_{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py`; bunlar varlıkları, ilişkileri, Lifespan hariç QoS'u ve bant genişliğini kapsar. Eksikler [SRS-TRACE §4](../requirements/SRS-TRACE.md#4-model-setup-data-content-needed-downstream)'te listelenmiştir.
+*Otomasyon:* `mdg/domain/test_model_setup_data_graph.py` ve `mdg/adapters/test_{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py`; bunlar varlıkları, ilişkileri, Lifespan hariç QoS'u ve bant genişliğini kapsar. Eksikler [SRS-TRACE §2](../requirements/SRS-TRACE.md#2-model-setup-data-content-needed-downstream)'te listelenmiştir.
 
 ---
 

@@ -61,7 +61,7 @@ Chosen option: "SRS IDs and SRS glossary terms everywhere". The SRS is the contr
    * They use the Turkish artifact terms of their glossary (`SRS.tr.md` §3), such as Model Kurulum Verisi and Çekirdek Sistem Modeli.
    * A change to an English document updates its translation in the same pull request.
    * The retired Turkish abbreviations (`MVU`, `SUR`, `SVY`, `AVY`, `SMY`, `TDM`) are not used.
-6. **Retired forms.** [SRS-TRACE §1](../../requirements/SRS-TRACE.md#1-citation-rules) lists them, and [SRS-TRACE §2](../../requirements/SRS-TRACE.md#2-id-maps) maps every earlier ID to the current one. Retired forms appear only in notes marked as history, like the one in this ADR's problem statement.
+6. **No legacy tracing.** Only the IDs and terms of the current SRS are used. Earlier numberings, component abbreviations and artifact names are not mapped or traced; they appear only in notes marked as history, like this ADR's problem statement.
 
 ### Consequences
 
@@ -69,14 +69,13 @@ Chosen option: "SRS IDs and SRS glossary terms everywhere". The SRS is the contr
 * Good, because the code needs only comment-level citation updates, with no API rename.
 * Good, because the Turkish translations use the English component IDs, so the `TDM` homonym cannot return.
 * Bad, because three documents now have a Turkish twin that must be kept in sync.
-* Bad, because pre-revision citations in external notes and old pull requests need the SRS-TRACE §2 maps to be read.
+* Bad, because citations in external notes and old pull requests must be read against the SRS version of their time.
 
 ### Confirmation
 
-* The check also compares the requirement and test case IDs of each `.tr.md` file with its English original.
 * A check, run in CI once CI exists and until then by review, greps `docs/` (except `docs/research/`), `README.md`, `*/src/` and `*/tests/`:
-  * It fails on the retired forms of SRS-TRACE §1 outside history notes.
   * It fails on any requirement citation whose ID is not defined in SRS.md.
+  * It fails when the requirement or test case IDs of a `.tr.md` file differ from its English original.
 * Pull-request review checks the citations in every touched file.
 
 ## Pros and Cons of the Options
@@ -94,6 +93,5 @@ Chosen option: "SRS IDs and SRS glossary terms everywhere". The SRS is the contr
 ## More Information
 
 * [SRS §2 Conventions, §3 Definitions](../../requirements/SRS.md)
-* [SRS-TRACE §1–2](../../requirements/SRS-TRACE.md)
 * [ADR Roadmap](../ADR-ROADMAP.md)
 * Revisit only if a contractual SRS amendment renames or splits a component.

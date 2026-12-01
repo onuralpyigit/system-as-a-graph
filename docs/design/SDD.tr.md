@@ -11,7 +11,7 @@ Bu belge [SRS](../requirements/SRS.tr.md)'yi karşılayan tasarımı tanımlar:
 
 SRS sistemin ne yaptığını, bu SDD nasıl yaptığını tanımlar. [ADR'ler](ADR-ROADMAP.md) nedenini kayıt altına alır. Her bölüm, kendisini yöneten ADR'ye bağlantı verir.
 
-**Durum işaretleri:** ✅ **Gerçekleştirildi**: öğe `8674af3` kodunda mevcuttur. 🔶 **Kısmi**: öğe sahte (mock) bir adaptörle veya belirtilen eksiklerle gerçekleştirilmiştir. ⬜ **Planlandı**: öğe bir ADR'de tasarlanmış ancak henüz gerçekleştirilmemiştir. İster bazında durum [SRS-TRACE §3](../requirements/SRS-TRACE.md#3-implementation-status)'tedir.
+**Durum işaretleri:** ✅ **Gerçekleştirildi**: öğe `8674af3` kodunda mevcuttur. 🔶 **Kısmi**: öğe sahte (mock) bir adaptörle veya belirtilen eksiklerle gerçekleştirilmiştir. ⬜ **Planlandı**: öğe bir ADR'de tasarlanmış ancak henüz gerçekleştirilmemiştir. İster bazında durum [SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status)'tedir.
 
 ---
 
@@ -140,7 +140,7 @@ Her depo bağlama göre anahtarlanır. Analitik Değerlendirme Verisi ve bulgula
 | **Konfigürasyon verisi alımı**: projeler, platformlar, sürümler, yürürlük işareti, CMDB hataları | `ports/config_management_repository.py`, `adapters/config_management/mysql_config_management_repository.py`, `services/acquire_project_context.py` | MDG.5–9, 18 | ✅ (format uyumsuzluğu ayrı bir durum olarak ele alınmıyor) |
 | **Envanter yöneticisi**: envanter, mevcut aday sürümler, uygulanan adaylar | `domain/inventory.py`, `services/build_software_unit_inventory.py`; sürümler şimdilik kaynak kodu deposu etiketlerinden | MDG.10–12 | 🔶 Paket Deposu adaptörü planlandı (ADR-0008) |
 | **Kaynak alımı**: sürümünde klonlama, dosya kayıtları, zorunlu dosyalar, depo hataları | `ports/source_code_repository.py`, `adapters/source_code/{git_source_code_repository,mandatory_files,gmake_build_runner}.py`, `services/acquire_source_code.py` | MDG.13–15, 19 | ✅ |
-| **İçerik çıkarımı**: varlıklar, ilişkiler, öznitelikler, QoS, içerik tanımları, kapasiteler | `ports/*_parser.py`, `adapters/source_data/{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py` | MDG.16–17 | 🔶 dört ayrıştırıcı sahte; bazı değerler üretiliyor ([SRS-TRACE §4](../requirements/SRS-TRACE.md#4-model-setup-data-content-needed-downstream)) |
+| **İçerik çıkarımı**: varlıklar, ilişkiler, öznitelikler, QoS, içerik tanımları, kapasiteler | `ports/*_parser.py`, `adapters/source_data/{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py` | MDG.16–17 | 🔶 dört ayrıştırıcı sahte; bazı değerler üretiliyor ([SRS-TRACE §2](../requirements/SRS-TRACE.md#2-model-setup-data-content-needed-downstream)) |
 | **Doğrulama ve birleştirme**: zorunlu alanlar, hata kayıtları, çizge, dosya | `services/check_mandatory_fields.py`, `domain/error_record.py`, `domain/model_setup_data_graph.py`, `domain/model_setup_data.py`, `adapters/model_setup_data/filesystem_model_setup_data_store.py` | MDG.1, 20–22 | 🔶 hata kayıtlarında sistem sürümü yok |
 
 **Sonraki adımlar** ([ADR-0008](adr/0008-model-data-acquisition.md), [ADR-0009](adr/0009-model-data-file-and-error-records.md)):
@@ -189,7 +189,7 @@ Tasarım: [ADR-0012](adr/0012-analytical-evaluation-data.md) §1.
 
 Her model, bir çizge deposunda yalıtılmış bir örnektir (temel, çalışma veya aday) ([ADR-0011](adr/0011-graph-store-and-model-instances.md)).
 
-MDG'nin oluşturduğu Model Kurulum Verisi çizgesi, SMM.6–7'nin bazı kısımlarını şimdiden önceden modellemektedir ([SRS-TRACE §3.3](../requirements/SRS-TRACE.md#33-smm)).
+MDG'nin oluşturduğu Model Kurulum Verisi çizgesi, SMM.6–7'nin bazı kısımlarını şimdiden önceden modellemektedir ([SRS-TRACE §1.3](../requirements/SRS-TRACE.md#13-smm)).
 
 | Tasarım öğesi | SRS |
 |---|---|

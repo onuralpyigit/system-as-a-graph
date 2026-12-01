@@ -6,7 +6,7 @@ This backlog derives **Releases → Epics → User Stories** from the [SDP](SDP.
 * Every deliverable epic maps to one SDP WBS deliverable (D-01…D-17).
 * Every traced story cites [SRS](../requirements/SRS.md) requirement IDs, and each requirement is owned by exactly one story (§4).
 
-Requirement-level implementation status is kept in [SRS-TRACE §3](../requirements/SRS-TRACE.md#3-implementation-status).
+Requirement-level implementation status is kept in [SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status).
 
 ---
 
@@ -351,4 +351,4 @@ Size: S ≤ 2 days, M ≤ 4 days, L ≤ 8 days (one increment = 3–6 weeks). "T
 
 **Totals:** 119/119 requirements, each owned by exactly one story or, for enumerated requirements, split by item across stories. 11 releases, 31 epics, 108 stories (97 traced and 11 closeout). Every traced story lands in R0–R7. The closing releases R8–R10 add hardening, pilot and acceptance work without new requirement traces.
 
-ID scheme and vocabulary: [SRS §2–3](../requirements/SRS.md#2-conventions), [ADR-0002](../design/adr/0002-canonical-component-identifiers.md). Maps from earlier baselines: [SRS-TRACE §2](../requirements/SRS-TRACE.md#2-id-maps).
+ID scheme and vocabulary: [SRS §2–3](../requirements/SRS.md#2-conventions), [ADR-0002](../design/adr/0002-canonical-component-identifiers.md).

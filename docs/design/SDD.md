@@ -11,7 +11,7 @@ The SRS defines what the system does; this SDD defines how. The [ADRs](ADR-ROADM
 
 A Turkish translation with the same section numbers and IDs is in [SDD.tr.md](SDD.tr.md). This document is normative.
 
-**Status markers:** ✅ **Built** means the element exists in the code at `8674af3`. 🔶 **Partial** means it is built with a mock adapter or with stated gaps. ⬜ **Planned** means it is designed in an ADR but not yet built. Per-requirement status is in [SRS-TRACE §3](../requirements/SRS-TRACE.md#3-implementation-status).
+**Status markers:** ✅ **Built** means the element exists in the code at `8674af3`. 🔶 **Partial** means it is built with a mock adapter or with stated gaps. ⬜ **Planned** means it is designed in an ADR but not yet built. Per-requirement status is in [SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status).
 
 ---
 
@@ -140,7 +140,7 @@ Progress is reported as a percentage plus the name of the current phase.
 | **Configuration data acquisition**: projects, platforms, versions, effective mark, CMDB errors | `ports/config_management_repository.py`, `adapters/config_management/mysql_config_management_repository.py`, `services/acquire_project_context.py` | MDG.5–9, 18 | ✅ (format incompatibility is not a separate case) |
 | **Inventory manager**: inventory, available candidate versions, candidates applied | `domain/inventory.py`, `services/build_software_unit_inventory.py`; versions from source code repository tags for now | MDG.10–12 | 🔶 Package Repository adapter planned (ADR-0008) |
 | **Source acquisition**: clone at version, file records, mandatory files, repository errors | `ports/source_code_repository.py`, `adapters/source_code/{git_source_code_repository,mandatory_files,gmake_build_runner}.py`, `services/acquire_source_code.py` | MDG.13–15, 19 | ✅ |
-| **Content extraction**: entities, relationships, attributes, QoS, content definitions, capacities | `ports/*_parser.py`, `adapters/source_data/{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py` | MDG.16–17 | 🔶 four parsers are mocks, and some values are generated ([SRS-TRACE §4](../requirements/SRS-TRACE.md#4-model-setup-data-content-needed-downstream)) |
+| **Content extraction**: entities, relationships, attributes, QoS, content definitions, capacities | `ports/*_parser.py`, `adapters/source_data/{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py` | MDG.16–17 | 🔶 four parsers are mocks, and some values are generated ([SRS-TRACE §2](../requirements/SRS-TRACE.md#2-model-setup-data-content-needed-downstream)) |
 | **Validation and assembly**: mandatory fields, error records, graph, file | `services/check_mandatory_fields.py`, `domain/error_record.py`, `domain/model_setup_data_graph.py`, `domain/model_setup_data.py`, `adapters/model_setup_data/filesystem_model_setup_data_store.py` | MDG.1, 20–22 | 🔶 error records lack the system version |
 
 **Next steps** ([ADR-0008](adr/0008-model-data-acquisition.md), [ADR-0009](adr/0009-model-data-file-and-error-records.md)):
@@ -189,7 +189,7 @@ The Core System Model has two views ([ADR-0010](adr/0010-system-model-graph-sche
 
 Each model is an isolated instance (baseline, working or candidate) in a graph store ([ADR-0011](adr/0011-graph-store-and-model-instances.md)).
 
-The Model Setup Data graph that MDG builds already pre-models parts of SMM.6–7 ([SRS-TRACE §3.3](../requirements/SRS-TRACE.md#33-smm)).
+The Model Setup Data graph that MDG builds already pre-models parts of SMM.6–7 ([SRS-TRACE §1.3](../requirements/SRS-TRACE.md#13-smm)).
 
 | Design element | SRS |
 |---|---|

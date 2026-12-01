@@ -89,6 +89,6 @@ The process is:
 * Amended 2026-11-19: ADRs are kept in English only (step 2). The Turkish `.tr.md` ADR files, `template.tr.md` and the Turkish roadmap (`ADR-ROADMAP.tr.md`) were removed.
 * Amended 2026-11-19: the catalog was consolidated by theme and renumbered gaplessly as ADR-0001…ADR-0021; numbers of ADRs removed before acceptance are not kept.
 * Amended 2026-11-24/25: clarified completion rules for open subsections and confirmation spikes in consolidated ADRs, barred unscheduled open points in closed sections (steps 4–6), and refined *Ratify* vs. *Reconcile* (step 7).
-* Amended 2026-12-01 (editorial): the product name "SaaG" became "DSM", and requirement citations were re-keyed to the 2026-12 SRS revision ([ADR-0002](0002-canonical-component-identifiers.md), [SRS-TRACE §2](../../requirements/SRS-TRACE.md#2-id-maps)). The decision itself is unchanged.
+* Amended 2026-12-01 (editorial): the product name "SaaG" became "DSM", and requirement citations were re-keyed to the 2026-12 SRS revision ([ADR-0002](0002-canonical-component-identifiers.md)). The decision itself is unchanged.
 * MADR: <https://adr.github.io/madr/>
 * Revisit if the repository splits into multi-repository CSCs or if regulatory qualification requires an external requirements-management database as the authoritative trace store.

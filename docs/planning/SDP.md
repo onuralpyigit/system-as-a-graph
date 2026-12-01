@@ -8,7 +8,7 @@ This plan covers the development of the Digital System Model (DSM) CSCI:
 * **§4, Project Structure.** Shows the repository layout.
 * **§5, Technology Stack.** Lists the technology choices.
 
-The [BACKLOG](BACKLOG.md) breaks each increment into epics and stories, and [SRS-TRACE §3](../requirements/SRS-TRACE.md#3-implementation-status) records the requirement-level status.
+The [BACKLOG](BACKLOG.md) breaks each increment into epics and stories, and [SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status) records the requirement-level status.
 
 ---
 
@@ -70,7 +70,7 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 | # | Increment | CSUs delivered | CSCs complete | Status (2026-12-01) |
 |---|---|---|---|---|
 | 0 | Project Scaffolding | — | — | Done |
-| 1 | Model Setup Data Generation | MDG | MDG | Mostly done. Open: Package Repository, manual topology, real parsers (four are mocks), saved source configuration, MDG.16–17 content, LDAP ([SRS-TRACE §3](../requirements/SRS-TRACE.md#3-implementation-status)) |
+| 1 | Model Setup Data Generation | MDG | MDG | Mostly done. Open: Package Repository, manual topology, real parsers (four are mocks), saved source configuration, MDG.16–17 content, LDAP ([SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status)) |
 | 2 | Core System Model Construction | SMM (structural slice) | — | Not started; past its planned end (2026-11-06) |
 | 3 | Structural Design Verification | DVE (verification slice) | — | Scheduled from 2026-11-09; needs increment 2 |
 | 4 | Synthetic Data Pipeline | SCG, ADM (synthetic slice) | SCG | Planned |
@@ -124,7 +124,7 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 **Demo:** An operator authenticates via LDAP, selects a project/platform/system version, configures and connects to all four external data sources, triggers Model Setup Data production end-to-end, and observes accessibility status and any errors, producing a valid, verified Model Setup Data file.
 
 **Definition of Done:**
-- [ ] MDG (MDG.1–22) and login/MDG-control (DVE.1–9) built and working. MDG.5–10, 12–15, 19 and 22, and DVE.4 and 6–9, are done; the rest are partial (SRS-TRACE §3)
+- [ ] MDG (MDG.1–22) and login/MDG-control (DVE.1–9) built and working. MDG.5–10, 12–15, 19 and 22, and DVE.4 and 6–9, are done; the rest are partial (SRS-TRACE §1)
 - [ ] ADR-0003 (INT-IF-01), ADR-0008, ADR-0019 accepted or re-planned
 - [x] MDG and login/workflow tests pass (`mdg/tests`, `dve/tests`)
 - [ ] MDG/web services deploy together

@@ -27,7 +27,7 @@ The full process is specified in [ADR-0001](adr/0001-record-architecture-decisio
 
 - **Location and naming:** `docs/design/adr/NNNN-kebab-case-title.md`. ADRs and this roadmap are written in English only.
 - **Numbering:** numbers are gapless and assigned in order: a new ADR takes the next number (0022 onwards) and is added to this roadmap in the same pull request. An ADR dropped before acceptance is removed from the catalog; an accepted one is never removed, only superseded.
-- **Identifiers:** ADRs and this roadmap use the component IDs `MDG / SCG / FDM / ADM / SMM / DVE` and cite requirements as `DVE.23`, `SMM.6.13` or `DVE.23–33` ([SRS §2](../requirements/SRS.md#2-conventions), [ADR-0002](adr/0002-canonical-component-identifiers.md)). Citations made before the 2026-12 SRS revision were re-keyed with the maps in [SRS-TRACE §2](../requirements/SRS-TRACE.md#2-id-maps).
+- **Identifiers:** ADRs and this roadmap use the component IDs `MDG / SCG / FDM / ADM / SMM / DVE` and cite requirements as `DVE.23`, `SMM.6.13` or `DVE.23–33` ([SRS §2](../requirements/SRS.md#2-conventions), [ADR-0002](adr/0002-canonical-component-identifiers.md)).
 - **Status lifecycle:**
 
   | Status | Meaning |

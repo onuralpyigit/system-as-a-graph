@@ -81,7 +81,7 @@ A Turkish translation with the same test case and requirement IDs is in [STD.tr.
 3. Remove one item from the seed: it is marked missing, and no generated value takes its place.
 
 *Expected:* the content is complete, and missing items are marked.
-*Automated by:* `mdg/domain/test_model_setup_data_graph.py` and `mdg/adapters/test_{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py`, which cover entities, relationships, QoS without Lifespan, and bandwidth. Gaps are listed in [SRS-TRACE §4](../requirements/SRS-TRACE.md#4-model-setup-data-content-needed-downstream).
+*Automated by:* `mdg/domain/test_model_setup_data_graph.py` and `mdg/adapters/test_{system_repo,ansible_repo,source_code,type_support,message_file}_parser.py`, which cover entities, relationships, QoS without Lifespan, and bandwidth. Gaps are listed in [SRS-TRACE §2](../requirements/SRS-TRACE.md#2-model-setup-data-content-needed-downstream).
 
 ---
 
