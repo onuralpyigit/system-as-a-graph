@@ -1,5 +1,5 @@
 """Source code repository that only checks access and lists versions; the API
-never clones or acquires files (SRS DSM-DVE req 7; DSM-MDG req 11)."""
+never clones or acquires files (SRS DVE.5; MDG.12)."""
 
 from __future__ import annotations
 

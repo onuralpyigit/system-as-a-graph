@@ -10,7 +10,7 @@
   --ok-dim: rgba(53, 224, 127, 0.45);
   --warn: #ffc46b;
   --warn-dim: rgba(255, 196, 107, 0.45);
-  /* The search's find (req 43): a warm gold no other element wears, so the
+  /* The search's find (DVE.11–12): a warm gold no other element wears, so the
      picked box and row stand out from the cyan. */
   --mark: #ffd166;
   --mark-dim: rgba(255, 209, 102, 0.5);
@@ -26,7 +26,7 @@
   --tint-mark: rgba(255, 209, 102, 0.12);
   --tint-mark-strong: rgba(255, 209, 102, 0.2);
 
-  /* The graph stage's glass panels, search and hover cards (req 43): rim and lift. */
+  /* The graph stage's glass panels, search and hover cards (DVE.11–12): rim and lift. */
   --glass-line: rgba(34, 230, 245, 0.42);
   /* The tint over a stage card's frosted fill; the decks' panels and the
      graph stage's hover cards take the same. */
@@ -1684,7 +1684,7 @@ html::-webkit-scrollbar-corner,
   flex: none;
 }
 
-/* Marks a candidate version (SRS DSM-MDG req 11). */
+/* Marks a candidate version (SRS MDG.12). */
 .units__badge {
   flex: none;
   padding: 2px .7rem;
@@ -1697,12 +1697,12 @@ html::-webkit-scrollbar-corner,
 }
 
 /* Each inventory row ends in its version picker: the unit's own version, or a
-   candidate one from the source repository (SRS DSM-MDG req 11). */
+   candidate one from the source repository (SRS MDG.12). */
 .units__row {
   align-items: center;
 }
 
-/* The row's version control (SRS DSM-MDG req 11): the version and an edit icon
+/* The row's version control (SRS MDG.12): the version and an edit icon
    until the unit's versions are read, then a native select in a pill. */
 .vedit {
   display: flex;
@@ -1881,7 +1881,7 @@ html::-webkit-scrollbar-corner,
 /* ------------------------------------------------ run card */
 
 /* State bar over the console, in one panel that fills the card: the card's
-   frame is its only frame, so it clips itself to the card's rounding (req 6).
+   frame is its only frame, so it clips itself to the card's rounding (DVE.8).
    The bar is a model panel's bar: the same height, glyph and label size, the
    state where the panel's name goes and the figures in the count's slot.
    The panel's parts sit over its frosted backdrop; the bar rounds with the frame. */
@@ -2444,7 +2444,7 @@ html::-webkit-scrollbar-corner,
 /* ------------------------------------------------ graph (system hierarchy) */
 
 /* The seventh stage: the model card's file as the CSMS > CSS > CSCI > CSC
-   > CSU tree drawn by static/graph.js (SRS DSM-DVE req 43). The picture
+   > CSU tree drawn by static/graph.js (SRS DVE.11–12). The picture
    alone, edge to edge under the stepper. */
 .shell--graph {
   width: 100%;
@@ -2470,7 +2470,7 @@ body.body--graph .graph__canvas .tooltip::before {
 
 
 /* The frame goes with the model deck's; the border too, so the stage
-   runs edge to edge (req 43). */
+   runs edge to edge (DVE.11–12). */
 .card[data-view="graph"] {
   width: 100%;
   border: 0;
@@ -2513,7 +2513,7 @@ body.body--graph::before {
   background: var(--top-shade);
 }
 
-/* The title and the context line (req 4, 16) float on the stage's left
+/* The title and the context line (DVE.4) float on the stage's left
    under the stepper, clear of the search panel, over the top shade. */
 .shell--graph .title,
 .shell--graph .context {
@@ -2586,7 +2586,7 @@ body.body--graph::before {
   cursor: default;
 }
 
-/* The search panel (req 43) in the stage's top right corner: the model
+/* The search panel (DVE.11–12) in the stage's top right corner: the model
    deck's panel (.mpanel: rim, radius, brackets, frosted fill) without a
    bar, the field being its head; in its body the type chips and the
    hardware view's filters as titled rows of pill chips, the match count,
@@ -2796,7 +2796,7 @@ body.body--graph::before {
   box-shadow: inset 2px 0 0 0 var(--cyan);
 }
 
-/* The selected row (req 43) in the find's gold: a warm fill and the edge
+/* The selected row (DVE.11–12) in the find's gold: a warm fill and the edge
    in gold, its glyph and pill too. */
 .gsearch__row.gsearch__row--active,
 .gsearch__row.gsearch__row--active:hover {
@@ -3156,7 +3156,7 @@ body.body--graph::before {
 
 /* ------------------------------------------------ boxes */
 
-/* The one card every box is drawn as (a G6 HTML node, SRS DSM-SMM req 6):
+/* The one card every box is drawn as (a G6 HTML node, SRS SMM.6):
    dark glass in a glowing cyan frame, glyph left, two lines of text, toggle right. */
 .box {
   display: flex;
@@ -3245,7 +3245,7 @@ body.body--graph::before {
   text-shadow: 0 0 6px rgba(34, 230, 245, 0.5);
 }
 
-/* The rows of a relation card under its header (SRS DSM-SMM req 7). */
+/* The rows of a relation card under its header (SRS SMM.7). */
 .list {
   display: flex;
   flex: 1 1 auto;
@@ -3326,7 +3326,7 @@ body.body--graph::before {
   background-color: var(--tint-cyan);
 }
 
-/* The row the search landed on (req 43), in the find's gold; kept across
+/* The row the search landed on (DVE.11–12), in the find's gold; kept across
    the card's re-renders. */
 .list__row--highlight,
 .list__row--highlight:hover {
@@ -3362,7 +3362,7 @@ body.body--graph::before {
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
 }
 
-/* The box the search landed on (req 43): the find's gold frame and glow
+/* The box the search landed on (DVE.11–12): the find's gold frame and glow
    over a warm fill, apart from the cyan boxes and the pointer's hover.
    After the hover rule, so a box that is both shows the find. */
 .box--highlight {
@@ -3414,7 +3414,7 @@ body.body--graph::before {
   background-color: var(--mark);
 }
 
-/* The hover cards showing attributes (req 43), G6's for boxes and the
+/* The hover cards showing attributes (DVE.11–12), G6's for boxes and the
    page's own for rows: the search panel's card tuned to a hover card, no
    brackets, a 1px rim in the panel's cyan, a smaller radius, a deeper
    frosted fill and a drop shadow to float over the picture, tighter

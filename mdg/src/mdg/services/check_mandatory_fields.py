@@ -1,5 +1,5 @@
 """Checks mandatory field presence over all acquired and parsed source data
-and records each failure (SRS DSM-MDG req 17-18)."""
+and records each failure (SRS MDG.20–21)."""
 
 from __future__ import annotations
 
@@ -15,14 +15,14 @@ from mdg.domain.source_data import ConnectsTo, Message, Topic, UnitRelation
 
 @dataclass(frozen=True)
 class MandatoryFieldRule:
-    """A field that must be present and non-empty on records of one type (req 17)."""
+    """A field that must be present and non-empty on records of one type (MDG.20)."""
     field_name: str
     applies_to: type
 
 
 class CheckMandatoryFields:
     """Applies the rules to every record and records reason, source name,
-    source type, project/platform and time for each failure (req 18)."""
+    source type, project/platform and time for each failure (MDG.21)."""
 
     def __init__(self, rules: List[MandatoryFieldRule]):
         self._rules = rules

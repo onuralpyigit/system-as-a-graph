@@ -1,5 +1,5 @@
 """Port for parsing the type support code of a run into topics with their QoS
-(SRS DSM-MDG req 19)."""
+(SRS MDG.22)."""
 
 from __future__ import annotations
 

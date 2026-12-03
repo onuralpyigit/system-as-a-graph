@@ -1,12 +1,12 @@
-"""DSM-MDG, Model Data Generator (SRS DSM-MDG req 1): the library facade.
+"""MDG, Model Data Generator (SRS MDG.1): the library facade.
 
 A run (`produce_model_setup_data`) acquires the project context and the
 Software Unit Version Inventory from the configuration management database
-(req 5-11), clones the system repo and the ansible repo named in mdg.ini and
-parses them (req 2.4, 3, 13), clones the software units the system repo names
-and records their files and errors (req 13-16), regenerates and parses each
+(MDG.5–10, 12), clones the system repo and the ansible repo named in mdg.ini and
+parses them (MDG.2.4, 3, 13), clones the software units the system repo names
+and records their files and errors (MDG.13–15, 19), regenerates and parses each
 unit's source data, parses type support once, checks mandatory fields
-(req 17-18) and saves the Model Setup Data file under the workspace (req 19).
+(MDG.20–21) and saves the Model Setup Data file under the workspace (MDG.22).
 """
 
 from __future__ import annotations
@@ -90,17 +90,17 @@ def config() -> Config:
 
 
 def config_management_repository(source: DataSourceConfig) -> IConfigManagementRepository:
-    """The configuration management database of a data source (req 2.1, 4)."""
+    """The configuration management database of a data source (MDG.2.1, 4)."""
     return MysqlConfigManagementRepository.from_data_source_config(source)
 
 
 def source_code_repository(source: DataSourceConfig) -> ISourceCodeRepository:
-    """The source code repository of a data source (req 2.2, 4)."""
+    """The source code repository of a data source (MDG.2.2, 4)."""
     return GitSourceCodeRepository.from_data_source_config(source, _mandatory_files(), config().workspace.system_repo)
 
 
 def model_setup_data_store(workspace: Optional[Path] = None) -> IModelSetupDataStore:
-    """The store of the Model Setup Data files under the workspace (req 19; DSM-DVE req 5)."""
+    """The store of the Model Setup Data files under the workspace (MDG.22; DVE.6)."""
     return FilesystemModelSetupDataStore(_workspace(workspace))
 
 
@@ -117,7 +117,7 @@ def produce_model_setup_data(
     workspace: Optional[Path] = None,
 ) -> ProductionResult:
     """Runs the Model Setup Data production process for one selection in the
-    run directory keyed by run_id (req 5-19). `progress` receives the percent
+    run directory keyed by run_id (MDG.5–10, 12–15, 18–22). `progress` receives the percent
     done and the phase name after each work unit."""
     settings = config()
     files = _mandatory_files()

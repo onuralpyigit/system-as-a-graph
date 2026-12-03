@@ -33,7 +33,7 @@
     );
   }
 
-  /* Produced files are addressed by their selection and run id (req 5). */
+  /* Produced files are addressed by their selection and run id (DVE.6). */
   function mdgFilesUrl(selection, runId, suffix) {
     var base = selectionUrl(selection) + "/mdg-files";
     return runId ? base + "/" + encodeURIComponent(runId) + "/" + suffix : base;
@@ -118,7 +118,7 @@
     // The last run that ended for this selection, {task_id, project_id, platform_id,
     // version_id, seen}; its console is rebuilt from the server on boot.
     lastRun: null,
-    // The unit versions under evaluation, unit name to version (SRS DSM-MDG req 11).
+    // The unit versions under evaluation, unit name to version (SRS MDG.12).
     candidates: {},
     // The produced files of the selection, newest first; null until asked.
     files: null,
@@ -377,7 +377,7 @@
     runResultUnseen = !!state.lastRun && !state.lastRun.seen;
     state.ui = { view: saved.view || null, model_file: saved.model_file || null };
     state.graphMode = saved.graph_mode === "hw" ? "hw" : "sw";
-    // A run in flight owns the candidates it evaluates (SRS DSM-MDG req 11).
+    // A run in flight owns the candidates it evaluates (SRS MDG.12).
     state.candidates = candidateMap(state.activeTask ? state.activeTask.candidates : savedCandidates(saved));
   }
 
@@ -429,7 +429,7 @@
     closeRunPoll();
   }
 
-  /* Where the user stands, kept in the browser under their name (req 5). */
+  /* Where the user stands, kept in the browser under their name (DVE.6). */
   function saveUserState() {
     if (!state.username || state.view === "boot" || state.view === "login") {
       return;
@@ -890,7 +890,7 @@
 
   /* ----------------------------------------------------------- inventory */
 
-  /* The Software Unit Version Inventory of the confirmed context (SRS DSM-MDG req 10). */
+  /* The Software Unit Version Inventory of the confirmed context (SRS MDG.10). */
 
   // Every unit the database returned; the filter narrows what is drawn.
   var allUnits = null;
@@ -1030,7 +1030,7 @@
   /* ------------------------------------------------------- candidates */
 
   /* The unit versions being evaluated for installation, chosen per row
-   * (SRS DSM-MDG req 11). The versions come from the source repository. */
+   * (SRS MDG.11). The versions come from the source repository. */
 
   // Versions per unit as the repository last reported them; null when the request
   // failed. Read only when a row's dropdown is opened: each read is a git call.
@@ -1226,7 +1226,7 @@
 
   /* ----------------------------------------------------------------- run */
 
-  /* Model Setup Data production (req 6, 8): submit the run, then poll its
+  /* Model Setup Data production (DVE.8–9): submit the run, then poll its
    * state and new log lines every RUN_POLL_MS until a terminal state. */
   var RUN_POLL_MS = 1000;
   // Consecutive failed polls tolerated before the card gives up.
@@ -1324,7 +1324,7 @@
     openRunPoll(task.task_id);
   }
 
-  /* The files produced for this context, everyone's, read fresh on every visit (req 5). */
+  /* The files produced for this context, everyone's, read fresh on every visit (DVE.6). */
   function loadFiles() {
     var selection = state.selection;
     if (!selection) {
@@ -1402,7 +1402,7 @@
     main.appendChild(span("filerow__when", generatedAt(file.generated_at)));
     main.appendChild(span("filerow__by", file.produced_by || "unknown"));
     main.appendChild(span("filerow__scale", scaleSummary(file.scale)));
-    // A file produced with candidates says which (SRS DSM-MDG req 11).
+    // A file produced with candidates says which (SRS MDG.12).
     (file.candidates || []).forEach(function (candidate) {
       main.appendChild(span("units__badge", candidate.unit_name + " " + candidate.version));
     });
@@ -1907,13 +1907,13 @@
 
   /* --------------------------------------------------------------- model */
 
-  /* The Model Setup Data file read back a panel at a time (req 8); fetched
+  /* The Model Setup Data file read back a panel at a time (DVE.9); fetched
    * once per run and kept. */
 
   // What the writer leaves where a source had nothing to give.
   var MISSING = "NOT_FOUND";
 
-  // The file read back once and kept (req 8); resolves with nothing when
+  // The file read back once and kept (DVE.9); resolves with nothing when
   // another file took the card meanwhile. Errors are the caller's to show.
   function loadModel(runId) {
     if (state.model) {
@@ -1980,7 +1980,7 @@
     });
   }
 
-  // The file's context line (req 4, 16) into one view's cells; the model
+  // The file's context line (DVE.4) into one view's cells; the model
   // card and the graph stage each have a set.
   function fillModelContext(model, cells) {
     var context = model.context || {};
@@ -2049,7 +2049,7 @@
     });
   }
 
-  // One row per file obtained (SRS DSM-MDG req 14).
+  // One row per file obtained (SRS MDG.14).
   function renderModelLog(model) {
     var files = model.acquired_files || [];
     setPanelCount(el.modelLogCount, files.length);
@@ -2070,7 +2070,7 @@
     });
   }
 
-  // The file's error records: status, reason, source and project/platform (SRS DSM-MDG req 18).
+  // The file's error records: status, reason, source and project/platform (SRS MDG.21).
   function renderModelErrors(model) {
     var errors = model.errors || [];
     setPanelCount(el.modelErrorCount, errors.length);
@@ -2095,7 +2095,7 @@
   /* --------------------------------------------------------------- graph */
 
   /* The model card's file drawn as the system hierarchy by static/graph.js
-   * (SRS DSM-DVE req 43). The model is fetched once (req 8), shared with the
+   * (SRS DVE.11–12). The model is fetched once (DVE.9), shared with the
    * model card, and redrawn only when another file takes the card. */
 
   // The model the picture on screen was drawn from, and in which mode.
@@ -2131,7 +2131,7 @@
   }
 
   function renderGraph(model) {
-    // The tree's model named under the title (req 4, 16), as the model card does.
+    // The tree's model named under the title (DVE.4), as the model card does.
     fillModelContext(model, {
       line: el.graphContext,
       project: el.graphProject,
@@ -2209,7 +2209,7 @@
 
   function wireGraph() {
     DsmHierarchyGraph.mount(el.graphCanvas, el.graphSearch);
-    // The model card's way on to the view step (req 43).
+    // The model card's way on to the view step (DVE.11–12).
     el.modelView.addEventListener("click", enterGraph);
     // The switch's other segment redraws the loaded model as that picture.
     el.title.addEventListener("click", function (event) {

@@ -1,5 +1,5 @@
 """The task service over a recording task runner and log, and its child-side
-production with mdg mocked (SRS DSM-DVE req 6, 8)."""
+production with mdg mocked (SRS DVE.8–9)."""
 
 from unittest import mock
 

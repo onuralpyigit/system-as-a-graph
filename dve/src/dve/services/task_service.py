@@ -1,6 +1,6 @@
 """The background tasks the API starts and tracks: each job is a module-level
 function the task runner runs in a child process, started by its own
-`start_<job>` (SRS DSM-DVE req 6, 8, 50)."""
+`start_<job>` (SRS DVE.8–9, 52–54)."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def run_production(
 ) -> dict:
     """One Model Setup Data production with the task's id as the run id;
     `sources` maps source type values to DataSourceConfig payloads and
-    `candidates` are the optional {"unit_name", "version"} entries under evaluation (req 6)."""
+    `candidates` are the optional {"unit_name", "version"} entries under evaluation (DVE.8)."""
     chosen = Selection.from_dict(selection)
     if chosen is None:
         raise ValueError(f"incomplete selection: {selection}")
@@ -63,19 +63,19 @@ class TaskService:
         candidates: Optional[List[dict]] = None,
     ) -> str:
         """Starts one production for the selection with the session's data sources
-        and returns its task id (req 6); `candidates` are the optional
-        {"unit_name", "version"} entries under evaluation (SRS DSM-MDG req 11)."""
+        and returns its task id (DVE.8); `candidates` are the optional
+        {"unit_name", "version"} entries under evaluation (SRS MDG.12)."""
         payload = {source_type.value: source.to_dict() for source_type, source in sources.items()}
         return self._runner.submit(run_production, selection.to_dict(), payload, produced_by, list(candidates or []))
 
     def status(self, task_id: str) -> TaskStatus:
-        """The current status of a task; an unknown id reports as PENDING (req 6)."""
+        """The current status of a task; an unknown id reports as PENDING (DVE.8)."""
         return self._runner.status(task_id)
 
     def cancel(self, task_id: str) -> TaskStatus:
-        """Revokes a queued or running task and returns its status (req 6)."""
+        """Revokes a queued or running task and returns its status (DVE.8)."""
         return self._runner.cancel(task_id)
 
     def log_since(self, task_id: str, index: int) -> List[str]:
-        """The task's log lines from 0-based `index` to the end (req 8)."""
+        """The task's log lines from 0-based `index` to the end (DVE.9)."""
         return self._log.lines_since(task_id, index)

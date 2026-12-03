@@ -1,5 +1,5 @@
 """dve.ini loading, the logging it drives and the runtime's check for the two
-data source sections (SRS DSM-DVE req 4, 7, 8)."""
+data source sections (SRS MDG.4; DVE.5, 9)."""
 
 import logging
 import os

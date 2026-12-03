@@ -1,4 +1,4 @@
-"""Port for the LDAP directory service that authenticates users (SRS DSM-DVE req 3)."""
+"""Port for the LDAP directory service that authenticates users (SRS DVE.3)."""
 
 from __future__ import annotations
 
@@ -13,4 +13,4 @@ class IDirectoryService(ABC):
 
     @abstractmethod
     def authenticate(self, username: str, password: str) -> Optional[User]:
-        """The user the credentials belong to, or None when they are refused (req 3)."""
+        """The user the credentials belong to, or None when they are refused (DVE.3)."""

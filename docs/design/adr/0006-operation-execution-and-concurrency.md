@@ -7,20 +7,20 @@
 | Deciders | CDR Board |
 | Consulted | Development team, platform team, pipeline owners |
 | Kind | Ratify |
-| Traces | DVE.6–7, 9, 14–15, 17, 24, 27, 78; SMM.29–31; QA-02, QA-07, QA-08 |
-| Resolves | DP-16 (SRS SMM.30 concurrent user/operation count) |
+| Traces | DVE.5, 8, 10, 13, 17–18, 49, 52–54, 58; SMM.11, 19–20; QA-02, QA-07, QA-08 |
+| Resolves | DP-16 (SRS SMM.20 concurrent user/operation count) |
 | Decide by | Wave A1 (2026-12-04); §4 retries and source health by Wave B (2027-01-22) |
 | Supersedes | — |
 
 ## Context and Problem Statement
 
-Model Data production, model construction, field-record parsing, synthetic data generation, AED preparation/binding, verification, behavioral analysis and installation evaluation all outlive an HTTP request:
+Model Setup Data production, model construction, field-record parsing, synthetic data generation, AED preparation/binding, verification, behavioral analysis and installation evaluation all outlive an HTTP request:
 
-* Interactive users and automation clients must start, monitor and cancel operations (DVE.6, 9, 14–15, 27).
-* Production-pipeline and multi-user analysis/simulation operations must run concurrently and independently without interfering with one another, up to a concurrency target determined in critical design (SMM.30, DVE.78; DP-16).
-* Multiple concurrent user sessions must read and edit a System Model without corrupting integrity or query consistency (SMM.29).
-* Interrupted or failed operations must record the error cause, interrupted stage and timestamp (DVE.24).
-* Accessibility status of configured data sources must be displayed continuously and traceably (DVE.7).
+* Interactive users and automation clients must start, monitor and cancel operations (DVE.8, 10, 17–18, 52–54).
+* Production-pipeline and multi-user analysis/simulation operations must run concurrently and independently without interfering with one another, up to a concurrency target determined in critical design (SMM.20, DVE.58; DP-16).
+* Multiple concurrent user sessions must read and edit a Core System Model without corrupting integrity or query consistency (SMM.19).
+* Interrupted or failed operations must record the error cause, interrupted stage and timestamp (DVE.49).
+* Accessibility status of configured data sources must be displayed continuously and traceably (DVE.5).
 
 Earlier SDP §5 drafts proposed Procrastinate on PostgreSQL, and an early prototype used Celery + Redis. Commit `1157784` removed Celery, Redis and Docker to fit the containerless offline host (ADR-0004), replacing them with `MultiprocessingTaskRunner`.
 
@@ -28,9 +28,9 @@ Earlier SDP §5 drafts proposed Procrastinate on PostgreSQL, and an early protot
 
 * Zero external queue/broker daemons to install and operate offline (QA-10).
 * Process-level memory and crash isolation per operation, with clean process-group cancellation (QA-02, QA-08).
-* Guaranteed capacity for CI deployment-pipeline evaluations even when heavy simulations are queued (DVE.27, 78).
-* Snapshot-consistent reads and race-free working-model edits across parent threads and spawned children (SMM.29).
-* Durable operation, stage-interruption and log records across restarts of `dsm` (DVE.24–25, QA-04).
+* Guaranteed capacity for CI deployment-pipeline evaluations even when heavy simulations are queued (DVE.52–54, 58).
+* Snapshot-consistent reads and race-free working-model edits across parent threads and spawned children (SMM.19).
+* Durable operation, stage-interruption and log records across restarts of `dsm` (DVE.49–50, QA-04).
 
 ## Considered Options
 
@@ -57,18 +57,18 @@ Chosen options: **a spawned child process per operation persisted in SQLite**, *
 * **As-built defects and gaps identified during code audit (fixed in R3):**
   1. State and logs live only in RAM and vanish on `dsm` restart; `_tasks` and `_lines` never evict finished entries.
   2. `status(unknown_id)` (`multiprocessing_task_runner.py:182`) returns `200 PENDING` instead of `404`, and `cancel(unknown_id)` (`line 195`) inserts a permanent phantom `REVOKED` entry into `_tasks` (unbounded memory leak).
-  3. `run_task` (`line 135`) converts exceptions to `str(exc)`, losing `ErrorRecord`, and `cancel()` (`line 134, 199`) marks `REVOKED` without recording the interrupted `stage` (`progress_phase`), cause or timestamp required by DVE.24.
+  3. `run_task` (`line 135`) converts exceptions to `str(exc)`, losing `ErrorRecord`, and `cancel()` (`line 134, 199`) marks `REVOKED` without recording the interrupted `stage` (`progress_phase`), cause or timestamp required by DVE.49.
   4. `terminate()` kills only the direct child Python process; `git` and `gmake` subprocesses are not placed in their own process group (`start_new_session=True`), risking orphaned grandchildren on cancel.
   5. Any signed-in user knowing a `task_id` can cancel another user's task (`api.py:374`).
 
 **Target execution contract (To build):**
 
 * **Durable SQLite backing:** before spawning, the API inserts a `common_operation` row (ADR-0007) and uses `operation_id` as the task ID. Unknown IDs return `404`. The watcher thread persists state transitions, `progress_percent`, `progress_phase`, structured `ErrorRecord` dicts, and `operation_log` rows (`0`-based `seq`, preserving `?after=-1` cursor compatibility with `app.js`).
-* **Complete interruption recording (DVE.24):** every non-success exit—uncaught exception, unexpected child exit code, user/API `cancel()`, `SIGTERM` (`stage = shutdown`), and start-up recovery of orphaned `queued`/`running` rows (`stage = interrupted`)—records an `ErrorRecord` containing the failure/cancellation cause, the exact active `progress_phase` at interruption, and the UTC timestamp.
+* **Complete interruption recording (DVE.49):** every non-success exit—uncaught exception, unexpected child exit code, user/API `cancel()`, `SIGTERM` (`stage = shutdown`), and start-up recovery of orphaned `queued`/`running` rows (`stage = interrupted`)—records an `ErrorRecord` containing the failure/cancellation cause, the exact active `progress_phase` at interruption, and the UTC timestamp.
 * **Process-group cleanup:** external tools (`git`, `gmake`) run with `start_new_session=True`, and the child's `SIGTERM` handler kills any active subprocess group (`os.killpg`) before raising `Cancelled`.
 * **Start-up orphan sweep:** alongside marking stale `queued`/`running` rows `failed (interrupted)`, start-up deletes any orphaned `candidate` or temporary working-snapshot graph instances left in the graph store (ADR-0011) so crashed runs never leak against the live-instance cap (§3).
 
-### 2. Concurrency control and isolation (SMM.29)
+### 2. Concurrency control and isolation (SMM.19)
 
 * **Race-free snapshot reads:**
   * Operations against an immutable `baseline` or `candidate` instance read `(instance_id, revision = 0)` directly.
@@ -77,7 +77,7 @@ Chosen options: **a spawned child process per operation persisted in SQLite**, *
   * Working-model edits (`apply_edit`, `undo_edit`, ADR-0011) execute in the API process under the per-instance `threading.RLock`.
   * Each request supplies `expected_revision`; SMM atomically checks and bumps `revision` in `smm_model_instance` (`UPDATE smm_model_instance SET revision = revision + 1 WHERE instance_id = ? AND revision = ?`), returning `409 Conflict` with the current revision on mismatch, and commits the structural mutation plus re-derived `DEPENDS_ON` edges in one graph-store transaction before releasing the lock.
 
-### 3. Per-class queues, non-deadlocking coordinators and limits (SMM.30, DP-16)
+### 3. Per-class queues, non-deadlocking coordinators and limits (SMM.20, DP-16)
 
 Every `common_operation.type` (ADR-0007) maps to one of three isolated FIFO queues configured in `[operations]` of `dve.ini` (sized for the 10+ core reference host of ADR-0020):
 
@@ -87,7 +87,7 @@ Every `common_operation.type` (ADR-0007) maps to one of three isolated FIFO queu
 | `interactive` | `model_data_production`, `model_construction`, `field_record_ingestion`, `aed_production`, `aed_binding`, `structural_verification` | `4` | Short-to-medium operator workflows |
 | `simulation` | `synthetic_data_production`, `simulation_analysis`, `field_analysis` | `2` | CPU- and memory-intensive analytical runs |
 
-* **Non-deadlocking multi-unit evaluations (DVE.78):** when an automation request submits $N$ candidate units in one batch, the parent batch `operation` row is a **non-process coordinator record** in SQLite (`executor_ref = NULL`). Only the per-unit child `installation_evaluation` operations occupy `pipeline` worker slots (and each unit worker invokes `mdg` and `smm` in-process inside its own child rather than enqueueing nested tasks). Thus four concurrent multi-unit CI pipelines can never deadlock waiting for child slots on the same queue.
+* **Non-deadlocking multi-unit evaluations (DVE.58):** when an automation request submits $N$ candidate units in one batch, the parent batch `operation` row is a **non-process coordinator record** in SQLite (`executor_ref = NULL`). Only the per-unit child `installation_evaluation` operations occupy `pipeline` worker slots (and each unit worker invokes `mdg` and `smm` in-process inside its own child rather than enqueueing nested tasks). Thus four concurrent multi-unit CI pipelines can never deadlock waiting for child slots on the same queue.
 * **Session and model caps:**
 
   | Resource limit | Initial value | Enforcement |
@@ -98,8 +98,8 @@ Every `common_operation.type` (ADR-0007) maps to one of three isolated FIFO queu
 
 ### 4. Source health monitoring and retry policy (open, decide by Wave B)
 
-* **Question:** how are continuous data-source accessibility tracking (DVE.7) and transient-fault retries/idempotency (DVE.6, 14–15; QA-08) parameterized?
-* **Mandatory constraint for DVE.7:** SRS DVE.7 requires *continuously and traceably* displaying the accessibility status of all configured data sources—fail-fast during runs alone is insufficient. Wave B will fix the background/on-demand probe interval, timeout, `common_source_health` retention in SQLite (ADR-0007), and UI status-indicator states, alongside per-class idempotency keys (`Idempotency-Key` header) and bounded transient network retry rules for `EXT-IF-01…04`.
+* **Question:** how are continuous data-source accessibility tracking (DVE.5) and transient-fault retries/idempotency (DVE.8, 17–18; QA-08) parameterized?
+* **Mandatory constraint for DVE.5:** SRS DVE.5 requires *continuously and traceably* displaying the accessibility status of all configured data sources—fail-fast during runs alone is insufficient. Wave B will fix the background/on-demand probe interval, timeout, `common_source_health` retention in SQLite (ADR-0007), and UI status-indicator states, alongside per-class idempotency keys (`Idempotency-Key` header) and bounded transient network retry rules for `EXT-IF-01…04`.
 
 ### Consequences
 
@@ -129,7 +129,7 @@ Every `common_operation.type` (ADR-0007) maps to one of three isolated FIFO queu
 ### Procrastinate on PostgreSQL (earlier SDP §5)
 
 * Good, because task queueing shares ACID transactions with relational records.
-* Bad, because SaaG uses embedded SQLite rather than a PostgreSQL server (ADR-0007).
+* Bad, because DSM uses embedded SQLite rather than a PostgreSQL server (ADR-0007).
 
 ### Optimistic revisions with pre-spawn snapshot isolation (chosen)
 
@@ -144,7 +144,7 @@ Every `common_operation.type` (ADR-0007) maps to one of three isolated FIFO queu
 ### Last write wins
 
 * Good, because it needs no revision plumbing.
-* Bad, because silent lost updates and mid-query mutations violate SMM.29.
+* Bad, because silent lost updates and mid-query mutations violate SMM.19.
 
 ### Per-class FIFO queues with reserved limits (chosen)
 
@@ -154,11 +154,11 @@ Every `common_operation.type` (ADR-0007) maps to one of three isolated FIFO queu
 ### Single shared concurrency pool (as built)
 
 * Good, because all CPU cores are pooled dynamically.
-* Bad, because 10 long simulations starve CI pipeline evaluations, violating SMM.30 and DVE.27/78 responsiveness.
+* Bad, because 10 long simulations starve CI pipeline evaluations, violating SMM.20 and DVE.52–54, 58 responsiveness.
 
 ## More Information
 
 * Code: `dve/src/dve/adapters/multiprocessing_task_runner.py`, `dve/src/dve/adapters/in_memory_task_log.py`, `dve/src/dve/services/task_service.py`, `dve/src/dve/domain/task_status.py`
-* [SRS SMM.29–30, DVE.6–7, 24, 27, 78](../../requirements/SRS.md)
+* [SRS SMM.19–20, DVE.5, 8, 49, 52–54, 58](../../requirements/SRS.md)
 * Related: ADR-0003, ADR-0004, ADR-0005, ADR-0007, ADR-0009, ADR-0011, ADR-0018, ADR-0019, ADR-0020
 * Revisit if R8 load testing shows single-host process spawning cannot meet ADR-0020 throughput budgets, requiring multi-host worker distribution.

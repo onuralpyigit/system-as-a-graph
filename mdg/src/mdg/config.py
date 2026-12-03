@@ -1,6 +1,6 @@
 """Loads mdg.ini: the workspace and the system and ansible repo names, the
 mandatory file rules, the source parser settings and the build switch
-(SRS DSM-MDG req 3, 13, 15, 19)."""
+(SRS MDG.3, 13, 15, 22)."""
 
 from __future__ import annotations
 
@@ -29,14 +29,14 @@ class WorkspaceConfig:
 
 @dataclass(frozen=True)
 class MandatoryFilesConfig:
-    """The include patterns a Makefile must contain to count as found (req 15)."""
+    """The include patterns a Makefile must contain to count as found (MDG.15)."""
     makefile_include_patterns: List[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
 class SourceParserConfig:
     """What the source code parser skips, which imports count as dependencies
-    and which XML element declares a topic (req 19)."""
+    and which XML element declares a topic (MDG.22)."""
     dummy_topic_names: List[str] = field(default_factory=list)
     import_domain_prefix: str = ""
     dependency_suffixes: List[str] = field(default_factory=list)

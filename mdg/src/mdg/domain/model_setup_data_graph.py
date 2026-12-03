@@ -1,8 +1,7 @@
 """The node-relationship graph of the Model Setup Data: nodes (the system
 repo's processor units merged with the ansible repo's), topics, applications,
 libraries and networks, and the runs_on / publishes_to / subscribes_to /
-uses / connects_to relationships between them (SRS DSM-MDG req 19; DSM-SMM
-req 6-7)."""
+uses / connects_to relationships between them (SRS MDG.22; SMM.6–7)."""
 
 from __future__ import annotations
 
@@ -37,7 +36,7 @@ class ModelSetupDataGraph:
         nodes: Iterable[Node] = (),
         networks: Iterable[Network] = (),
     ) -> Dict[str, Any]:
-        """The graph of one run (req 19)."""
+        """The graph of one run (MDG.22)."""
         versions = {u.unit_name: u.version for u in inventory.units}
         # The node set merges the system repo's nodes with the ansible repo's:
         # existing nodes are enriched, ansible nodes the system repo omits are added.

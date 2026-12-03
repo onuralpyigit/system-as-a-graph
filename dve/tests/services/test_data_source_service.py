@@ -1,4 +1,4 @@
-"""Per-session data source connections (SRS DSM-DVE req 4, 7)."""
+"""Per-session data source connections (SRS MDG.4; DVE.5)."""
 
 import pytest
 

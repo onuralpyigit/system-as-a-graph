@@ -7,7 +7,7 @@
 | Deciders | CDR Board |
 | Consulted | Development team, pipeline owners |
 | Kind | Ratify |
-| Traces | DVE.1–2, 27, 77–78; QA-06, QA-11 |
+| Traces | DVE.1–2, 52–54, 57–58; QA-06, QA-11 |
 | Resolves | DP-23 (EXT-IF-07 build automation / CLI protocol and result format), by §3 |
 | Decide by | Wave A1 (2026-12-04); §3 automation contract by Wave E (2027-08-13) |
 | Supersedes | — |
@@ -16,11 +16,11 @@
 
 Earlier SDP §5 drafts specified FastAPI with Pydantic. `dve/` is built on **Flask 2.3.2 with Flask-WTF 1.2.2**. `dve/src/dve/api.py` has 395 lines and 18 routes inside a single `create_app()` factory, backed by 45 API test functions (63 parametrized test items in `dve/tests/test_api.py`).
 
-From R3 onwards the API expands to serve working-model editing, structural verification, synthetic/field workflows, behavioral analysis, findings filtering and report export. DVE.27 requires accepting analysis requests via Build Automation Tools and a CLI—presenting live status of ongoing operations to both interactive users and automation clients—and DVE.77–78 require per-unit and aggregate installation-suitability evaluations in a machine-processable format (EXT-IF-07, DP-23). All dependencies must install offline as CPython 3.9 wheels (ADR-0004).
+From R3 onwards the API expands to serve working-model editing, structural verification, synthetic/field workflows, behavioral analysis, findings filtering and report export. DVE.52–54 requires accepting analysis requests via Build Automation Tools and a CLI—presenting live status of ongoing operations to both interactive users and automation clients—and DVE.57–58 require per-unit and aggregate installation-suitability evaluations in a machine-processable format (EXT-IF-07, DP-23). All dependencies must install offline as CPython 3.9 wheels (ADR-0004).
 
 ## Decision Drivers
 
-* Automation clients and CLI users need a versioned HTTP contract, documented schemas, and deterministic exit semantics (DVE.27, 77–78).
+* Automation clients and CLI users need a versioned HTTP contract, documented schemas, and deterministic exit semantics (DVE.52–54, 57–58).
 * Request validation must handle boolean/numeric zero values accurately and emit the shared `ErrorRecord` structure of ADR-0009.
 * Keeping the working Flask + CSRF + session stack avoids rewriting 18 routes and 63 API tests for zero functional gain.
 * Child-process task execution (ADR-0006) requires a **single-process, multi-threaded** production WSGI server so one parent process owns the child process table while serving 20 concurrent polling users without blocking.
@@ -52,8 +52,8 @@ Chosen option for the framework: **Flask 2.3 with Flask-WTF and `waitress` as th
 ### 2. Rules for growth (Wave A1)
 
 * **Blueprints:** split `api.py` by bounded area (`auth`, `sources`, `model_data`, `operations`, `models`, `verification`, `analysis`, `field_records`, `findings`, `reports`, `health`), each wired to `Runtime` inside `create_app()`. Fix the unnecessary `@config_db_required` guard on local artifact routes and synchronize `DataSourceService._sessions` with a `threading.RLock`.
-* **Versioning and live visibility (DVE.27):**
-  * `/api/v1/` hosts versioned endpoints shared by the UI, CLI, and CI automation, starting in Wave A1 with `/api/v1/operations` (including `GET /api/v1/operations?state=queued,running` so UI users and CLI clients both see all ongoing operations, DVE.27) and `/api/v1/health` (ADR-0020), and growing with each release wave.
+* **Versioning and live visibility (DVE.52–54):**
+  * `/api/v1/` hosts versioned endpoints shared by the UI, CLI, and CI automation, starting in Wave A1 with `/api/v1/operations` (including `GET /api/v1/operations?state=queued,running` so UI users and CLI clients both see all ongoing operations, DVE.52–54) and `/api/v1/health` (ADR-0020), and growing with each release wave.
   * `/api/v1/` accepts either an authenticated browser session (+ CSRF on mutating verbs) or an `Authorization: Bearer <token>` header (exempt from CSRF, ADR-0019). UI-only convenience routes may remain unversioned under `/api/` as aliases over the same services.
 * **Error envelope:** `{"error": "<message>", "code": "<stable_code>", "details": {…}}`, retaining the top-level `error` string for backward compatibility while mapping `code` and `details` directly from `common.errors.ErrorRecord` (ADR-0009) or HTTP transport cases (`csrf`, `not_found`, `conflict`, `rate_limited`, `payload_too_large` derived from `app.config["MAX_CONTENT_LENGTH"]`).
 * **Request validation:** replace `_json_body` with a strict declarative validator requiring `application/json` (except multipart uploads), checking key presence (`key not in body or body[key] is None`) separately from non-empty string rules, validating types/enums, and returning `400` with a `schema` or `missing_field` `ErrorRecord`.
@@ -62,11 +62,11 @@ Chosen option for the framework: **Flask 2.3 with Flask-WTF and `waitress` as th
 
 ### 3. Automation-client and CLI contract (open, decide by Wave E)
 
-* **Question:** what are the exact CLI subcommands, request/response JSON Schemas, and process exit codes for Build Automation Tools and CLI users across **verification, behavioral analysis, and installation evaluation** (DVE.27, 77–78; EXT-IF-07, DP-23)?
+* **Question:** what are the exact CLI subcommands, request/response JSON Schemas, and process exit codes for Build Automation Tools and CLI users across **verification, behavioral analysis, and installation evaluation** (DVE.52–54, 57–58; EXT-IF-07, DP-23)?
 * **Fixed architectural constraints:**
   * Transport is HTTPS REST under `/api/v1/` authenticated by scoped API tokens (ADR-0019).
-  * `dsm` gains `click` subcommands (`click 8.1.8` is already in `dve/wheelhouse/`): e.g. `dsm verify`, `dsm analyze`, `dsm evaluate`, `dsm operations status/list/cancel`—submitting requests to `/api/v1/`, polling with `--wait`, streaming logs, and printing JSON or human-readable summaries (DVE.27).
-  * Multi-unit installation evaluation (DVE.78) creates one non-process parent `operation` row and one independent child `installation_evaluation` `operation_id` per candidate software unit (ADR-0006, ADR-0007).
+  * `dsm` gains `click` subcommands (`click 8.1.8` is already in `dve/wheelhouse/`): e.g. `dsm verify`, `dsm analyze`, `dsm evaluate`, `dsm operations status/list/cancel`—submitting requests to `/api/v1/`, polling with `--wait`, streaming logs, and printing JSON or human-readable summaries (DVE.52–54).
+  * Multi-unit installation evaluation (DVE.58) creates one non-process parent `operation` row and one independent child `installation_evaluation` `operation_id` per candidate software unit (ADR-0006, ADR-0007).
 * **To settle in Wave E:**
   * Exact JSON Schema (`docs/api/evaluation-result-1.0.schema.json`) carrying per-unit `operation_id`, `score`, `score_class`, `conformance`, `blocking_findings`, and `decision` (`allow` | `block`), plus the aggregate result (aligned with ADR-0018);
   * Exact CLI exit-code mapping (`0` = conforming/`allow`, `2` = non-conforming/`block`, `3` = execution/operational error, `4` = authentication/validation error);

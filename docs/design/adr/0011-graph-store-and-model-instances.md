@@ -7,18 +7,18 @@
 | Deciders | CDR Board |
 | Consulted | Development team, platform team |
 | Kind | Decide |
-| Traces | SMM.1, 4, 26–31, 36; MDG.15; DVE.17, 19, 26, 28–58, 71–78; QA-02, QA-03, QA-04, QA-07, QA-10, QA-11 |
-| Resolves | DP-29d, DP-29f (storage of the System Model and the Working Model) |
+| Traces | SMM.1, 4, 10–11, 15, 17–20; MDG.12; DVE.11, 13, 20–39, 51, 55–58; QA-02, QA-03, QA-04, QA-07, QA-10, QA-11 |
+| Resolves | DP-29d, DP-29f (storage of the Core System Model and the Working Model) |
 | Decide by | Wave A2 (2026-12-18), including the R3 engine-confirmation spike |
 | Supersedes | — |
 
 ## Context and Problem Statement
 
-The System Model (ADR-0010) must be stored durably, queried in Cypher by verification rules (DVE.28–49), traversed by behavioral analyses (DVE.53–58), and browsed and edited interactively from the Operations Panel (DVE.17, 19–20, including undoable edits per UXD §4). Four instance roles coexist under concurrent users and CI pipelines (SMM.29–31):
+The Core System Model (ADR-0010) must be stored durably, queried in Cypher by verification rules (DVE.20–33), traversed by behavioral analyses (DVE.35–39), and browsed and edited interactively from the Operations Panel (DVE.11–13, including undoable edits per UXD §4). Four instance roles coexist under concurrent users and CI pipelines (SMM.11, 19–20):
 
-1. **Baseline (`baseline`):** constructed from a validated Model Data file (SMM.4); strictly immutable after construction (DVE.29, 51; SMM.36).
-2. **Working model (`working`):** copied from a baseline (or parent working model) so an operator can add/remove nodes and relationships, update attributes, undo edits, and run hypothetical verifications/analyses without breaking structural integrity (DVE.17).
-3. **Candidate-evaluation model (`candidate`):** process-specific System Model combining candidate unit version(s) with target system units (SMM.31, MDG.15, DVE.71–78).
+1. **Baseline (`baseline`):** constructed from a validated Model Setup Data file (SMM.4); strictly immutable after construction (DVE.20; SMM.15).
+2. **Working model (`working`):** copied from a baseline (or parent working model) so an operator can add/remove nodes and relationships, update attributes, undo edits, and run hypothetical verifications/analyses without breaking structural integrity (DVE.13).
+3. **Candidate-evaluation model (`candidate`):** process-specific Core System Model combining candidate unit version(s) with target system units (SMM.11, MDG.12, DVE.55–58).
 4. **Operation snapshot (`snapshot`):** short-lived read-only copy of a `working` model at a pinned revision created before spawning an operation (ADR-0006 §2).
 
 Nothing is built yet. Earlier SDP §5 drafts named FalkorDB, whereas `SoftwareAsAGraph @ 0bbe06af` implements only `Neo4jRepository` and `MemoryRepository` (zero FalkorDB code exists in `saag`). The target host is air-gapped CentOS 7+ (`glibc 2.17`) with CPython 3.9 and no container runtime (ADR-0004), hosting up to `200` live model instances of ~5,000 units/topics and ~50,000 relationships each (ADR-0006, ADR-0020).
@@ -27,7 +27,7 @@ Nothing is built yet. Earlier SDP §5 drafts named FalkorDB, whereas `SoftwareAs
 
 * Both the graph server binary and its Python driver must install and run offline on CentOS 7 (`glibc 2.17`) + CPython 3.9.
 * Instance copy, delete, and scoped queries must remain fast (< 5 s copy, < 2 s rule queries) even with **200 coexisting model instances** (~2.5M total nodes) loaded simultaneously (QA-02, QA-07).
-* Baselines must be immutable by construction, working-model edits + `DEPENDS_ON` re-derivation must commit atomically and support `[Undo]` (SMM.29, DVE.17, UXD §4), and unit tests must run without a graph server (QA-11).
+* Baselines must be immutable by construction, working-model edits + `DEPENDS_ON` re-derivation must commit atomically and support `[Undo]` (SMM.19, DVE.13, UXD §4), and unit tests must run without a graph server (QA-11).
 * Server licensing must be cleared for on-premises institutional deployment.
 
 ## Considered Options
@@ -52,7 +52,7 @@ Chosen options: **a native Cypher graph server behind SMM's `IGraphStore` port (
 |---|---|
 | `create_instance`, `copy_instance`, `delete_instance`, `list_instances` | Instance lifecycle across `baseline`, `working`, `candidate`, and `snapshot` |
 | `save_graph`, `save_extensions`, `save_derived` | Write structural framework elements, SRS extension elements, and derived weights/`DEPENDS_ON` in a single store transaction |
-| `apply_edit_and_derived` | Atomically apply a forward or inverse (`undo`) structural edit and replace derived weights/`DEPENDS_ON` in **one transaction** (preventing torn intermediate reads, SMM.29) |
+| `apply_edit_and_derived` | Atomically apply a forward or inverse (`undo`) structural edit and replace derived weights/`DEPENDS_ON` in **one transaction** (preventing torn intermediate reads, SMM.19) |
 | `get_graph_data`, `get_layer_data`, `get_statistics`, `export_json`, `close` | Read operations matching `saag` `IGraphRepository` |
 | `query` | Parameterized read-only Cypher execution scoped automatically to `instance_id` (backing ADR-0016 `ModelReader`) |
 
@@ -67,23 +67,23 @@ Chosen options: **a native Cypher graph server behind SMM's `IGraphStore` port (
 | CPython 3.9 wheelhouse | `neo4j` `5.x` (`<6.0`, requires Python `>=3.8`, pure Python `py3-none-any`) + **`pytz`** (`py3-none-any`) | **Current `FalkorDB >= 1.1` requires Python `>= 3.10` (incompatible with CPython 3.9)**; restricted to legacy `FalkorDB == 1.0.x` + `redis >= 4.5` + `async-timeout >= 4.0.3` |
 | Multi-instance isolation & indexing | Single `neo4j` database; **every node carries shared base label `:ModelElement` with `CREATE INDEX model_elem_inst FOR (n:ModelElement) ON (n.instance_id)`** plus per-label composite uniqueness `(instance_id, name)` | Native keyspace `model:<instance_id>`, `GRAPH.COPY`, `GRAPH.DELETE` |
 | Cypher parity with `saag @ 0bbe06af` | Exact dialect used by `saag`'s `Neo4jRepository` | openCypher subset (lacks Neo4j 5 `CALL { … UNION … }` subqueries and composite constraint syntax) |
-| Licence | GPLv3 (installed as an independent OS service process talked to over Bolt via Apache-2.0 `neo4j` Python driver—never linked into SaaG Python code) | SSPL v1 (requires explicit institutional legal clearance) |
+| Licence | GPLv3 (installed as an independent OS service process talked to over Bolt via Apache-2.0 `neo4j` Python driver—never linked into DSM Python code) | SSPL v1 (requires explicit institutional legal clearance) |
 
 * **Why `:ModelElement(instance_id)` is mandatory on Neo4j Community 5:** Neo4j 5 property indexes require a node label; label-less `MATCH (n {instance_id: $id})` performs a full database scan across all 200 instances (~2.5M nodes). Stamping `:ModelElement` on every node ensures `copy_instance`, `delete_instance`, and scoped `ModelReader` queries use an exact index seek in milliseconds.
 * **Default if FalkorDB fails CPython 3.9 / `glibc 2.17` / SSPL checks:** **Neo4j Community 5**.
 
-### 3. Model instance registry, atomic edits and Undo (SMM.26, 29–31; DVE.17)
+### 3. Model instance registry, atomic edits and Undo (SMM.10–11, 19–20; DVE.13)
 
 | `kind` | Source | Mutability | Lifecycle |
 |---|---|---|---|
-| `baseline` | Validated Model Data file (SMM.4) | Immutable (`revision = 0`) | Retained per ADR-0004 §5 |
+| `baseline` | Validated Model Setup Data file (SMM.4) | Immutable (`revision = 0`) | Retained per ADR-0004 §5 |
 | `working` | Copy of a `baseline` or `working` instance | Mutable only via SMM's `apply_edit` / `undo_edit` | Per-user cap `5` (ADR-0006); deleted by owner or TTL |
-| `candidate` | Candidate Model Data file (MDG.15, SMM.31) | Immutable (`revision = 0`) | Deleted automatically when its `installation_evaluation` finishes and findings are saved |
+| `candidate` | Candidate Model Setup Data file (MDG.12, SMM.11) | Immutable (`revision = 0`) | Deleted automatically when its `installation_evaluation` finishes and findings are saved |
 | `snapshot` | Pre-spawn copy of a `working` instance at `(instance_id, revision)` | Immutable | Deleted automatically when the reading operation finishes (swept at start-up on crash, ADR-0006 §1) |
 
 * **SQLite registry (`smm_model_instance` in `dsm.db`, ADR-0007):**
   * `instance_id TEXT PK`, `kind`, `parent_instance_id NULL`, `parent_revision NULL`, `model_data_artifact_id`, `model_data_sha256`, `project`, `platform`, `system_version`, `created_by`, `created_at`, `status` (`creating` \| `ready` \| `failed` \| `deleting`), `revision INTEGER NOT NULL DEFAULT 0`.
-* **Working-model commands and Undo (`DVE.17`, `UXD §4`):**
+* **Working-model commands and Undo (`DVE.13`, `UXD §4`):**
   * Commands: `add_node`, `remove_node(cascade: bool = False)`, `add_relationship`, `remove_relationship`, `update_attributes`.
   * By default, `remove_node(cascade=False)` rejects deleting a node that still has incident structural relationships (`409` / `invalid_relationship` `ErrorRecord`) so users never sever topology silently; when the UI confirms `cascade=True`, SMM captures the node and all incident structural relationships in the edit record's `inverse_command` before removing them.
   * Every edit executes under ADR-0006 §2's per-instance lock and optimistic `expected_revision` check:
@@ -94,7 +94,7 @@ Chosen options: **a native Cypher graph server behind SMM's `IGraphStore` port (
 
 ### Consequences
 
-* Good, because rules and UI views share Cypher over isolated instances, `:ModelElement(instance_id)` prevents Neo4j full-graph scans at 200 instances, and atomic `apply_edit_and_derived` + `undo_edit` satisfy SMM.29 and DVE.17 cleanly.
+* Good, because rules and UI views share Cypher over isolated instances, `:ModelElement(instance_id)` prevents Neo4j full-graph scans at 200 instances, and atomic `apply_edit_and_derived` + `undo_edit` satisfy SMM.19 and DVE.13 cleanly.
 * Good, because pure-Python derivation and `InMemoryGraphStore` keep `smm` and `dve` unit suites fast and server-independent.
 * Bad, because bundling and operating a native graph server + JVM tarball is the heaviest infrastructure component on the offline host.
 * Bad, because Neo4j Community isolation relies on `Neo4jGraphStore` injecting `:ModelElement {instance_id: $id}` into every query; `ModelReader` encapsulates this so rule authors never write raw unscoped queries.
@@ -119,7 +119,7 @@ The Wave A2 spike on a network-disconnected CentOS-7-compatible VM (`glibc 2.17`
 ### In-memory Python graph only
 
 * Good, because zero server processes are installed on the host.
-* Bad, because there is no shared persistent graph for interactive UI exploration/editing (DVE.17, 19–20) and no declarative Cypher engine for rules.
+* Bad, because there is no shared persistent graph for interactive UI exploration/editing (DVE.11–13) and no declarative Cypher engine for rules.
 
 ### Relational node/edge tables in SQLite
 
@@ -129,7 +129,7 @@ The Wave A2 spike on a network-disconnected CentOS-7-compatible VM (`glibc 2.17`
 ### PostgreSQL with Apache AGE
 
 * Good, because relational and openCypher data live in one server.
-* Bad, because SaaG does not deploy PostgreSQL (ADR-0007) and compiling AGE for CentOS 7 offline is high-maintenance.
+* Bad, because DSM does not deploy PostgreSQL (ADR-0007) and compiling AGE for CentOS 7 offline is high-maintenance.
 
 ### Separate graph instance per model (chosen)
 
@@ -144,7 +144,7 @@ The Wave A2 spike on a network-disconnected CentOS-7-compatible VM (`glibc 2.17`
 ### Ephemeral per-operation graph copies only
 
 * Good, because no persistent working models consume disk.
-* Bad, because interactive iterative editing and `[Undo]` in the Operations Panel (DVE.17) require persistent working models across sessions.
+* Bad, because interactive iterative editing and `[Undo]` in the Operations Panel (DVE.13) require persistent working models across sessions.
 
 ## More Information
 

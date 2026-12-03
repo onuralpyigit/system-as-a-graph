@@ -1,5 +1,5 @@
 """The Model Setup Data file payload and the listing record read back from it
-(SRS DSM-MDG req 14, 18, 19; DSM-DVE req 5)."""
+(SRS MDG.14, 21–22; DVE.6)."""
 
 from datetime import datetime
 from pathlib import Path

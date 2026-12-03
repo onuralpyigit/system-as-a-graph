@@ -1,4 +1,4 @@
-"""Locating a unit's mandatory files anywhere under its directory (SRS DSM-MDG req 15)."""
+"""Locating a unit's mandatory files anywhere under its directory (SRS MDG.15)."""
 
 from pathlib import Path
 

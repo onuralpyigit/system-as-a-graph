@@ -1,5 +1,5 @@
 """Port for running tasks in the background and tracking them
-(SRS DSM-DVE req 6, 50)."""
+(SRS DVE.8, 52–54)."""
 
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ class ITaskRunner(ABC):
 
     @abstractmethod
     def status(self, task_id: str) -> TaskStatus:
-        """The current status of a task; an unknown id reports as PENDING (req 6)."""
+        """The current status of a task; an unknown id reports as PENDING (DVE.8)."""
 
     @abstractmethod
     def cancel(self, task_id: str) -> TaskStatus:
-        """Revokes a queued or running task and returns its status (req 6)."""
+        """Revokes a queued or running task and returns its status (DVE.8)."""

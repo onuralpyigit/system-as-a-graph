@@ -1,6 +1,6 @@
 """In-memory adapter of the task log port: one line list per task, kept for the
 process lifetime and bounded so a chatty run cannot grow it without end
-(SRS DSM-DVE req 6, 8)."""
+(SRS DVE.8–9)."""
 
 from __future__ import annotations
 

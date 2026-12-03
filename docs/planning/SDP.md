@@ -1,8 +1,14 @@
-# Software Development Plan (SDP): System as a Graph (SaaG)
+# Software Development Plan (SDP): Digital System Model (DSM)
 
-**Definition:** This Software Development Plan (SDP) is the plan for performing the software development of the System as a Graph (SaaG) Computer Software Configuration Item (CSCI). It decomposes the work defined in the SRS into a Work Breakdown Structure (WBS) of functional deliverables, and sequences those deliverables into a series of incremental builds. Every WBS deliverable and every increment is traceable to the CSU-scoped requirements in the SRS.
+This plan covers the development of the Digital System Model (DSM) CSCI:
 
-**Purpose:** The WBS (§1) establishes the full scope of development work, organized by Computer Software Component (CSC) and Computer Software Unit (CSU). The Incremental Development Plan (§2) sequences that work into a strictly serial series of builds — one increment at a time, in dependency-safe order. Each increment is scoped to one or more CSCs/CSUs plus, where relevant, the corresponding slice of DVE (Operations and Visualization), SaaG's front-door UI capability, so that every increment produces an end-to-end, demonstrable capability.
+* **§1, Work Breakdown Structure.** Splits the [SRS](../requirements/SRS.md) into deliverables, one or more per component (CSC).
+* **§2, Incremental Development Plan.** Sequences the deliverables into strictly serial increments in dependency-safe order. Each increment pairs backend work with the matching slice of the DVE Operations Panel, so that every increment ends in an end-to-end demonstration.
+* **§3, Development Schedule.** Dates the increments.
+* **§4, Project Structure.** Shows the repository layout.
+* **§5, Technology Stack.** Lists the technology choices.
+
+The [BACKLOG](BACKLOG.md) breaks each increment into epics and stories, and [SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status) records the requirement-level status.
 
 ---
 
@@ -12,44 +18,44 @@
 
 | No | Component | Abbreviation | CSUs | Deliverables |
 |---|---|---|---|---|
-| 1 | Model Data Generator | SaaG-MDG | 1 | 1 |
-| 2 | Scenario Generator | SaaG-SCG | 1 | 1 |
-| 3 | Field Data Manager | SaaG-FDM | 1 | 1 |
-| 4 | Analytical Data Manager | SaaG-ADM | 1 | 2 |
-| 5 | System Model Manager | SaaG-SMM | 1 | 2 |
-| 6 | Design Verification Engine | SaaG-DVE | 1 | 10 |
+| 1 | Model Data Generator | MDG | 1 | 1 |
+| 2 | Scenario Generator | SCG | 1 | 1 |
+| 3 | Field Data Manager | FDM | 1 | 1 |
+| 4 | Analytical Data Manager | ADM | 1 | 2 |
+| 5 | System Model Manager | SMM | 1 | 2 |
+| 6 | Design Verification Engine | DVE | 1 | 10 |
 | **TOTAL** | | | **6** | **17** |
 
 Each leaf bullet below cites the exact SRS requirement ID range it realizes.
 
-- **SaaG**
-  - **SaaG-MDG**
-    - **MDG: Model Data Generator** (MDG.1–23)
-  - **SaaG-SCG**
+- **DSM**
+  - **MDG**
+    - **MDG: Model Data Generator** (MDG.1–22)
+  - **SCG**
     - **SCG: Scenario Generator** (SCG.1–7)
-  - **SaaG-FDM**
-    - **FDM: Field Data Manager** (FDM.1–5)
-  - **SaaG-ADM**
+  - **FDM**
+    - **FDM: Field Data Manager** (FDM.1–6)
+  - **ADM**
     - **ADM: Analytical Data Manager**
-      - Synthetic-Path Data Preparation (ADM.1, 3, 4, 6)
+      - Synthetic-Path Data Preparation (ADM.1, 3–4, 6)
       - Field-Path Data Preparation (ADM.2, 5)
-  - **SaaG-SMM**
+  - **SMM**
     - **SMM: System Model Manager**
-      - Structural Model Construction (SMM.1–31)
-      - Analytical Data Binding (SMM.32–37)
-  - **SaaG-DVE**
+      - Structural Model Construction (SMM.1–11, 17–20)
+      - Analytical Data Binding (SMM.12–16)
+  - **DVE**
     - **DVE: Design Verification Engine**
-      - Operations and Visualization (DVE.1–27)
-        - Logging In & Setting Up Model Data (DVE.1–8)
-        - Building & Viewing the Model (DVE.9, 19–20)
-        - Editing the Model & Viewing Findings (DVE.17–18, 21–24)
-        - Setting Up & Tracking Synthetic Data (DVE.11, 13–15)
-        - Selecting & Tracking Field Data (DVE.10, 12, 16)
-        - Recording Simulation Scenarios (DVE.25)
-        - Reporting & Automating via CLI (DVE.26–27)
-      - Structural Design Verification (DVE.28–49)
-      - Behavioral Simulation and Analysis (DVE.50–70)
-      - Installation Suitability Evaluation (DVE.71–78)
+      - Operations and Visualization (DVE.1–19, 45–54)
+        - Logging In & Setting Up Model Setup Data (DVE.1–9)
+        - Building & Viewing the Model (DVE.10–12)
+        - Editing the Model & Viewing Findings (DVE.13, 45–49)
+        - Setting Up & Tracking Synthetic Data (DVE.14.2, 16–18)
+        - Selecting & Tracking Field Data (DVE.14.1, 15, 19)
+        - Recording Simulation Scenarios (DVE.50)
+        - Reporting & Automating via CLI (DVE.51–54)
+      - Structural Design Verification (DVE.20–33)
+      - Behavioral Simulation and Analysis (DVE.34–44)
+      - Installation Suitability Evaluation (DVE.55–58)
 
 ---
 
@@ -61,19 +67,19 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Table 2. Increment Overview**
 
-| # | Increment | CSUs delivered | CSCs complete |
-|---|---|---|---|
-| 0 | Project Scaffolding | — | — |
-| 1 | Model Data Generation | MDG | SaaG-MDG |
-| 2 | System Model Construction | SMM (structural slice) | — |
-| 3 | Structural Design Verification | DVE (verification slice) | — |
-| 4 | Synthetic Data Pipeline | SCG, ADM (synthetic slice) | SaaG-SCG |
-| 5 | Field Data Pipeline | SMM (binding slice), FDM, ADM (field slice) | SaaG-FDM, SaaG-ADM, SaaG-SMM |
-| 6 | Behavioral Design Analysis | DVE (analysis slice) | — |
-| 7 | Installation Suitability Evaluation | DVE (evaluation & ops complete) | SaaG-DVE |
-| 8 | Integration Hardening & Capacity Verification | — | — |
-| 9 | Pilot Operations, Training & Documentation | — | — |
-| 10 | Acceptance & Production Handover | — | — (CSCI accepted) |
+| # | Increment | CSUs delivered | CSCs complete | Status (2026-12-01) |
+|---|---|---|---|---|
+| 0 | Project Scaffolding | — | — | Done |
+| 1 | Model Setup Data Generation | MDG | MDG | Mostly done. Open: Package Repository, manual topology, real parsers (four are mocks), saved source configuration, MDG.16–17 content, LDAP ([SRS-TRACE §1](../requirements/SRS-TRACE.md#1-implementation-status)) |
+| 2 | Core System Model Construction | SMM (structural slice) | — | Not started; past its planned end (2026-11-06) |
+| 3 | Structural Design Verification | DVE (verification slice) | — | Scheduled from 2026-11-09; needs increment 2 |
+| 4 | Synthetic Data Pipeline | SCG, ADM (synthetic slice) | SCG | Planned |
+| 5 | Field Data Pipeline | SMM (binding slice), FDM, ADM (field slice) | FDM, ADM, SMM | Planned |
+| 6 | Behavioral Design Analysis | DVE (analysis slice) | — | Planned |
+| 7 | Installation Suitability Evaluation | DVE (evaluation & ops complete) | DVE | Planned |
+| 8 | Integration Hardening & Capacity Verification | — | — | Planned |
+| 9 | Pilot Operations, Training & Documentation | — | — | Planned |
+| 10 | Acceptance & Production Handover | — | — (CSCI accepted) | Planned |
 
 ### Increment 0: Project Scaffolding
 
@@ -81,33 +87,33 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 |---|---|
 | — | Repository scaffolding, shared cross-CSC infrastructure, and documentation skeleton |
 
-**Design:** No SRS requirements are implemented. Establishes the repository structure (§4), hexagonal directory conventions, and shared cross-CSC primitives every later increment depends on.
+**Design:** No SRS requirement is implemented. This increment sets up the repository structure (§4), the hexagonal directory conventions and the development stack of mock data sources.
 
-**Development:** Scaffold the repository per §4, stand up the base Docker Compose stack with placeholder services, initialize shared packages, and populate the `docs/` skeleton.
+**Development:** Scaffold the repository per §4, stand up the development Docker Compose stack of mock data sources (`dev/`: MySQL, Gitea), and populate the `docs/` skeleton.
 
-**Test:** Verify the repository builds and lints cleanly, placeholder services start healthy, and CI runs successfully against the empty scaffolding.
+**Test:** The packages install, the test suites run, and the mock data sources start healthy.
 
-**Packaging:** Stand up the base Docker Compose stack and CI pipeline — no application services yet.
+**Packaging:** Vendored wheelhouses for offline installation (ADR-0004). No application services yet.
 
-**Demo:** A clean checkout builds, lints, and brings up the full Docker Compose stack with no application logic, and every planned document has a placeholder under `docs/`.
+**Demo:** A clean checkout installs offline, its tests run, the mock data sources come up, and every planned document exists under `docs/`.
 
 **Definition of Done:**
-- [x] Repository scaffolded per §4 (per-CSC hexagonal layout, `web/`, `cli/`, `shared/`)
-- [x] Base Docker Compose stack and CI pipeline stood up
+- [x] Repository scaffolded per §4 (per-CSC hexagonal layout: `mdg/`, `dve/`, `dev/`)
+- [x] Development mock data sources stood up (`dev/`)
 - [x] `docs/` skeleton populated for every planned document
 - [x] Scaffolding builds, lints, and deploys cleanly
 - [x] Demo run end-to-end
 
-### Increment 1: Model Data Generation
+### Increment 1: Model Setup Data Generation
 
 | CSU | Deliverable |
 |---|---|
-| MDG *(complete)* | Model Data Generation (MDG.1–23) |
-| DVE *(ongoing)* | Logging In & Setting Up Model Data (DVE.1–8) |
+| MDG *(complete)* | Model Setup Data Generation (MDG.1–22) |
+| DVE *(ongoing)* | Logging In & Setting Up Model Setup Data (DVE.1–9) |
 
-**Completes:** SaaG-MDG
+**Completes:** MDG
 
-**Design:** MDG (SRS MDG.1–23) and the login/MDG-control screen (DVE.1–8) are fully designed. Still open: the exact protocol for each external connection and for LDAP, the topology method, and the required file list (ADR-0003, ADR-0008, ADR-0019).
+**Design:** MDG (SRS MDG.1–22) and the login/MDG-control screen (DVE.1–9) are fully designed. Still open: the exact protocol for each external connection and for LDAP, the topology method, and the required file list (ADR-0003, ADR-0008, ADR-0019).
 
 **Development:** Build the MDG backend — connect to, validate, and assemble data from the four external sources — plus login/session handling. On the frontend: login, project/platform/version selection, source configuration, and an MDG production/status screen.
 
@@ -115,34 +121,34 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Packaging:** Stand up MDG and web services with a metadata database, a settings template for the four sources plus LDAP, and stand-in external systems for demoing.
 
-**Demo:** An operator authenticates via LDAP, selects a project/platform/system version, configures and connects to all four external data sources, triggers Model Data production end-to-end, and observes accessibility status and any errors, producing a valid, verified Model Data file.
+**Demo:** An operator authenticates via LDAP, selects a project/platform/system version, configures and connects to all four external data sources, triggers Model Setup Data production end-to-end, and observes accessibility status and any errors, producing a valid, verified Model Setup Data file.
 
 **Definition of Done:**
-- [ ] MDG (MDG.1–23) and login/MDG-control (DVE.1–8) built and working
+- [ ] MDG (MDG.1–22) and login/MDG-control (DVE.1–9) built and working. MDG.5–10, 12–15, 19 and 22, and DVE.4 and 6–9, are done; the rest are partial (SRS-TRACE §1)
 - [ ] ADR-0003 (INT-IF-01), ADR-0008, ADR-0019 accepted or re-planned
-- [ ] MDG and login/workflow tests pass
+- [x] MDG and login/workflow tests pass (`mdg/tests`, `dve/tests`)
 - [ ] MDG/web services deploy together
 - [ ] Demo run end-to-end
 
-### Increment 2: System Model Construction
+### Increment 2: Core System Model Construction
 
 | CSU | Deliverable |
 |---|---|
-| SMM *(ongoing)* | Structural Model Construction (SMM.1–31) |
-| DVE *(ongoing)* | Building & Viewing the Model (DVE.9, 19–20) |
+| SMM *(ongoing)* | Structural Model Construction (SMM.1–11, 17–20) |
+| DVE *(ongoing)* | Building & Viewing the Model (DVE.10–12) |
 
-**Design:** System Model Manager (SRS SMM.1–31) and the model-build/browsing screen (DVE.9, 19–20) are fully designed. Biggest gap: the model's storage technology and schema aren't decided (ADR-0010, ADR-0011); concurrency limits and the DVE read protocol are also open (ADR-0006, ADR-0003).
+**Design:** System Model Manager (SRS SMM.1–11, 17–20) and the model-build/browsing screen (DVE.10–12) are fully designed. Biggest gap: the model's storage technology and schema aren't decided (ADR-0010, ADR-0011); concurrency limits and the DVE read protocol are also open (ADR-0006, ADR-0003).
 
-**Development:** Build the Model Manager backend — turn Model Data into a graph, keep it safe under concurrent access, support isolated evaluation copies — on a graph database. On the frontend: model browsing (search/filter/zoom/pan/attributes).
+**Development:** Build the Model Manager backend — turn Model Setup Data into a graph, keep it safe under concurrent access, support isolated evaluation copies — on a graph database. On the frontend: model browsing (search/filter/zoom/pan/attributes).
 
 **Test:** Verify the model builds correctly, represents all node/relationship types, stays consistent under concurrent access, and browsing works — end-to-end, completing Increment 1's workflow test.
 
 **Packaging:** Add the `smm` distribution and its wheelhouse, install the graph server chosen by the ADR-0011 spike offline, and enable per-class operation limits (ADR-0006).
 
-**Demo:** An operator builds the System Model Manager from the Increment 1 Model Data file, browses and visually navigates the resulting node-relationship structure (search/filter, zoom/pan, attribute display), while the model is served for concurrent multi-session access.
+**Demo:** An operator builds the System Model Manager from the Increment 1 Model Setup Data file, browses and visually navigates the resulting node-relationship structure (search/filter, zoom/pan, attribute display), while the model is served for concurrent multi-session access.
 
 **Definition of Done:**
-- [ ] System Model Manager (SMM.1–31) and browsing screen (DVE.9, 19–20) built and working
+- [ ] System Model Manager (SMM.1–11, 17–20) and browsing screen (DVE.10–12) built and working
 - [ ] ADR-0003 (INT-IF-05), ADR-0010, ADR-0011, ADR-0006 accepted or re-planned
 - [ ] Model Manager and browsing tests pass, completing Increment 1's
 - [ ] Model Manager service and graph database deploy together
@@ -152,10 +158,10 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 | CSU | Deliverable |
 |---|---|
-| DVE *(ongoing)* | Structural Design Verification (DVE.28–49) |
-| DVE *(ongoing)* | Editing the Model & Viewing Findings (DVE.17–18, 21–24) |
+| DVE *(ongoing)* | Structural Design Verification (DVE.20–33) |
+| DVE *(ongoing)* | Editing the Model & Viewing Findings (DVE.13, 45–49) |
 
-**Design:** Structural Design Verification (SRS DVE.28–49) and the model-editor/findings screen (DVE.17–18, 21–24) are laid out, but most of the actual pass/fail rules are undecided — the biggest design gap in this plan (rule families in the ADR-0016 catalog).
+**Design:** Structural Design Verification (SRS DVE.20–33) and the model-editor/findings screen (DVE.13, 45–49) are laid out, but most of the actual pass/fail rules are undecided — the biggest design gap in this plan (rule families in the ADR-0016 catalog).
 
 **Development:** Build the Design Verifier's six checking engines against provisional rules until the ADR-0016 rule families are approved. On the frontend: the working-model editor (safe sandbox) and findings display/classification.
 
@@ -166,8 +172,8 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 **Demo:** An operator edits a working-model sandbox derived from the System Model Manager (add/remove nodes/relationships, update attributes) and runs design verification against it — QoS conformance, publisher/consumer matching, resource/load-balancing checks, circular-dependency and architectural-rule detection — with findings presented, classified, and filterable.
 
 **Definition of Done:**
-- [ ] Structural Design Verification (DVE.28–49) and editor/findings screen (DVE.17–18, 21–24) built and working
-- [ ] ADR-0016 rule families for DVE.18, 32–35, 39–45 and 49 — the biggest open item in this plan — approved or re-planned
+- [ ] Structural Design Verification (DVE.20–33) and editor/findings screen (DVE.13, 45–49) built and working
+- [ ] ADR-0016 rule families for DVE.23, 25–30, 33 and 45 (DP-01…DP-08, DP-33), the biggest open item in this plan, approved or re-planned
 - [ ] Verifier and editor/findings tests pass (to the extent rules allow)
 - [ ] Design Verifier service deploys and runs
 - [ ] Demo run end-to-end
@@ -177,12 +183,12 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 | CSU | Deliverable |
 |---|---|
 | SCG *(complete)* | Scenario Generator (SCG.1–7) |
-| ADM *(ongoing)* | Synthetic-Path Data Preparation (ADM.1, 3, 4, 6) |
-| DVE *(ongoing)* | Setting Up & Tracking Synthetic Data (DVE.11, 13–15) |
+| ADM *(ongoing)* | Synthetic-Path Data Preparation (ADM.1, 3–4, 6) |
+| DVE *(ongoing)* | Setting Up & Tracking Synthetic Data (DVE.14.2, 16–18) |
 
-**Completes:** SaaG-SCG
+**Completes:** SCG
 
-**Design:** Scenario Generator (SRS SCG.1–7) and the synthetic-data setup screen (DVE.11, 13–15) are fully designed. Still open: what the synthetic data should simulate, the Analytical Evaluation Data format, and the SCG→ADM handoff (ADR-0013, ADR-0012, ADR-0003).
+**Design:** Scenario Generator (SRS SCG.1–7) and the synthetic-data setup screen (DVE.14.2, 16–18) are fully designed. Still open: what the synthetic data should simulate, the Analytical Evaluation Data format, and the SCG→ADM handoff (ADR-0013, ADR-0012, ADR-0003).
 
 **Development:** Build the Scenario Generator (capture inputs, produce and record traceable synthetic data) and the synthetic-intake half of Analytical Data Manager. On the frontend: scenario input and production/status screens.
 
@@ -190,10 +196,10 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Packaging:** Stand up the Scenario Generator and Analytical Data Manager services — no new storage; data streams straight through.
 
-**Demo:** An operator defines scenario scope/type/interval/density/data types, triggers synthetic data production, and observes the produced data recorded and traceable to its inputs. The synthetic data is then prepared into Analytical Evaluation Data (AED), with production status tracked and any format/missing-field errors reported — completing SaaG-SCG.
+**Demo:** An operator defines scenario scope/type/interval/density/data types, triggers synthetic data production, and observes the produced data recorded and traceable to its inputs. The synthetic data is then prepared into Analytical Evaluation Data (AED), with production status tracked and any format/missing-field errors reported — completing SCG.
 
 **Definition of Done:**
-- [ ] Scenario Generator (SCG.1–7) and setup screen (DVE.11, 13–15) built and working
+- [ ] Scenario Generator (SCG.1–7) and setup screen (DVE.14.2, 16–18) built and working
 - [ ] ADR-0013, ADR-0012, ADR-0003 (INT-IF-02) accepted or re-planned
 - [ ] Scenario Generator and synthetic-path tests pass
 - [ ] Both services deploy together
@@ -203,14 +209,14 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 | CSU | Deliverable |
 |---|---|
-| SMM *(complete)* | Analytical Data Binding (SMM.32–37) |
-| FDM *(complete)* | Field Data Manager (FDM.1–5) |
+| SMM *(complete)* | Analytical Data Binding (SMM.12–16) |
+| FDM *(complete)* | Field Data Manager (FDM.1–6) |
 | ADM *(complete)* | Field-Path Data Preparation (ADM.2, 5) |
-| DVE *(ongoing)* | Selecting & Tracking Field Data (DVE.10, 12, 16) |
+| DVE *(ongoing)* | Selecting & Tracking Field Data (DVE.14.1, 15, 19) |
 
-**Completes:** SaaG-FDM, SaaG-ADM, SaaG-SMM
+**Completes:** FDM, ADM, SMM
 
-**Design:** Analytical Data Binding (SRS SMM.32–37) and Field Data Manager (FDM.1–5) are fully designed, as are the field-record source-selection and binding-status screens (DVE.10, 12, 16). Still open: field-record storage capacity, the FDM external interface protocol, the FDM→ADM and ADM→SMM handoffs, and the carried-over AED format decision (ADR-0020, ADR-0014, ADR-0003, ADR-0012).
+**Design:** Analytical Data Binding (SRS SMM.12–16) and Field Data Manager (FDM.1–6) are fully designed, as are the field-record source-selection and binding-status screens (DVE.14.1, 15, 19). Still open: field-record storage capacity, the FDM external interface protocol, the FDM→ADM and ADM→SMM handoffs, and the carried-over AED format decision (ADR-0020, ADR-0014, ADR-0003, ADR-0012).
 
 **Development:** Build the Field Data Manager (upload/catalog/search), the field-intake half of Analytical Data Manager, and the Data Binder (attach behavioral data without altering the model). On the frontend: field-record source-selection, upload/catalog, and binding-status screens.
 
@@ -218,10 +224,10 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Packaging:** Add the `fdm` distribution and the field-record storage chosen by ADR-0014; raw-upload retention follows ADR-0014.
 
-**Demo:** The synthetic-sourced AED from Increment 4 is bound onto the System Model Manager without altering its nodes/relationships, with binding status and provenance visible to the operator. The operator then selects System Field Records as the Analytical Evaluation Data source, uploads System Field Records (listing/searching/selecting them by project, platform, version, source, or upload time), and the resulting field-sourced AED is bound onto the model via the same source-agnostic binder — completing SaaG-FDM, SaaG-ADM (both the synthetic and field paths now work end-to-end), and SaaG-SMM.
+**Demo:** The synthetic-sourced AED from Increment 4 is bound onto the System Model Manager without altering its nodes/relationships, with binding status and provenance visible to the operator. The operator then selects System Field Records as the Analytical Evaluation Data source, uploads System Field Records (listing/searching/selecting them by project, platform, version, source, or upload time), and the resulting field-sourced AED is bound onto the model via the same source-agnostic binder — completing FDM, ADM (both the synthetic and field paths now work end-to-end), and SMM.
 
 **Definition of Done:**
-- [ ] Analytical Data Binding (SMM.32–37), FDM (FDM.1–5), and field-selection/binding-status screens (DVE.10, 12, 16) built and working
+- [ ] Analytical Data Binding (SMM.12–16), FDM (FDM.1–6), and field-selection/binding-status screens (DVE.14.1, 15, 19) built and working
 - [ ] ADR-0020, ADR-0014, ADR-0003 (INT-IF-03, INT-IF-04), ADR-0012 accepted or re-planned
 - [ ] Field-records, binder, and field-path tests pass, completing Increment 4's
 - [ ] New services and telemetry database deploy together
@@ -231,10 +237,10 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 | CSU | Deliverable |
 |---|---|
-| DVE *(ongoing)* | Behavioral Simulation and Analysis (DVE.50–70) |
-| DVE *(ongoing)* | Recording Simulation Scenarios (DVE.25) |
+| DVE *(ongoing)* | Behavioral Simulation and Analysis (DVE.34–44) |
+| DVE *(ongoing)* | Recording Simulation Scenarios (DVE.50) |
 
-**Design:** Behavioral Simulation and Analysis (SRS DVE.50–70) and the simulation-recording screen (DVE.25) are fully designed. No item names it directly, but it depends on two carried-over decisions: the DVE read protocol and the model's storage/schema (ADR-0003, ADR-0010, ADR-0011).
+**Design:** Behavioral Simulation and Analysis (SRS DVE.34–44) and the simulation-recording screen (DVE.50) are fully designed. No item names it directly, but it depends on two carried-over decisions: the DVE read protocol and the model's storage/schema (ADR-0003, ADR-0010, ADR-0011).
 
 **Development:** Build the Design Analyzer's three engines (synthetic-data simulation, field-data analysis, drift detection). On the frontend: simulation-scenario recording and high-volume field-trace charts.
 
@@ -242,10 +248,10 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Packaging:** Stand up the Design Analyzer service — no new storage; it reads Increment 2 and 5's databases.
 
-**Demo:** An operator runs static analysis using synthetic-sourced AED (message/traffic flow, node/relationship-inactivity effects, load-density and fault-propagation analysis, resource-usage summaries) and using field-record-sourced AED (operational/health status, resource usage, error/timeout information, communication latency/loss, model-vs-runtime drift detection), with simulation scenario metadata (DVE.25) recorded against the results.
+**Demo:** An operator runs static analysis using synthetic-sourced AED (message/traffic flow, node/relationship-inactivity effects, load-density and fault-propagation analysis, resource-usage summaries) and using field-record-sourced AED (operational/health status, resource usage, error/timeout information, communication latency/loss, model-vs-runtime drift detection), with simulation scenario metadata (DVE.50) recorded against the results.
 
 **Definition of Done:**
-- [ ] Behavioral Simulation and Analysis (DVE.50–70) and recording screen (DVE.25) built and working
+- [ ] Behavioral Simulation and Analysis (DVE.34–44) and recording screen (DVE.50) built and working
 - [ ] Carried-over ADR-0003 (INT-IF-05), ADR-0010, ADR-0011 accepted or re-planned
 - [ ] Design Analyzer tests pass
 - [ ] Design Analyzer service deploys and runs
@@ -255,12 +261,12 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 | CSU | Deliverable |
 |---|---|
-| DVE *(complete)* | Installation Suitability Evaluation (DVE.71–78) |
-| DVE *(complete)* | Reporting & Automating via CLI (DVE.26–27) |
+| DVE *(complete)* | Installation Suitability Evaluation (DVE.55–58) |
+| DVE *(complete)* | Reporting & Automating via CLI (DVE.51–54) |
 
-**Completes:** SaaG-DVE
+**Completes:** DVE
 
-**Design:** Installation Suitability Evaluation (SRS DVE.71–78) and the reporting/CLI screen (DVE.26–27) are fully designed. Still open: the scoring method, report file format, and CLI protocol/result format (ADR-0018, ADR-0005) — all should close before this final increment ships.
+**Design:** Installation Suitability Evaluation (SRS DVE.55–58) and the reporting/CLI screen (DVE.51–54) are fully designed. Still open: the scoring method, report file format, and CLI protocol/result format (ADR-0018, ADR-0005) — all should close before this final increment ships.
 
 **Development:** Build the Design Evaluator (score candidates, force non-conforming on critical findings, run evaluations concurrently) and the CLI. Add PDF/JSON report generation and the report screen.
 
@@ -268,10 +274,10 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Packaging:** Add the evaluation part of `dve`, the `dsm` CLI subcommands (ADR-0005) and report generation (ADR-0018), so every CSC is installed together on the target host.
 
-**Demo:** An automation client (e.g., Jenkins) submits an installation-suitability evaluation via CLI for one or more candidate software units; the system scores each unit against its evaluation headings and control rules, returns a blocking/non-blocking decision and machine-processable results concurrently and independently per unit, and a comprehensive summary/detailed report covering all verification, analysis, and evaluation results is generated — completing SaaG-DVE and all six CSCs.
+**Demo:** An automation client (e.g., Jenkins) submits an installation-suitability evaluation via CLI for one or more candidate software units; the system scores each unit against its evaluation headings and control rules, returns a blocking/non-blocking decision and machine-processable results concurrently and independently per unit, and a comprehensive summary/detailed report covering all verification, analysis, and evaluation results is generated — completing DVE and all six CSCs.
 
 **Definition of Done:**
-- [ ] Installation Suitability Evaluation (DVE.71–78) and reporting/CLI screen (DVE.26–27) built and working
+- [ ] Installation Suitability Evaluation (DVE.55–58) and reporting/CLI screen (DVE.51–54) built and working
 - [ ] ADR-0018, ADR-0005 accepted or re-planned
 - [ ] Evaluator and CLI tests pass, completing the reporting test from Increments 3/6/7
 - [ ] Full service stack deploys together
@@ -314,7 +320,7 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 
 **Packaging:** The pilot environment is installed as a separate offline host install; the release-candidate publication is validated in the pilot environment.
 
-**Demo:** Pilot operators carry out the end-to-end flows — from Model Data production to CLI-driven installation suitability evaluation — without team support.
+**Demo:** Pilot operators carry out the end-to-end flows — from Model Setup Data production to CLI-driven installation suitability evaluation — without team support.
 
 **Definition of Done:**
 - [ ] Pilot scenarios completed unassisted
@@ -356,8 +362,8 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 | Increment | Start | End | Duration |
 |---|---|---|---|
 | 0 — Project Scaffolding | 2026-07-06 | 2026-07-17 | 2w |
-| 1 — Model Data Generation | 2026-07-20 | 2026-09-04 | 7w |
-| 2 — System Model Construction | 2026-09-07 | 2026-11-06 | 9w |
+| 1 — Model Setup Data Generation | 2026-07-20 | 2026-09-04 | 7w |
+| 2 — Core System Model Construction | 2026-09-07 | 2026-11-06 | 9w |
 | 3 — Structural Design Verification | 2026-11-09 | 2027-01-22 | 11w |
 | 4 — Synthetic Data Pipeline | 2027-01-25 | 2027-03-12 | 7w |
 | 5 — Field Data Pipeline | 2027-03-15 | 2027-05-14 | 9w |
@@ -367,12 +373,12 @@ Increment 0 establishes the repository scaffolding, shared infrastructure, and d
 | 9 — Pilot Operations, Training & Documentation | 2028-01-31 | 2028-05-05 | 14w |
 | 10 — Acceptance & Production Handover | 2028-05-08 | 2028-06-30 | 8w |
 
-**Figure 1. SaaG Development Schedule**
+**Figure 1. DSM Development Schedule**
 
 ```mermaid
 %%{init: { 'themeVariables': { 'excludeBkgColor': 'rgba(128,128,128,0.08)' } } }%%
 gantt
-    title SaaG Development Schedule (Estimated Completion: Jun 2028)
+    title DSM Development Schedule (Estimated Completion: Jun 2028)
     dateFormat YYYY-MM-DD
     axisFormat %b %Y
     excludes weekends
@@ -381,29 +387,29 @@ gantt
     Project Scaffolding (2w)      :scaffold1, 2026-07-06, 2026-07-17
     Inc 0 Demo (0d)               :milestone, demo0, after scaffold1, 0d
 
-    section SaaG-MDG — Model Data Generation
-    Model Data Generation MDG (7w)               :mdg, 2026-07-20, 2026-09-04
+    section MDG — Model Setup Data Generation
+    Model Setup Data Generation MDG (7w)               :mdg, 2026-07-20, 2026-09-04
     Inc 1 Demo (0d)                                    :milestone, demo1, after mdg, 0d
 
-    section SaaG-SCG — Scenario Generator
+    section SCG — Scenario Generator
     Scenario Generator SCG (3w)                       :scg, 2027-01-25, 2027-02-12
 
-    section SaaG-FDM — Field Data Manager
+    section FDM — Field Data Manager
     Field Data Manager FDM (3w)                    :fdm, 2027-04-12, 2027-04-30
 
-    section SaaG-ADM — Analytical Data Manager
+    section ADM — Analytical Data Manager
     Synthetic-Path Data Preparation ADM (4w)          :adpa, 2027-02-15, 2027-03-12
     Inc 4 Demo (0d)                                    :milestone, demo4, after adpa, 0d
     Field-Path Data Preparation ADM (2w)                :adpb, 2027-05-03, 2027-05-14
     Inc 5 Demo (0d)                                    :milestone, demo5, after adpb, 0d
 
-    section SaaG-SMM — System Model Manager
+    section SMM — System Model Manager
     Structural Model Construction SMM (9w)             :smm01, 2026-09-07, 2026-11-06
     Inc 2 Demo (0d)                                    :milestone, demo2, after smm01, 0d
     Analytical Data Binding SMM (4w)                   :smm02, 2027-03-15, 2027-04-09
 
-    section SaaG-DVE — Verification, Analysis, Evaluation
-    Logging In & Setting Up Model Data DVE (7w)        :vae01a, 2026-07-20, 2026-09-04
+    section DVE — Verification, Analysis, Evaluation
+    Logging In & Setting Up Model Setup Data DVE (7w)        :vae01a, 2026-07-20, 2026-09-04
     Building & Viewing the Model DVE (9w)               :vae01b, 2026-09-07, 2026-11-06
     Editing the Model & Viewing Findings DVE (11w)       :vae01c, 2026-11-09, 2027-01-22
     Setting Up & Tracking Synthetic Data DVE (7w) :vae01de, 2027-01-25, 2027-03-12
@@ -434,10 +440,10 @@ The repository layout is decided in [ADR-0004](../design/adr/0004-deployment-and
 system-as-a-graph/
 ├── README.md
 ├── docs/
-│   ├── requirements/      SRS.md, SRS.tr.md
-│   ├── planning/          SDP.md, SDP.tr.md, BACKLOG.md
-│   ├── design/            SDD.md, UXD.md, ADR-ROADMAP.md, adr/
-│   └── test/              STD.md
+│   ├── requirements/      SRS.md, SRS.tr.md, SRS-TRACE.md
+│   ├── planning/          SDP.md, BACKLOG.md
+│   ├── design/            SDD.md, SDD.tr.md, UXD.md, ADR-ROADMAP.md, adr/
+│   └── test/              STD.md, STD.tr.md
 │
 ├── common/                # shared kernel: error records, provenance types (ADR-0009, ADR-0007)
 ├── mdg/                   # CSC-1: Model Data Generator (built)
@@ -465,12 +471,12 @@ Every CSC distribution has the same shape as `dve/` above: `setup.py`, `wheelhou
 
 | Directory | Scope |
 |---|---|
-| `mdg/` | SaaG-MDG CSC; contains `MDG` |
-| `scg/` | SaaG-SCG CSC; contains `SCG` |
-| `fdm/` | SaaG-FDM CSC; contains `FDM` |
-| `adm/` | SaaG-ADM CSC; contains `ADM` |
-| `smm/` | SaaG-SMM CSC; contains `SMM` |
-| `dve/` | SaaG-DVE CSC; contains `DVE`, including the API, the task runner, the Operations Panel and the `dsm` command |
+| `mdg/` | MDG CSC; contains `MDG` |
+| `scg/` | SCG CSC; contains `SCG` |
+| `fdm/` | FDM CSC; contains `FDM` |
+| `adm/` | ADM CSC; contains `ADM` |
+| `smm/` | SMM CSC; contains `SMM` |
+| `dve/` | DVE CSC; contains `DVE`, including the API, the task runner, the Operations Panel and the `dsm` command |
 | `common/` | Cross-CSC error records and provenance types; no business logic |
 | `dev/` | Development-only mock external systems |
 | `deploy/` | Offline installation and host configuration |
@@ -494,7 +500,7 @@ The technology choices below implement the WBS deliverables (§1) and are tracea
 
 **Table 6. Technology Stack Summary**
 
-Each row is decided by the ADR named in its last column; the ADR is normative where the two differ ([ADR-0001](../design/adr/0001-record-architecture-decisions.md) step 7). "Built" marks what exists at commit `1157784`.
+Each row is decided by the ADR named in its last column; the ADR is normative where the two differ ([ADR-0001](../design/adr/0001-record-architecture-decisions.md) step 7). "Built" marks what exists at commit `8674af3`.
 
 | Area | Technology | Usage | ADR |
 |---|---|---|---|
@@ -504,34 +510,34 @@ Each row is decided by the ADR named in its last column; the ADR is normative wh
 | Configuration | Packaged `.ini` defaults plus host `.ini` overrides under `/etc/dsm` — packaged part built | All CSCs | [0004](../design/adr/0004-deployment-and-repository-layout.md) |
 | Development stack | Docker Compose with MySQL 9.7.2 and Gitea 1.27.3 mocks (OpenLDAP to be added), developer machines only — built | Adapter development and contract tests | [0004](../design/adr/0004-deployment-and-repository-layout.md), [0021](../design/adr/0021-test-strategy-and-quality-gates.md) |
 | **Backend & API** | | | |
-| Web framework | Flask 2.3 + Flask-WTF (CSRF) — built; waitress as production WSGI server | Operations Panel API and automation API (DVE.1–2, 27) | [0005](../design/adr/0005-api-and-automation-contract.md) |
-| API style | REST/JSON; `/api/v1/` with a hand-kept OpenAPI file for automation clients | DVE.27, 77–78 | [0005](../design/adr/0005-api-and-automation-contract.md) |
-| CLI | `dsm` console script (built), extended with click subcommands | Automation-client interface (DVE.27) | ADR-0005 |
-| Background execution | One spawned child process per operation behind `ITaskRunner`, per-class limits — built (single limit) | DVE.6, 9, 14–15, 27, 78; SMM.30 | [0006](../design/adr/0006-operation-execution-and-concurrency.md) |
-| Status delivery | REST polling with a log cursor — built | UI and CLI (DVE.6, 15, 27) | [0006](../design/adr/0006-operation-execution-and-concurrency.md) |
+| Web framework | Flask 2.3 + Flask-WTF (CSRF) — built; waitress as production WSGI server | Operations Panel API and automation API (DVE.1–2, 52–54) | [0005](../design/adr/0005-api-and-automation-contract.md) |
+| API style | REST/JSON; `/api/v1/` with a hand-kept OpenAPI file for automation clients | DVE.52–54, 57–58 | [0005](../design/adr/0005-api-and-automation-contract.md) |
+| CLI | `dsm` console script (built), extended with click subcommands | Automation-client interface (DVE.52–54) | ADR-0005 |
+| Background execution | One spawned child process per operation behind `ITaskRunner`, per-class limits — built (single limit) | DVE.8, 10, 17–18, 52–54, 58; SMM.20 | [0006](../design/adr/0006-operation-execution-and-concurrency.md) |
+| Status delivery | REST polling with a log cursor — built | UI and CLI (DVE.8, 18, 52–54) | [0006](../design/adr/0006-operation-execution-and-concurrency.md) |
 | **Data Storage** | | | |
-| Model Data | Versioned JSON file per run on the filesystem — built (unversioned) | MDG.23; SMM.2–3 | [0009](../design/adr/0009-model-data-file-and-error-records.md) |
-| Records store | SQLite through `sqlite3` (bundled `pysqlite3` where the system library is older than 3.24) | Inventory, operations, findings, reports, registries, sessions (MDG.8, 14–15; DVE.21–26) | [0007](../design/adr/0007-records-store.md) |
-| Graph storage | Native graph server behind `IGraphStore`: Neo4j Community 5 or FalkorDB, chosen by an offline-install spike | System Model instances (SMM.1, 4, 27–31) | [0011](../design/adr/0011-graph-store-and-model-instances.md) |
-| Graph schema and derivation | Framework-aligned schema and `DEPENDS_ON` rules ported to pure Python in `smm` | SMM.4–24; DVE.53–58 | [0010](../design/adr/0010-system-model-graph-schema.md) |
-| Field-record and telemetry storage | Open | FDM.1, DVE.59–65 | ADR-0014 |
+| Model Setup Data | Versioned JSON file per run on the filesystem — built (unversioned) | MDG.22; SMM.2–3 | [0009](../design/adr/0009-model-data-file-and-error-records.md) |
+| Records store | SQLite through `sqlite3` (bundled `pysqlite3` where the system library is older than 3.24) | Inventory, operations, findings, reports, registries, sessions (MDG.4, 10, 12; DVE.46–51) | [0007](../design/adr/0007-records-store.md) |
+| Graph storage | Native graph server behind `IGraphStore`: Neo4j Community 5 or FalkorDB, chosen by an offline-install spike | Core System Model instances (SMM.1, 4, 11, 17–20) | [0011](../design/adr/0011-graph-store-and-model-instances.md) |
+| Graph schema and derivation | Framework-aligned schema and `DEPENDS_ON` rules ported to pure Python in `smm` | SMM.4–8; DVE.35–39 | [0010](../design/adr/0010-system-model-graph-schema.md) |
+| Field-record and telemetry storage | Open | FDM.1, DVE.40–41 | ADR-0014 |
 | **Frontend & UI** | | | |
-| Operations Panel | Flask-served page, vanilla JavaScript, no build step, vendored libraries, self-hosted fonts — built | DVE.1, 4–27 | [0015](../design/adr/0015-operations-panel.md) |
-| Graph visualization | AntV G6 5.1.1 (vendored) — built; server-side view scoping to come | DVE.17, 19–20 | [0015](../design/adr/0015-operations-panel.md) |
-| Charts | Vendored ECharts when needed | DVE.58, 70 | [0015](../design/adr/0015-operations-panel.md) |
+| Operations Panel | Flask-served page, vanilla JavaScript, no build step, vendored libraries, self-hosted fonts — built | DVE.1, 4–19, 45–54 | [0015](../design/adr/0015-operations-panel.md) |
+| Graph visualization | AntV G6 5.1.1 (vendored) — built; server-side view scoping to come | DVE.11–13 | [0015](../design/adr/0015-operations-panel.md) |
+| Charts | Vendored ECharts when needed | DVE.39, 44 | [0015](../design/adr/0015-operations-panel.md) |
 | Browser floor | Firefox 90+, WCAG 2.1 AA — built | QA-12 | [0015](../design/adr/0015-operations-panel.md) |
 | **Security & Authentication** | | | |
 | Authentication | LDAP search-and-bind via `ldap3` (mock built) | DVE.3 | [0019](../design/adr/0019-security.md) |
-| Sessions and tokens | Flask signed cookie with CSRF — built; server-side epoch revocation and hashed API tokens to come | DVE.3, 27 | [0019](../design/adr/0019-security.md) |
-| Secrets | Host files outside the package, mode 0600; saved data-source credentials AES-256-GCM-encrypted in SQLite | MDG.8; QA-01 | [0019](../design/adr/0019-security.md) |
+| Sessions and tokens | Flask signed cookie with CSRF — built; server-side epoch revocation and hashed API tokens to come | DVE.3, 52–54 | [0019](../design/adr/0019-security.md) |
+| Secrets | Host files outside the package, mode 0600; saved data-source credentials AES-256-GCM-encrypted in SQLite | MDG.4; QA-01 | [0019](../design/adr/0019-security.md) |
 | **External Integrations** | | | |
 | Integration architecture | Ports and Adapters, fakes selected by injection — built | All external systems | [0003](../design/adr/0003-ports-adapters-and-csc-integration.md) |
-| Configuration management DB | PyMySQL, read-only parameterised SQL — built | MDG.2, 8, 10–13 | [0008](../design/adr/0008-model-data-acquisition.md) |
-| Source code repository | `git` CLI over HTTPS, shallow clone by tag, environment-based credential helper — built | MDG.3, 17–20 | [0008](../design/adr/0008-model-data-acquisition.md) |
-| Network topology | Ansible repository over Git, YAML inventory and variables (parser mocked) | MDG.5–7 | [0008](../design/adr/0008-model-data-acquisition.md) |
-| Package repository | HTTPS REST via the standard library | MDG.4 | [0008](../design/adr/0008-model-data-acquisition.md) |
+| Configuration management DB | PyMySQL, read-only parameterised SQL — built | MDG.2.1, 4, 6–9 | [0008](../design/adr/0008-model-data-acquisition.md) |
+| Source code repository | `git` CLI over HTTPS, shallow clone by tag, environment-based credential helper — built | MDG.2.2, 13–15, 19 | [0008](../design/adr/0008-model-data-acquisition.md) |
+| Network topology | Ansible repository over Git, YAML inventory and variables (parser mocked) | MDG.2.4, 3 | [0008](../design/adr/0008-model-data-acquisition.md) |
+| Package repository | HTTPS REST via the standard library; source of candidate versions (interim: source code repository tags, built) | MDG.2.3, 11 | [0008](../design/adr/0008-model-data-acquisition.md) |
 | **Reporting & Data Handling** | | | |
-| Report generation | Open: HTML and JSON first; PDF only with an offline-installable renderer | DVE.26, 78 | ADR-0018 |
+| Report generation | Open: HTML and JSON first; PDF only with an offline-installable renderer | DVE.51, 58 | ADR-0018 |
 | Raw upload retention | Open | FDM.2 | ADR-0014 |
 | **Testing** | | | |
 | Testing | pytest per package with fakes — built; contract, rule, parity, Playwright (Firefox 90 ESR) and offline-install gates | QA-11 | [0021](../design/adr/0021-test-strategy-and-quality-gates.md) |

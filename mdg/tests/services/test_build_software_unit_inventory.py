@@ -1,4 +1,4 @@
-"""Building the Software Unit Version Inventory of a selection (SRS DSM-MDG req 10-11)."""
+"""Building the Software Unit Version Inventory of a selection (SRS MDG.10, 12)."""
 
 from fakes import seed
 from fakes.fake_config_management_repository import FakeConfigManagementRepository

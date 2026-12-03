@@ -155,7 +155,7 @@
             <p class="boot" role="status" aria-label="Restoring session"><span></span><span></span><span></span></p>
           </section>
 
-          <!-- Sign-in (req 3). -->
+          <!-- Sign-in (DVE.3). -->
           <section class="view" id="view-login" hidden>
             <form id="login-form" novalidate>
               <label class="field">
@@ -205,7 +205,7 @@
             </form>
           </section>
 
-          <!-- Data sources: one tile per source, each opening the connection modal (req 4, 7). -->
+          <!-- Data sources: one tile per source, each opening the connection modal (MDG.4; DVE.5). -->
           <section class="view" id="view-sources" hidden>
             <div class="sources" id="sources-grid"></div>
 
@@ -219,7 +219,7 @@
             </div>
           </section>
 
-          <!-- Context: project, platform and system version (req 4). -->
+          <!-- Context: project, platform and system version (DVE.4). -->
           <section class="view" id="view-select" hidden>
             <form id="select-form" novalidate>
               <div class="picker">
@@ -257,7 +257,7 @@
             </form>
           </section>
 
-          <!-- Produced Model Setup Data files for the selected context (req 5). -->
+          <!-- Produced Model Setup Data files for the selected context (DVE.6). -->
           <section class="view" id="view-files" hidden>
             <div class="files" id="run-files-panel" hidden>
               <span class="files__label"
@@ -293,7 +293,7 @@
             </div>
           </section>
 
-          <!-- Software Unit Version Inventory (SRS DSM-MDG req 10); each row's dropdown picks a candidate version (req 11). -->
+          <!-- Software Unit Version Inventory (SRS MDG.10); each row's dropdown picks a candidate version (MDG.12). -->
           <section class="view" id="view-units" hidden>
             <div class="units">
               <label class="units__search">
@@ -325,7 +325,7 @@
             </div>
           </section>
 
-          <!-- Production run: the task's state and its log (req 6, 8). -->
+          <!-- Production run: the task's state and its log (DVE.8–9). -->
           <section class="view" id="view-run" hidden>
             <div class="context" id="run-context">
               <div class="context__cell" title="Project">
@@ -413,7 +413,7 @@
             <p class="message" id="run-message" role="alert"></p>
           </section>
 
-          <!-- Core System Model: the produced file, one panel per part (req 8). -->
+          <!-- Core System Model: the produced file, one panel per part (DVE.9). -->
           <section class="view" id="view-model" hidden>
             <div class="context" id="model-context" hidden>
               <div class="context__cell" title="Project">
@@ -509,10 +509,10 @@
           </section>
 
           <!-- System hierarchy: the model card's file as the CSMS > CSS > CSCI > CSC > CSU
-               tree, each CSU with its relation cards, filling the stage (SRS DSM-DVE req 43). -->
+               tree, each CSU with its relation cards, filling the stage (SRS DVE.11–12). -->
           <section class="view" id="view-graph" hidden>
             <!-- The model the tree is drawn from, as the model card's context
-                 line, under the title on the stage's left (req 4, 16). -->
+                 line, under the title on the stage's left (DVE.4). -->
             <div class="context" id="graph-context" hidden>
               <div class="context__cell" title="Project">
                 <span class="context__key">Project</span>
@@ -536,7 +536,7 @@
             </div>
 
             <!-- Search of the tree: boxes, rows and relation cards by name,
-                 narrowed by type; a pick opens, centres and lights it (req 43). -->
+                 narrowed by type; a pick opens, centres and lights it (DVE.11–12). -->
             <div class="gsearch mpanel" id="graph-search" hidden>
               <div class="mpanel__blur"></div>
               <div class="mpanel__corners"></div>

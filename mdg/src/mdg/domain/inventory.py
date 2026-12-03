@@ -1,5 +1,5 @@
 """The Software Unit Version Inventory and the candidate versions under
-evaluation (SRS DSM-MDG req 10-11)."""
+evaluation (SRS MDG.10, 12)."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from mdg.domain.project_context import ProjectContext
 
 @dataclass(frozen=True)
 class SoftwareUnitVersion:
-    """One software unit at one version (req 10), flagged when it is a
-    candidate under evaluation (req 11)."""
+    """One software unit at one version (MDG.10), flagged when it is a
+    candidate under evaluation (MDG.12)."""
     unit_name: str
     version: str
     is_candidate: bool = False
@@ -24,7 +24,7 @@ class SoftwareUnitVersion:
 @dataclass(frozen=True)
 class CandidateUnitVersion:
     """The version of one software unit being evaluated for installation into
-    the target environment (req 11)."""
+    the target environment (MDG.12)."""
     unit_name: str
     version: str
 
@@ -50,13 +50,13 @@ class CandidateUnitVersion:
 @dataclass(frozen=True)
 class SoftwareUnitVersionInventory:
     """The software units and versions that will run in the selected system
-    environment (req 10)."""
+    environment (MDG.10)."""
     context: ProjectContext
     units: List[SoftwareUnitVersion] = field(default_factory=list)
 
     def with_candidate(self, candidate: CandidateUnitVersion) -> "SoftwareUnitVersionInventory":
         """The inventory with the candidate's unit at the candidate version and
-        every other unit as it was (req 11)."""
+        every other unit as it was (MDG.12)."""
         unit = SoftwareUnitVersion(candidate.unit_name, candidate.version, is_candidate=True)
         units = [unit if u.unit_name == unit.unit_name else u for u in self.units]
         if self.find(unit.unit_name) is None:
@@ -65,7 +65,7 @@ class SoftwareUnitVersionInventory:
 
     def with_candidates(self, candidates: Iterable[CandidateUnitVersion]) -> "SoftwareUnitVersionInventory":
         """The inventory with every candidate's unit at its candidate version and
-        every other unit as the system version defines it (req 11)."""
+        every other unit as the system version defines it (MDG.12)."""
         inventory = self
         for candidate in candidates:
             inventory = inventory.with_candidate(candidate)

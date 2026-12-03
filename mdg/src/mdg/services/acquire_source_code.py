@@ -1,5 +1,5 @@
 """Acquires one software unit from the source code repository and records its
-files, missing mandatory files and access failures (SRS DSM-MDG req 13-16)."""
+files, missing mandatory files and access failures (SRS MDG.13–15, 19)."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 @dataclass(frozen=True)
 class Acquisition:
     """The outcome of acquiring one unit: its directory when cloned, the files
-    recorded (req 14) and the errors recorded (req 15-16)."""
+    recorded (MDG.14) and the errors recorded (MDG.15, 19)."""
     unit: SoftwareUnitVersion
     unit_dir: Optional[Path]
     files: List[AcquiredFile]
@@ -43,10 +43,10 @@ class Acquisition:
 
 
 class AcquireSourceCode:
-    """Clones a repository into a destination directory (req 13); an access,
-    authorization or integrity failure is recorded instead of raised (req 16).
+    """Clones a repository into a destination directory (MDG.13); an access,
+    authorization or integrity failure is recorded instead of raised (MDG.19).
     The mandatory-file rule applies to software units; a repository that is
-    not one is cloned only (req 15)."""
+    not one is cloned only (MDG.15)."""
 
     def __init__(self, source_repo: ISourceCodeRepository):
         self._source_repo = source_repo

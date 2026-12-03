@@ -1,5 +1,5 @@
 """The project, platform and system version the user selected to work on
-(SRS DSM-DVE req 4)."""
+(SRS DVE.4)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any, ClassVar, Dict, Optional, Tuple
 
 @dataclass(frozen=True)
 class Selection:
-    """One selected project, platform and system version (req 4)."""
+    """One selected project, platform and system version (DVE.4)."""
     project_id: str
     platform_id: str
     version_id: str

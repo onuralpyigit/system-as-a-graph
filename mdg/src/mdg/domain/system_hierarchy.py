@@ -1,5 +1,5 @@
 """The system hierarchy naming of a software unit (CSU, CSC, CSCI, CSS, CSMS)
-from the configuration management database (SRS DSM-MDG req 6-8, 19)."""
+from the configuration management database (SRS MDG.6–8, 22)."""
 
 from __future__ import annotations
 

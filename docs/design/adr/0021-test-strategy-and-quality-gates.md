@@ -14,7 +14,7 @@
 
 ## Context and Problem Statement
 
-The [STD](../../test/STD.md) defines 40 qualification test cases (one per SDD §3 design element) covering all 157 SRS requirements. Beneath qualification testing, SaaG needs a uniform automated test pyramid across all six CSC packages and `common/`, plus strict CI quality gates that run offline on CPython 3.9.
+The [STD](../../test/STD.md) defines 40 qualification test cases (one per SDD §3 design element) covering all 157 SRS requirements. Beneath qualification testing, DSM needs a uniform automated test pyramid across all six CSC packages and `common/`, plus strict CI quality gates that run offline on CPython 3.9.
 
 **As built (`1157784` + `f820ccb`) and audit findings:**
 

@@ -1,5 +1,5 @@
 """Git adapter of the source code repository port: shallow clones by version
-tag from one organization on a git server (SRS DSM-MDG req 2.2, 11, 13-16)."""
+tag from one organization on a git server (SRS MDG.2.2, 12–15, 19)."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ class GitSourceCodeRepository(ISourceCodeRepository):
     @classmethod
     def from_data_source_config(cls, source: DataSourceConfig, files: MandatoryFiles, system_repo: str) -> "GitSourceCodeRepository":
         """Builds the repository from a "<base_url>/<org>" address and
-        "<user>:<password>" user information (req 4)."""
+        "<user>:<password>" user information (MDG.4)."""
         base_url, _, org = source.connection_address.rpartition("/")
         user, _, password = source.user_info.partition(":")
         return cls(base_url, org, user, password, files, system_repo)
@@ -120,7 +120,7 @@ class GitSourceCodeRepository(ISourceCodeRepository):
 
     def _git(self, args: List[str], attempt: str, timeout: int) -> subprocess.CompletedProcess:
         """Runs one git command with the credentials passed by environment;
-        every failure raises SourceRepoAuthError or SourceRepoAccessError (req 16)."""
+        every failure raises SourceRepoAuthError or SourceRepoAccessError (MDG.19)."""
         command = [
             "git",
             "-c", "http.sslVerify=false",

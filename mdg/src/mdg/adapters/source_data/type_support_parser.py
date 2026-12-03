@@ -1,5 +1,5 @@
 """Mock: the type support parser over the run directory, answering with the
-dev seed's topics and placeholder QoS (SRS DSM-MDG req 19)."""
+dev seed's topics and placeholder QoS (SRS MDG.22)."""
 
 from __future__ import annotations
 

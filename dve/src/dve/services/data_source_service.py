@@ -1,5 +1,5 @@
 """The data sources each session has connected with its own credentials
-(SRS DSM-DVE req 4, 7)."""
+(SRS MDG.4; DVE.5)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from mdg import DataSourceConfig, IConfigManagementRepository, ISourceCodeReposi
 
 class DataSourceService:
     """Keeps, per session token, the connected data sources; each source is
-    verified with one call when connected (req 7)."""
+    verified with one call when connected (DVE.5)."""
 
     def __init__(
         self,
@@ -36,7 +36,7 @@ class DataSourceService:
         """Connects one data source for the session after verifying it: the
         database with a project read (ConfigManagementAccessError on refusal),
         the source code repository with its access check (SourceRepoAuthError
-        or SourceRepoAccessError) (req 4, 7)."""
+        or SourceRepoAccessError) (MDG.4; DVE.5)."""
         default = self._defaults[source_type]
         source = DataSourceConfig(source_type, default.source_name, default.access_method, address, f"{username}:{password}")
         if source_type is SourceType.CONFIG_MGMT_DB:
@@ -46,7 +46,7 @@ class DataSourceService:
         self._sessions[token][source_type] = source
 
     def connected(self, token: Optional[str]) -> Dict[SourceType, DataSourceConfig]:
-        """The data sources the session has connected (req 7)."""
+        """The data sources the session has connected (DVE.5)."""
         return dict(self._sessions.get(token, {}))
 
     def close(self, token: Optional[str]) -> None:

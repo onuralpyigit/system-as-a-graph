@@ -1,4 +1,4 @@
-"""In-memory configuration management database (SRS DSM-MDG req 6-12)."""
+"""In-memory configuration management database (SRS MDG.6–10, 12, 18)."""
 
 from __future__ import annotations
 

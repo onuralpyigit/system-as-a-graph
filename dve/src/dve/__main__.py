@@ -1,5 +1,5 @@
 """The dsm command: serves the API, whose child processes run the productions;
-Ctrl+C or SIGTERM stops it and them (SRS DSM-DVE req 6).
+Ctrl+C or SIGTERM stops it and them (SRS DVE.8).
 
 Run with: dsm  (or: python -m dve)
 """

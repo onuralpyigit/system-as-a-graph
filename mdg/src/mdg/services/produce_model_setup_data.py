@@ -2,7 +2,7 @@
 inventory, the system repo and the ansible repo (both cloned without the unit
 file rule) and parses them, clones and parses the software units the system
 repo names, merges the ansible repo's connects into the relations, and saves
-the file (SRS DSM-MDG req 2.4, 3, 5-19)."""
+the file (SRS MDG.2.4, 3, 5–10, 12–15, 18–22)."""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ class _Progress:
 class ProduceModelSetupData:
     """Runs the production process in a run directory keyed by run id and
     returns the ProductionResult; a failure to acquire the context, the
-    system repo or the ansible repo raises DataAcquisitionError (req 12)."""
+    system repo or the ansible repo raises DataAcquisitionError (MDG.18)."""
 
     def __init__(
         self,

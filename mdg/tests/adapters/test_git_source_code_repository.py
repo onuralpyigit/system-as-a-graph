@@ -1,5 +1,5 @@
 """The git adapter with subprocess mocked: clone command, error mapping,
-acquired file records and version listing (SRS DSM-MDG req 11, 13-16)."""
+acquired file records and version listing (SRS MDG.12–15, 19)."""
 
 import subprocess
 from pathlib import Path

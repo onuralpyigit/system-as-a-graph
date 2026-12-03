@@ -1,4 +1,4 @@
-"""Mock: the LDAP directory service as a fixed set of users (SRS DSM-DVE req 3)."""
+"""Mock: the LDAP directory service as a fixed set of users (SRS DVE.3)."""
 
 from __future__ import annotations
 

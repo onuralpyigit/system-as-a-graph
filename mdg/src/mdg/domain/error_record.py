@@ -1,5 +1,5 @@
-"""The error record DSM-MDG keeps for every acquisition or check failure
-(SRS DSM-MDG req 12, 15, 16, 18)."""
+"""The error record MDG keeps for every acquisition or check failure
+(SRS MDG.15, 18–19, 21)."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from typing import Any, Dict
 
 
 class ErrorStatus(Enum):
-    """The status a failure marks the run with: an error (req 12, 16) or
-    missing data (req 12, 15)."""
+    """The status a failure marks the run with: an error (MDG.18–19) or
+    missing data (MDG.15, 18)."""
     ERROR = "ERROR"
     MISSING_DATA = "MISSING_DATA"
 
@@ -19,7 +19,7 @@ class ErrorStatus(Enum):
 @dataclass(frozen=True)
 class ErrorRecord:
     """Error reason, source name, source type, project/platform and error time
-    of one failure (req 18)."""
+    of one failure (MDG.21)."""
     status: ErrorStatus
     reason: str
     source_name: str
@@ -40,7 +40,7 @@ class ErrorRecord:
 
 class DataAcquisitionError(Exception):
     """A failure that stops the data acquisition process, carrying its record
-    (req 12). Rebuilt from its message alone when it crosses a process
+    (MDG.18). Rebuilt from its message alone when it crosses a process
     boundary, in which case the record is None."""
 
     def __init__(self, record):

@@ -1,5 +1,5 @@
 """Mock: the ansible repo parser over the cloned ansible repo, answering with
-the dev seed's nodes, networks and connects (SRS DSM-MDG req 2.4, 3)."""
+the dev seed's nodes, networks and connects (SRS MDG.2.4, 3)."""
 
 from __future__ import annotations
 

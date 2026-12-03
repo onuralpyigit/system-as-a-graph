@@ -1,6 +1,6 @@
 """Test doubles around the task runner port: a synchronous runner that stands
 in for the port, and a scripted task for the real runner to spawn
-(SRS DSM-DVE req 6)."""
+(SRS DVE.8)."""
 
 from __future__ import annotations
 

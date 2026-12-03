@@ -1,11 +1,30 @@
 # Digital System Model
 
-- `mdg`: DSM-MDG, Model Data Generator. A library producing the Model
+A static, architectural digital twin: it models a system's software units,
+middleware, hosts, networks, topics and messages as a node-relationship graph,
+and verifies the architecture without running it.
+
+- `mdg`: MDG, Model Data Generator. A library producing the Model
   Setup Data file of a selected project, platform and system version.
-- `dve`: DSM-DVE, Design Verification Engine. A Flask API running
+- `dve`: DVE, Design Verification Engine. A Flask API running
   mdg productions in child processes, and a browser UI over mdg.
 
-Requirements: `docs/SRS.md`.
+The other components (SCG, FDM, ADM, SMM) are designed but not built yet.
+
+## Documents
+
+| Document | Contents |
+|---|---|
+| [SRS](docs/requirements/SRS.md) | Requirements (119, with explicit IDs such as `MDG.4`) |
+| [SRS-TRACE](docs/requirements/SRS-TRACE.md) | Implementation status, Model Setup Data content contract, deferred details |
+| [SDD](docs/design/SDD.md) | Design, as built and planned |
+| [UXD](docs/design/UXD.md) | Operations Panel UI |
+| [ADR Roadmap](docs/design/ADR-ROADMAP.md), [ADRs](docs/design/adr/) | Architecture decisions and deferred design points |
+| [STD](docs/test/STD.md) | Qualification test cases |
+| [SDP](docs/planning/SDP.md), [BACKLOG](docs/planning/BACKLOG.md) | Increments, schedule, releases and stories |
+| [SRS.tr](docs/requirements/SRS.tr.md), [SDD.tr](docs/design/SDD.tr.md), [STD.tr](docs/test/STD.tr.md) | Turkish translations (same IDs; the English documents are normative) |
+
+Code cites requirements as `SRS MDG.4`.
 
 ## Run
 

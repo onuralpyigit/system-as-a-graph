@@ -1,4 +1,4 @@
-"""The mock system repo parser over a cloned system repo (SRS DSM-MDG req 3)."""
+"""The mock system repo parser over a cloned system repo (SRS MDG.3)."""
 
 from fakes import seed
 from mdg.adapters.source_data.system_repo_parser import SystemRepoParser
