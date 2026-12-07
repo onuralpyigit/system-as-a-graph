@@ -1,0 +1,271 @@
+% UYMS 2027 -- SaaG bildirisi (Türkçe). Derleme: make  (pdflatex + bibtex)
+% Resmi UYMS 2027 şablonu gelene kadar IEEEtran konferans biçimi kullanılıyor.
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[english]{babel}
+\babelprovide[import,main]{turkish}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{listings}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% --- Taslak işaretleri: \draftfalse ile kapatılır ---
+\newif\ifdraft \drafttrue
+\newcommand{\TODO}[1]{\ifdraft\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}\fi}
+
+% Hata enjeksiyonu sonuçları: fault-injection/analyze.py üretir.
+% DİKKAT: Metinde makrolardan sonra gelen Türkçe ekler (ör. \FIrecall'ünü, \FIneedless'inde)
+% sayıya göre değişir; iç prototip sonuçları gelince her eki elle kontrol edin.
+\input{fault-injection/out/macros.tex}
+
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,frame=single,
+        framesep=2pt,xleftmargin=2pt,xrightmargin=2pt,breaklines=true,aboveskip=4pt,belowskip=2pt}
+
+\begin{document}
+
+\title{Deniz Savaş Yönetim Sistemlerinde Arakatman Merkezli Sayısal Sistem Modeliyle Mimari Doğrulama}
+
+% \TODO: Yazar adlarının Türkçe yazımı (ı, ş, ç, ö, ü, ğ) ve kurum adları teyit edilecek.
+\author{
+\IEEEauthorblockN{Ibrahim Onuralp Yigit, Onurcan Ersen}
+\IEEEauthorblockA{Komuta Kontrol ve Savunma Teknolojileri, HAVELSAN, İstanbul\\
+\{iyigit, oersen\}@havelsan.com.tr}
+\and
+\IEEEauthorblockN{Emre Karagoz, Omer Kursat Ucarer}
+\IEEEauthorblockA{Yazılım Geliştirme Merkezi, ARMERKOM, İstanbul\\
+karagoz.e5926@dzkk.tsk.tr, ucarer.o1595@dzkk.tsk.tr}
+}
+
+\maketitle
+
+\begin{abstract}
+Deniz savaş yönetim sistemleri (SYS), yüzlerce uygulamayı yayınla/abone ol arakatmanı üzerinden bütünleştiren dağıtık, gerçek zamanlı sistemlerdir. Bu sistemlerdeki en pahalı entegrasyon hataları birim testlerinden kaçan, ancak tersane entegrasyonunda ortaya çıkan yerel olmayan mimari konfigürasyon hatalarıdır: uyumsuz hizmet kalitesi (QoS) sözleşmeleri, ayrışmış arakatman bölmeleri, abonesiz konular, düğüm çekirdek aşımı ve bağımlılık döngüleri. Bu bildiride, aday sürüm tanımlayıcılarından nitelikli ve yönlü bir çoklu graf kuran ve bu hataları CI/CD hattında statik kurallarla denetleyen SaaG (\emph{System as a Graph}) sayısal sistem modelini ve onu bir savunma kuruluşunda geliştirme deneyimimizi raporluyoruz. Önceki graf modelimize göre katkılarımız şunlardır: uç-nokta öznitelikleri ve kütüphane katmanıyla genişletilmiş model, MIL-STD-882E'den uyarlanmış önem rubriğine bağlı bir doğrulama kataloğu ile delta-farkında CI kapısı ve kontrollü hata enjeksiyonuyla değerlendirme. \FIruns{} kapı koşusunda uygulanan kurallar enjekte edilen \FIfaults{} hatanın \%\FIrecall'ünü doğru varlıkta tespit etmiş, \FIbenignN{} temiz ve zararsız konfigürasyonda \FIbenignFlagged{} yanlış alarm üretmiştir. \TODO{iç prototip sonuçlarıyla güncellenecek} Tanımlanmış fakat uygulanmamış yetenekler ölçülebilir bir boşluk olarak görünmektedir. Temel endüstriyel bulgumuz şudur: asıl engel graf analizi değil, kurumsal ve güvenlik siloları arasında dağılmış konfigürasyon verisine erişimdir.
+\end{abstract}
+
+\begin{IEEEkeywords}
+yazılım mimarisi doğrulama, yayınla/abone ol arakatmanı, DDS, sürekli entegrasyon, hata enjeksiyonu, savaş yönetim sistemleri
+\end{IEEEkeywords}
+
+\begin{otherlanguage}{english}
+\begin{center}
+\textbf{Architectural Verification with a Middleware-Centric Digital System Model in Naval Combat Management Systems}
+\end{center}
+\noindent\textbf{\textit{Abstract}---}%
+Naval combat management systems integrate hundreds of applications over publish/subscribe middleware. Their costliest integration defects are non-local architectural misconfigurations---incompatible QoS contracts, split middleware partitions, orphaned topics, host core over-allocation and dependency cycles---that escape unit testing and surface during shipyard integration. We report on SaaG (System as a Graph), a middleware-centric digital system model that rebuilds an attributed directed multigraph from candidate release descriptors and audits it with static rules inside the CI/CD pipeline, and on our experience building it in a defense organization. Beyond our prior graph model, we contribute endpoint and library extensions, a rule catalog bound to a severity rubric adapted from MIL-STD-882E with delta-aware gating, and an evaluation by controlled fault injection. Across \FIruns{} gate runs the implemented rules localized \FIrecall\% of \FIfaults{} injected faults and raised \FIbenignFlagged{} false alarms on \FIbenignN{} clean or benign configurations, while specified-but-unimplemented capabilities appear as a measurable gap. Our main industrial finding is that configuration data access across enterprise and security silos, not graph analysis, is the real barrier.
+
+\noindent\textbf{\textit{Keywords}---}software architecture verification, publish/subscribe middleware, DDS, continuous integration, fault injection, combat management systems
+\end{otherlanguage}
+
+% ---------------------------------------------------------------------------
+\section{Giriş}
+
+Modern deniz savaş yönetim sistemleri (SYS), algılayıcıdan silaha uzanan karar döngülerini destekleyen, operatör konsolları, iz işleme, tehdit değerlendirme ve silah atama uygulamalarından oluşan dağıtık sistemlerdir. HAVELSAN'ın ARMERKOM ile geliştirdiği SYS ailesi, su üstü muharip gemilerden insansız platformlara ve deniz karakol uçaklarına kadar farklı platformlarda yüzlerce uygulamayı, OMG DDS~\cite{omg2015dds} veri merkezli modelini benimseyen gerçek zamanlı bir yayınla/abone ol arakatmanı üzerinden bütünleştirir.
+
+CI/CD hatları~\cite{humble2010} her aday sürümde birimleri ve modülleri yalıtılmış olarak test eder. Ancak bu sistemlerdeki en pahalı hatalar \emph{yerel olmayan} mimari konfigürasyon hatalarıdır. Bir silah atama abonesinin istediği dayanıklılık düzeyini, ilgili yayıncı sunmayabilir. Bu durumda uç noktalar hiç eşleşmez ve veri sessizce akmaz. Yeniden düzenlenen bir taktik veri bağı konusu abonesiz kalabilir. Aynı düğüme yerleşen uygulamaların çekirdek talebi düğüm kapasitesini aşabilir. Uygulamalar arasındaki geçişli bağımlılıklar da başlatma sırasında kilitlenmeye yol açabilir. Bu hataların hiçbiri tek bir birimin testinde görünmez. Genellikle tam donanımlı entegrasyon ortamında, liman veya deniz kabul testlerinde ortaya çıkarlar. Her aday sürüm için böyle bir ortam kurmak ise pahalı ve yavaştır.
+
+SaaG (\emph{System as a Graph}), hedef sistemin topolojisini çalışma zamanı yerine sürüm tanımlayıcılarından ve arayüz sözleşmelerinden kuran bir mimari düzeyde bir \emph{sayısal sistem modelidir}. Kritzinger vd.~\cite{kritzinger2018} sınıflandırmasına göre model, ikiz veya gölge değildir: fiziksel sistemle otomatik veri alışverişi yoktur. SaaG iki amaçla kullanılır: CI/CD hattında konuşlandırma öncesi doğrulama ve kapılama (ileri kip) ile mevcut platformların yeniden düzenlenmesine yönelik mimari tanı (tanı kipi).
+
+SaaG, yazarların daha önce yayınladığı çok katmanlı graf modeline~\cite{yigit2025graph} dayanır. O çalışma uygulama, konu, aracı ve düğümlerden oluşan bir graf, uygulamalar arası türetilmiş bağımlılık ve topolojik bir kritiklik skoru önermiş, ancak hiçbir doğrulama kuralı içermemiştir. Bu bildirinin ona göre katkıları şunlardır:
+\begin{enumerate}
+\item \textbf{Doğrulamaya yönelik model genişletmesi} (\S\ref{sec:model}): uç-nokta düzeyinde QoS, bölme, şema ve çekirdek öznitelikleri, kütüphane katmanı ve beş yeni bağımlılık izdüşüm kuralı.
+\item \textbf{Kural kataloğu ve CI kapısı} (\S\ref{sec:rules}): her yeteneğin uygulanma durumunu açıkça ayıran bir katalog, MIL-STD-882E'den~\cite{milstd882e} uyarlanmış S1--S4 önem rubriği, delta-farkında kapı ve muafiyet kaydı.
+\item \textbf{Kontrollü hata enjeksiyonuyla değerlendirme} (\S\ref{sec:eval}): yayımlanan bir düzenek ile tespit, yanlış alarm ve rubriğin karara katkısının ölçülmesi.
+\item \textbf{Endüstriyel dersler} (\S\ref{sec:lessons}): konfigürasyon verisine erişimin, hesaplama maliyetinden daha büyük bir engel olduğuna dair gözlemler.
+\end{enumerate}
+
+\emph{Mevcut durum.} SaaG bugün bir GitLab CI çalıştırıcısında, uygulama depolarından elle derlenen JSON tanımlayıcıları okuyan bir komut satırı aracı olarak çalışmaktadır. Yetkili bir konfigürasyon kaynağına henüz bağlı değildir. Bu nedenle sahadaki sistemlerde yakalanan hata sayısını raporlayamıyoruz. Bunun yerine etkinliği, üretilmiş konfigürasyonlara kontrollü hata enjeksiyonuyla ölçüyoruz.
+
+% ---------------------------------------------------------------------------
+\section{Arka Plan ve Terimler}\label{sec:bg}
+
+DDS'te uygulamalar \emph{konular} (topic) üzerinden haberleşir. Bir uygulamanın bir konuya bağlanan yazıcısı veya okuyucusu bir \emph{uç noktadır}. Her uç nokta QoS politikaları bildirir. DDS bu politikaların bir kısmı için \emph{istenen/sunulan} (Request/Offered, RxO) kuralını uygular: bir yazıcı ile bir okuyucu, ancak yazıcının \emph{sunduğu} düzey okuyucunun \emph{istediği} düzeyden zayıf değilse eşleşir. Güvenilirlik için sıra \texttt{BEST\_EFFORT} $<$ \texttt{RELIABLE}, dayanıklılık için \texttt{VOLATILE} $<$ \texttt{TRANSIENT\_LOCAL} $<$ \texttt{TRANSIENT} $<$ \texttt{PERSISTENT} şeklindedir. Eşleşmeyen uç noktalar yalnızca bir durum olayı üretir. Bu olay çoğu uygulamada yakalanmadığı için hata sessiz kalır. \texttt{PARTITION} politikası ise mantıksal bölmeler tanımlar: ortak bölmesi olmayan uç noktalar hiç eşleşmez. Tablo~\ref{tab:glossary}, bildiride kullanılan kısaltmaları özetler.
+
+\begin{table}[t]
+\centering
+\caption{Kısaltmalar}\label{tab:glossary}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+SYS & Savaş Yönetim Sistemi (Combat Management System) \\
+DDS & Data Distribution Service, OMG yayınla/abone ol standardı \\
+QoS & Hizmet kalitesi politikaları (güvenilirlik, dayanıklılık, \ldots) \\
+RxO & İstenen/sunulan QoS eşleşme kuralı \\
+ICD & Arayüz Kontrol Dokümanı (mesaj tip ve alanları) \\
+CMDB & Konfigürasyon yönetimi veri tabanı (donanım envanteri) \\
+SCC & Güçlü bağlı bileşen (döngü tespiti, Tarjan~\cite{tarjan1972}) \\
+S1--S4 & Önem sınıfları (\S\ref{sec:rules}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Model: Devralınan ve Yeni Olan}\label{sec:model}
+
+SaaG sistemi nitelikli, yönlü bir çoklu graf $G=(V,E,\tau_V,\tau_E)$ olarak modeller. Burada $\tau_V$ düğüm türünü, $\tau_E$ kenar türünü verir. Tablo~\ref{tab:delta}, hangi öğelerin~\cite{yigit2025graph}'den devralındığını ve hangilerinin bu çalışmada eklendiğini gösterir.
+
+\begin{table}[t]
+\centering
+\caption{Önceki model~\cite{yigit2025graph} ile SaaG karşılaştırması}\label{tab:delta}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Devralınan~\cite{yigit2025graph}} & \textbf{SaaG'de yeni} \\
+\midrule
+Düğüm türleri & uygulama, konu, aracı, fiziksel düğüm & paylaşılan kütüphane \\
+Yapısal kenarlar & \texttt{PUBLISHES\_TO}, \texttt{SUBSCRIBES\_TO}, \texttt{ROUTES}, \texttt{RUNS\_ON}, \texttt{CONNECTS\_TO} & \texttt{USES} \\
+Öznitelikler & yok (tek tip kenar ağırlığı) & uç-nokta QoS, bölme, şema adı/alanları; çekirdek sayısı ve maskesi; konu kritiklik sınıfı \\
+\texttt{DEPENDS\_ON} izdüşümü & uygulama$\to$uygulama & uygulama$\to$aracı, düğüm$\to$düğüm, düğüm$\to$aracı, uygulama$\to$kütüphane, aracı$\to$aracı \\
+Analiz & arasındalık + eklem noktası ile kritiklik skoru & 6 kurallık doğrulama kataloğu, S1--S4 rubriği, CI kapısı, delta kapı, muafiyet kaydı \\
+Değerlendirme & kritiklik--etki korelasyonu & hata enjeksiyonu (\S\ref{sec:eval}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Bağımlılık yönü.} Mesajlar yayıncıdan aboneye akar, fakat \emph{arıza bağımlılığı} ters yöndedir. Yayıncı $A$ çökerse abone $B$ veri alamaz. $B$'nin çökmesi ise $A$'yı etkilemez. Bu nedenle bir konuyu $A$ yayınlayıp $B$ dinliyorsa $B \xrightarrow{\texttt{DEPENDS\_ON}} A$ kenarı türetilir~\cite{yigit2025graph}. Yeni izdüşüm kuralları bu ilişkiyi aracılara (konuyu yönlendiren aracıya bağımlılık), fiziksel düğümlere (barındırılan uygulamaların bağımlılığının düğüm düzeyine taşınması), kütüphanelere (\texttt{USES}) ve aynı düğümü paylaşan aracılara genişletir. Döngü kuralı uygulama$\to$uygulama izdüşümü üzerinde çalışır.
+
+\emph{Kritiklik.} Her konuya ICD'deki rolüne göre bir \emph{kritiklik sınıfı} atanır: \emph{emniyet} (ör. silah atama), \emph{görev} (ör. iz füzyonu) veya \emph{yardımcı} (ör. bakım telemetrisi). Bir uygulamanın veya düğümün sınıfı, dokunduğu konuların en yükseğidir. Kapı kararı yalnızca bu sınıfa bağlıdır. \TODO{iç prototipte teyit} Önceki sürümde QoS'tan türetilen sayısal ağırlıklar yalnızca tanı kipinde sıralama için kullanılır, kapı kararına girmez ve kalibre edilmemiştir. Bu nedenle bu bildirinin kapsamı dışındadır.
+
+% ---------------------------------------------------------------------------
+\section{Doğrulama Kuralları ve CI/CD Kapısı}\label{sec:rules}
+
+Tablo~\ref{tab:caps}, mimarların tanımladığı doğrulama yeteneklerini üç durumla gösterir: \textbf{U} (uygulandı), \textbf{D} (tanımlanandan daha dar uygulandı) ve \textbf{T} (yalnız tanımlandı). Bildirinin geri kalanında yalnızca U ve D yetenekleri ``uygulanmış'' kabul edilir. T yeteneklerinin yokluğu ise \S\ref{sec:eval}'de ölçülür.
+
+\begin{table}[t]
+\centering
+\caption{Doğrulama yetenekleri ve durumları (U: uygulandı, D: daha dar, T: yalnız tanımlı). \TODO{A5 ile teyit}}\label{tab:caps}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Xc>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+\textbf{Yetenek} & \textbf{Dur.} & \textbf{Uygulanan / engel} \\
+\midrule
+RxO: güvenilirlik, dayanıklılık & D & konu düzeyi; uç-nokta IDL'leri satıcı araçlarında \\
+\texttt{PARTITION} eşleşmesi & U & \\
+Düğüm çekirdek kapasitesi & U & toplam çekirdek $\le$ kapasite \\
+Konu sürekliliği (yetim konu) & U & yayıncısız/abonesiz konu \\
+Döngüsel bağımlılık & U & Tarjan SCC~\cite{tarjan1972} \\
+Şema eşleşmesi & D & yalnız tip adı; ICD ayrıştırıcıları yok \\
+Çekirdek maskesi çakışmazlığı & T & çekirdek bağlama betikleri depo dışında \\
+İşletim sistemi parametreleri & T & hedef profiller CMDB'de, programatik erişim yok \\
+Çalışma zamanı sapması & T & saha telemetri deposu yok \\
+Otomatik topoloji alımı & T & el ile JSON tanımlayıcı \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Önem rubriği.} MIL-STD-882E~\cite{milstd882e} statik konfigürasyon hatalarını değil, \emph{kaza sonuçlarını} sınıflar. Bu nedenle ölçeği olduğu gibi almıyor, uyarlıyoruz: her ihlale, katkıda bulunabileceği en kötü inandırıcı kazanın önemi verilir. \textbf{S1} (felaket): emniyet işlevinin kaybı; emniyet sınıfı bir konuda RxO veya bölme uyumsuzluğu ya da emniyet uygulaması barındıran düğümde çekirdek aşımı. \textbf{S2} (kritik): görev işlevinin kaybı ya da emniyet/görev sınıfı konularda yetim konu, şema uyumsuzluğu veya döngü. \textbf{S3} (marjinal): yardımcı sınıftaki aynı hatalar. \textbf{S4}: adlandırma ve bakım uyarıları. Önem bilinçli olarak iletim önceliğinden ayrılmıştır, çünkü düşük öncelikli bir kanal da bir emniyet işlevini besleyebilir.
+
+\emph{Kapı.} Araç üç çıkış koduyla çalışır: 0 (S1/S2 yok; S3/S4 uyarı olarak günlüğe yazılır), 1 (S1 veya S2 var; hat durdurulur), 2 (çözümleme veya çalışma hatası). Emniyet açısından kritik sürüm dallarında kapı \emph{kapalı-arıza} kipinde çalışır, yani çıkış kodu 2 de hattı durdurur. Teknik borcu olan mevcut platformlarda mutlak bir kapı her derlemeyi engeller. Bu yüzden \emph{delta-farkında} kapı, adayı yalnızca tabanda bulunmayan yeni bir S1/S2 ihlali varsa engeller: $\text{İhlal}(G_{\text{aday}}) \setminus \text{İhlal}(G_{\text{taban}}) \neq \emptyset$. Bilinen eski ihlaller, baş mimarın onayladığı ve süresi dolan kayıtlardan oluşan bir \emph{muafiyet kaydı} ile yönetilir.
+
+% ---------------------------------------------------------------------------
+\section{Çalışılmış Örnek}\label{sec:example}
+
+Şekil~\ref{fig:example}'deki küçük sistemde, tek bir görev bilgisayarı (\texttt{mc1}) üzerinde üç uygulama çalışır. Radar izleyici \texttt{track} konusunu (görev sınıfı) yayınlar. İz füzyonu bu konuyu dinler ve \texttt{fused\_track} konusunu (emniyet sınıfı) yayınlar. Silah atama ise \texttt{fused\_track}'i dinler. Tanımlayıcıdaki ilgili uç noktalar şöyledir:
+\begin{lstlisting}
+track_fusion  PUB fused_track RELIABLE TRANSIENT_LOCAL
+weapon_assign SUB fused_track RELIABLE TRANSIENT_LOCAL
+\end{lstlisting}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=4pt]},
+  app/.style={draw, rounded corners=2pt, fill=blue!6, minimum height=0.5cm, inner sep=2pt},
+  top/.style={draw, fill=orange!10, minimum height=0.45cm, inner sep=2pt},
+  inf/.style={draw, fill=gray!12, minimum height=0.45cm, inner sep=2pt}]
+  \node[app] (r) at (0,0) {radar\_tracker};
+  \node[top] (t1) at (2.6,0) {track (görev)};
+  \node[app] (f) at (5.3,0) {track\_fusion};
+  \node[top] (t2) at (5.3,-1.2) {fused\_track (emniyet)};
+  \node[app] (w) at (2.0,-1.2) {weapon\_assign};
+  \node[inf] (n) at (2.0,-2.3) {mc1 (8 çekirdek)};
+  \draw[->] (r) -- node[above]{P} (t1);
+  \draw[->] (f) -- node[above]{S} (t1);
+  \draw[->] (f) -- node[right]{P} (t2);
+  \draw[->] (w) -- node[above]{S} (t2);
+  \draw[->, dashed, red!70!black] (f.north) to[bend right=25] node[above]{\texttt{DEPENDS\_ON}} (r.north);
+  \draw[->, dashed, red!70!black] (w.north) to[bend left=12] (f.south west);
+  \draw[->, gray] (w) -- node[right]{\texttt{RUNS\_ON}} (n);
+\end{tikzpicture}
+\caption{Çalışılmış örnek: yayın (P) ve abonelik (S) kenarları ile türetilen \texttt{DEPENDS\_ON} kenarları (kesikli). Üç uygulama da \texttt{mc1} üzerinde çalışır. Aracı ve kütüphane düğümleri sadelik için gösterilmemiştir.}
+\label{fig:example}
+\end{figure}
+
+Bu taban konfigürasyonda kapı ihlal bulmaz ve 0 ile çıkar. Bir geliştirici bellek kullanımını azaltmak için iz füzyonunun \texttt{fused\_track} yazıcısını \texttt{VOLATILE} yapsın. Birim testleri geçer, çünkü yazıcı mesaj üretmeye devam eder. Ancak artık silah atamanın okuyucusuyla eşleşmez. Kapı adayı grafa dönüştürür, \texttt{fused\_track} için yazıcı/okuyucu çiftini RxO kuralına göre denetler ve şunu raporlar:
+\begin{lstlisting}
+{"rule": "RXO_MISMATCH", "entity": "fused_track",
+ "severity": "S1"}
+\end{lstlisting}
+Konu emniyet sınıfında olduğundan ihlal S1'dir ve kapı 1 ile çıkarak hattı durdurur. Aynı değişiklik yardımcı sınıfta bir konuda yapılsaydı ihlal S3 olarak günlüğe yazılır, derleme ise geçerdi. Örneğin tanımlayıcıları ve kapı çıktısı yayımlanan düzenekte yer almaktadır.
+
+% ---------------------------------------------------------------------------
+\section{Değerlendirme: Kontrollü Hata Enjeksiyonu}\label{sec:eval}
+
+Sahadaki sistemlere ait hata kayıtları paylaşılamadığı için etkinliği mutasyon analizi~\cite{jia2011} ve konfigürasyon hatası enjeksiyonu~\cite{keller2008} geleneğinde ölçüyoruz: temiz konfigürasyonlara tek tek, bilinen hatalar ekliyor ve kapının ne raporladığını gözlüyoruz. Dört araştırma sorusu yanıtlıyoruz. \textbf{RQ1:} Uygulanan kurallar hedefledikleri hataları doğru varlıkta tespit ediyor mu? \textbf{RQ2:} Kapı temiz ve geçerli değişikliklerde sessiz kalıyor mu? \textbf{RQ3:} Önem rubriği ve delta kapı kararı nasıl etkiliyor? \textbf{RQ4:} Kapının hat süresine maliyeti nedir?
+
+\TODO{Tablo~\ref{tab:detection}--\ref{tab:rubric} ve özetteki sayılar şu an yayımlanan oyuncak kapıyla üretilmiştir (\FIsource). Bu kapı, operatörlerle aynı kural tanımını uyguladığı için sonuçlar düzeneğin doğruluğunu gösterir, prototipin etkinliğini değil. İç prototip sonuçları geldiğinde \texttt{analyze.py} tabloları yeniden üretecek.}
+
+\emph{Protokol.} Girdiler, iç üreteçle beş platform profili için üretilen temiz konfigürasyonlardır. \TODO{profil sayısı, tohum sayısı, $|V|$ ve $|E|$ aralıkları (A1)} Önce her temiz konfigürasyonda kapı çalıştırılır. Buradaki her ihlal yanlış pozitif sayılır. Ardından her konfigürasyona, her operatör için farklı tohumlarla $N$ varyant üretilir. Her varyant tam olarak \emph{bir} değişiklik içerir. Operatörler üç türdür. \emph{Hata} operatörleri uygulanmış bir kuralın hedeflediği hataları enjekte eder: dayanıklılık ve güvenilirlik düşürme, bölme ayrışması, abonesiz ve yayıncısız konu, şema adı uyuşmazlığı, çekirdek aşımı ve bağımlılık döngüsü. \emph{Kapsam dışı} operatörler yalnız tanımlı bir yeteneğin yakalayacağı hataları ekler: çekirdek maskesi çakışması ve aynı tip adıyla alan uyuşmazlığı. Bunların kaçırılması beklenir ve D/T farkını ölçülebilir kılar. \emph{Zararsız} operatörler bir hataya çok benzeyen ama geçerli değişiklikler yapar: sunulan QoS'u yükseltme, düğümü tam kapasiteye yükleme, uygulamayı boş kapasiteli başka düğüme taşıma, döngü oluşturmayan yeni abonelik. Her operatör beklenen kuralı, varlığı (konu, düğüm veya döngü üyeleri) ve rubriğe göre beklenen önemi bildirir.
+
+\emph{Ölçütler.} Beklenen kural beklenen varlıkta raporlanırsa varyant \emph{tespit edilmiş} sayılır. Beklenmeyen her ihlal yanlış pozitiftir. Oranlar için \%95 Wilson güven aralığı~\cite{wilson1927} veriyoruz. Kapı, harici bir komut olarak kara kutu biçiminde çalıştırılır. Yerel tanımlayıcı biçimi, tek bir bağdaştırıcı sınıfıyla kanonik biçime eşlenir.
+
+\input{fault-injection/out/tab_detection.tex}
+
+\emph{RQ1.} \FIconfigs{} konfigürasyon ve \FIruns{} kapı koşusunda, uygulanmış kuralları hedefleyen \FIfaults{} hata varyantının \%\FIrecall'ü (\%95 GA [\FIrecallLo, \FIrecallHi]) doğru varlıkta tespit edilmiştir (Tablo~\ref{tab:detection}). Kapsam dışı \FImissN{} varyanttan \FImissDetected'ı tespit edilmiştir. Bu, Tablo~\ref{tab:caps}'teki D ve T satırlarının bir iddia olarak değil, ölçülmüş bir boşluk olarak raporlanabilmesini sağlar. Özellikle aynı çekirdeklere sabitlenmiş, ama toplam kapasiteyi aşmayan iki uygulama yalnızca kapasite denetimiyle yakalanamaz. \TODO{iç prototip sonuçlarına göre RxO'nun konu düzeyi sınırlamasının hangi varyantları kaçırdığı yorumlanacak}
+
+\input{fault-injection/out/tab_benign.tex}
+
+\emph{RQ2.} \FIbenignN{} temiz ve zararsız varyantta \FIbenignFlagged{} varyant için ihlal raporlanmış, toplam yanlış pozitif sayısı \FIfp{} olmuştur (Tablo~\ref{tab:benign}). Bu, kapının özellikle sunulan QoS'un yükseltilmesi gibi \emph{izin verilen} RxO asimetrisini ve tam kapasite sınırını doğru ayırdığını gösterir.
+
+\input{fault-injection/out/tab_rubric.tex}
+
+\emph{RQ3.} Rubriğin katkısını, aynı ihlal listesi üzerinde her ihlalde hattı durduran \emph{rubriksiz} bir kapıyla karşılaştırarak ölçüyoruz (Tablo~\ref{tab:rubric}). Rubriksiz kapı, yardımcı sınıftaki \FIsThreeN{} S3 hatasının \FIneedless'inde derlemeyi gereksiz yere durdururken rubrikli kapı bunları uyarı olarak geçirmiş, S1/S2 hatalarının tümünde ise durdurmuştur. Delta kapı için tabana önceden üç ``eski'' hata eklenmiştir. Mutlak kapı böyle bir tabanı neredeyse her zaman engellerken, delta kapı yalnızca \emph{yeni} eklenen S1/S2 hatalarında durdurmaktadır. Bu, eski borcu taşıyan platformlarda kapının devreye alınabilmesinin ön koşuludur.
+
+\emph{RQ4.} \TODO{Middleware'26 sürümündeki gecikme ölçümleri (beş profil, 15.53--100.16\,s, ortalama 30 dakikalık hattın \%5.6'sından az) iç prototipte yeniden ölçülüp teyit edilmeden kullanılmayacak (A4). Teyit edilirse: ortam, profil başına graf kurma/analiz ayrımı ve P95 burada verilecek.} Hesaplama maliyeti, \S\ref{sec:lessons}'teki veri erişimi maliyetinin yanında küçük kalmaktadır.
+
+% ---------------------------------------------------------------------------
+\section{Endüstriyel Dersler: Konfigürasyon Verisine Erişim}\label{sec:lessons}
+
+SaaG'yi bir savunma mühendisliği kuruluşunda geliştirirken edindiğimiz temel ders şudur: graf üzerinde akıl yürütmek kolaydı, grafı kuracak veriyi bir araya getirmek ise zordu. Tablo~\ref{tab:caps}'teki T satırlarının tamamı algoritmik değil, veri engelleridir.
+
+\emph{Emek.} \TODO{B1: toplam kişi-ay ve bunun ne kadarının veri toplama/temizleme olduğu; B3: el ile hazırlanan tanımlayıcı sayısı ve bir platform için süre.}
+
+\emph{Dağınık kaynaklar.} Uygulama kodu Git'tedir. Algılayıcı ve silah ICD'leri ile donanım çekirdek atamaları ise ayrı sürüm denetimindeki tersane arşivlerinde tutulur. QoS sözleşmeleri XML profillerine, kaynak koddaki derleyici yönergelerine ve başlangıç betiklerine dağılmıştır ve tek bir yetkili biçimleri yoktur. Kurumsal varlık veri tabanı programatik sorgu için değil, el ile envanter denetimi için tasarlanmıştır. \TODO{B2: kaynak ve biçim sayıları; B5: her engel için somut bir örnek.}
+
+\emph{Kurumsal ve güvenlik engelleri.} \TODO{B4: hangi veri için kimden onay gerektiği, sürenin ne olduğu ve sonucu.} Bu engellerin sonucu olarak kapı bugün \TODO{B6: hangi dallarda, hangi kipte} çalışmaktadır.
+
+\emph{Tanı kipinden bir sonuç.} \TODO{C1: taban graf üzerinde bulunan ve giderilen somut bir bulgu (anonimleştirilmiş). C2: varsa kapının durdurduğu gerçek bir aday sürüm. Somut örnek yoksa bu paragraf kaldırılacak.}
+
+\emph{Öneri.} SYS'lere sayısal sistem modeli getirmek isteyen kuruluşlar önce bildirimsel, merkezi bir ``konfigürasyon kod olarak'' yaklaşımına ve makinece okunabilir ICD kayıtlarına yatırım yapmalı, akıl yürütme motorlarını bundan sonra ele almalıdır.
+
+% ---------------------------------------------------------------------------
+\section{Geçerliliğe Yönelik Tehditler}
+
+\emph{İç geçerlilik.} Beklenen önem, yayımlanan rubrikten hesaplanır. Oyuncak kapıda önem uyumu bu yüzden tanım gereğidir. İç prototipte ise bağımsız bir denetimdir. Her varyant tek bir hata içerdiği için hataların etkileşimi ölçülmemiştir. \emph{Yapı geçerliliği.} Operatörler, entegrasyon deneyiminden derlenen hata sınıflarını temsil eder, fakat sentetiktir. Gerçek hataların dağılımını yansıtmaz. Bu yüzden tespit oranı bir ``gerçek dünya yakalama oranı'' değil, kuralların hedefledikleri hatalara duyarlılığıdır. \emph{Dış geçerlilik.} Konfigürasyonlar, gerçek dağıtımlardan alınan ölçek parametreleriyle \emph{üretilmiştir}. Bulgular belirli bir gemi için değil, bir ölçek sınıfı için geçerlidir. QoS denetimi \texttt{DEADLINE}, \texttt{LATENCY\_BUDGET} ve \texttt{LIVELINESS} politikalarını kapsamaz. Bu politikalar sert zaman kısıtlı kanallar için önemlidir.
+
+% ---------------------------------------------------------------------------
+\section{İlgili Çalışmalar}
+
+\emph{Mimari uyumluluk.} Murphy vd.~\cite{murphy2001} tasarım ile kaynak koddan çıkarılan modeli karşılaştıran yansıma modellerini önermiş, Perry ve Wolf~\cite{perry1992} ile de Silva ve Balasubramaniam~\cite{desilva2012} mimari aşınmayı incelemiş, Terra ve Valente~\cite{terra2009} bağımlılık kısıt dili DCL'i tanımlamıştır. Bu çalışmalar kaynak kod bağımlılıklarına odaklanır. SaaG ise arakatman sözleşmelerini ve konuşlandırmayı modele katar. \emph{Konfigürasyon hataları.} Xu ve Zhou~\cite{xu2015} konfigürasyon hatalarına sistem yaklaşımlarını derlemiş, Tang vd.~\cite{tang2015} Facebook'ta bütünsel konfigürasyon yönetimini ve doğrulayıcıları, Huang vd.~\cite{huang2015} bulut hizmetleri için bildirimsel doğrulama dili ConfValley'i, Keller vd.~\cite{keller2008} ise insan kaynaklı konfigürasyon hatalarının enjeksiyonunu sunmuştur. Bu yaklaşımlar tek bir sistemin parametrelerini doğrular. SaaG ise uç noktalar arası, yerel olmayan uyumluluğu bir graf üzerinde denetler ve kararı bir emniyet rubriğine bağlar. \emph{Arakatman tanılaması.} DDS ve ROS~2 araçları QoS uyumsuzluğunu çalışma zamanında, uç noktalar hedef ortamda başlatıldıktan sonra raporlar~\cite{omg2015dds}. Bir SYS için bu, test ortamı veya gemi demektir. SaaG aynı sınıf denetimi hattın başına taşır.
+
+% ---------------------------------------------------------------------------
+\section{Sonuç}
+
+SaaG'yi, deniz SYS'lerinde aday sürümleri yayınla/abone ol sözleşmeleri, düğüm kapasitesi, konu sürekliliği ve bağımlılık döngüleri açısından CI/CD hattında denetleyen bir sayısal sistem modeli olarak sunduk. Önceki graf modeline göre eklenenleri açıkça ayırdık ve etkinliği kontrollü hata enjeksiyonuyla ölçtük. Bu ölçüm hem uygulanan kuralların duyarlılığını hem de tanımlanmış fakat uygulanmamış yeteneklerin bıraktığı boşluğu nicel olarak gösterdi. En önemli endüstriyel dersimiz, sınırlayıcı etkenin hesaplama değil konfigürasyon verisine erişim olduğudur. Bu nedenle bir sonraki adımımız analiz değil veri alımıdır: otomatik ICD toplayıcıları, uç-nokta düzeyinde QoS tanımlayıcıları ve yetkili konfigürasyon kaynaklarına bağlanma.
+
+\emph{Yeniden üretilebilirlik.} Hata enjeksiyonu düzeneği (operatörler, kanonik şema, bağdaştırıcı arayüzü, analiz betikleri), oyuncak kapı, temiz konfigürasyon üreteci ve çalışılmış örnek yayımlanmaktadır. \TODO{kalıcı adres, ör. Zenodo DOI} İç prototip ve operasyonel konfigürasyonlar gizlilik nedeniyle paylaşılamaz. Düzenek ürettiği sonuç dosyasında varlık adı veya konfigürasyon içeriği tutmadığından, aynı protokol kısıtlı ortamlarda da uygulanabilir.
+
+\section*{Teşekkür}
+Bu çalışmada üretken yapay zekâ araçları dil düzenlemesi ve deney düzeneğinin kodlanmasında yardımcı olarak kullanılmıştır. Tüm teknik içerik, iddialar, veriler ve sonuçlar ile kaynakların doğruluğu yazarların sorumluluğundadır.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

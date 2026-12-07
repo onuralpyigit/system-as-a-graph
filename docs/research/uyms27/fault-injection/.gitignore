@@ -1,0 +1,4 @@
+out/configs/
+out/*.csv
+__pycache__/
+.pytest_cache/

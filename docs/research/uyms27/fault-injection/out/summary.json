@@ -1,0 +1,21 @@
+{
+ "source": "oyuncak kap\u0131",
+ "configs": 9,
+ "gate_runs": 4329,
+ "fault_variants": 2160,
+ "recall": 1.0,
+ "recall_ci": [
+  0.9982246389939078,
+  1.0
+ ],
+ "precision": 1.0,
+ "false_positives": 0,
+ "miss_detected": 0,
+ "miss_variants": 540,
+ "benign_variants": 1089,
+ "benign_flagged": 0,
+ "clean_flagged": 0,
+ "s3_needless_blind_blocks": 751,
+ "s3_matched": 751,
+ "median_wall_s": 0.0423
+}
