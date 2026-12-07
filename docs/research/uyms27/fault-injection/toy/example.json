@@ -1,0 +1,156 @@
+{
+ "nodes": [
+  {
+   "id": "mc1",
+   "cpu_cores": 8
+  }
+ ],
+ "brokers": [
+  {
+   "id": "brk1",
+   "node": "mc1",
+   "routes": [
+    "track",
+    "fused_track"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "track",
+   "criticality": "mission",
+   "schema": "Track",
+   "fields": [
+    "id",
+    "time",
+    "pos",
+    "vel"
+   ]
+  },
+  {
+   "id": "fused_track",
+   "criticality": "safety",
+   "schema": "FusedTrack",
+   "fields": [
+    "id",
+    "time",
+    "pos",
+    "vel",
+    "cov"
+   ]
+  }
+ ],
+ "apps": [
+  {
+   "id": "radar_tracker",
+   "node": "mc1",
+   "cores": 2,
+   "core_mask": [
+    0,
+    1
+   ],
+   "uses": [
+    "libnav"
+   ],
+   "publishes": [
+    {
+     "topic": "track",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "partition": [
+      ""
+     ],
+     "schema": "Track",
+     "fields": [
+      "id",
+      "time",
+      "pos",
+      "vel"
+     ]
+    }
+   ],
+   "subscribes": []
+  },
+  {
+   "id": "track_fusion",
+   "node": "mc1",
+   "cores": 2,
+   "core_mask": [
+    2,
+    3
+   ],
+   "uses": [
+    "libnav"
+   ],
+   "publishes": [
+    {
+     "topic": "fused_track",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "partition": [
+      ""
+     ],
+     "schema": "FusedTrack",
+     "fields": [
+      "id",
+      "time",
+      "pos",
+      "vel",
+      "cov"
+     ]
+    }
+   ],
+   "subscribes": [
+    {
+     "topic": "track",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "partition": [
+      ""
+     ],
+     "schema": "Track",
+     "fields": [
+      "id",
+      "time",
+      "pos",
+      "vel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weapon_assign",
+   "node": "mc1",
+   "cores": 2,
+   "core_mask": [
+    4,
+    5
+   ],
+   "uses": [],
+   "publishes": [],
+   "subscribes": [
+    {
+     "topic": "fused_track",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "partition": [
+      ""
+     ],
+     "schema": "FusedTrack",
+     "fields": [
+      "id",
+      "time",
+      "pos",
+      "vel",
+      "cov"
+     ]
+    }
+   ]
+  }
+ ],
+ "libraries": [
+  {
+   "id": "libnav"
+  }
+ ]
+}

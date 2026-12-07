@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{RQ1: Hata enjeksiyonunda tespit (oyuncak kapı). Tespit: beklenen kural doğru varlıkta raporlandı. Önem: tespit edilenlerde rubrik önemiyle uyum. Kapı: çıkış kodunun rubrik kararıyla uyumu.}
+\label{tab:detection}
+\footnotesize
+\begin{tabular}{llrlrr}
+\toprule
+\textbf{Operatör} & \textbf{Kural} & $n$ & \textbf{Tespit \% [\%95 GA]} & \textbf{Önem \%} & \textbf{Kapı \%} \\
+\midrule
+Dayanıklılık düşürme & RxO & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Güvenilirlik düşürme & RxO & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+PARTITION ayrışması & PARTITION & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Abonesiz topic & Süreklilik & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Yayıncısız topic & Süreklilik & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Şema adı uyuşmazlığı & Şema (ad) & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Çekirdek aşımı & CPU kapasite & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Bağımlılık döngüsü & SCC & 270 & 100.0 [98.6, 100.0] & 100.0 & 100.0 \\
+Çekirdek maskesi çakışması & Maske (tanımlı) & 270 & 0.0 [0.0, 1.4] & -- & 0.0 \\
+Alan düzeyi şema & Şema (alan, tanımlı) & 270 & 0.0 [0.0, 1.4] & -- & 43.7 \\
+\bottomrule
+\end{tabular}
+\end{table*}
